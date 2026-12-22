@@ -1,0 +1,1211 @@
+{
+  "recipe": "assembly",
+  "designer": "seuil",
+  "title": "Seuil de plateforme",
+  "target_cm": [
+    115,
+    125,
+    16
+  ],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Toe",
+      "shape": "box",
+      "bounds": [
+        -54.2,
+        54.2,
+        -61.55,
+        -30.2,
+        0,
+        1.66
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Nose",
+      "shape": "box",
+      "bounds": [
+        -49,
+        49,
+        -62.5,
+        -58,
+        1.18,
+        2.06
+      ],
+      "finish": "signal",
+      "bevel": 0
+    },
+    {
+      "name": "Ramp",
+      "shape": "obox",
+      "half": [
+        54.5,
+        20.831,
+        0.7
+      ],
+      "center": [
+        0,
+        -13.804,
+        7.053
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "enamel",
+      "bevel": 0.1
+    },
+    {
+      "name": "CurbL",
+      "shape": "obox",
+      "half": [
+        2.21,
+        20.831,
+        1.68
+      ],
+      "center": [
+        -55.21,
+        -14.244,
+        8.562
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "CurbR",
+      "shape": "obox",
+      "half": [
+        2.21,
+        20.831,
+        1.68
+      ],
+      "center": [
+        55.21,
+        -14.244,
+        8.562
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Deck",
+      "shape": "box",
+      "bounds": [
+        -54.8,
+        54.8,
+        4.4,
+        60.2,
+        11.15,
+        13.55
+      ],
+      "finish": "enamel",
+      "bevel": 0.08
+    },
+    {
+      "name": "CurbDeckL",
+      "shape": "box",
+      "bounds": [
+        -57.5,
+        -53.05,
+        4.6,
+        62.5,
+        12.15,
+        16
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "CurbDeckR",
+      "shape": "box",
+      "bounds": [
+        53.05,
+        57.5,
+        4.6,
+        62.5,
+        12.15,
+        16
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "GripS0",
+      "shape": "obox",
+      "half": [
+        48.2,
+        1.25,
+        0.26
+      ],
+      "center": [
+        0,
+        -28.434,
+        3.646
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripS1",
+      "shape": "obox",
+      "half": [
+        48.2,
+        1.25,
+        0.26
+      ],
+      "center": [
+        0,
+        -22.034,
+        5.51
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripS2",
+      "shape": "obox",
+      "half": [
+        48.2,
+        1.25,
+        0.26
+      ],
+      "center": [
+        0,
+        -15.634,
+        7.374
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripS3",
+      "shape": "obox",
+      "half": [
+        48.2,
+        1.25,
+        0.26
+      ],
+      "center": [
+        0,
+        -9.234,
+        9.238
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripS4",
+      "shape": "obox",
+      "half": [
+        48.2,
+        1.25,
+        0.26
+      ],
+      "center": [
+        0,
+        -2.834,
+        11.102
+      ],
+      "axis": "X",
+      "angle": 16.238,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD0",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        12.3,
+        14.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD1",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        20.3,
+        22.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD2",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        28.3,
+        30.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD3",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        36.3,
+        38.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD4",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        44.3,
+        46.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "GripD5",
+      "shape": "box",
+      "bounds": [
+        -48.2,
+        48.2,
+        52.3,
+        54.7,
+        13.41,
+        14.02
+      ],
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "PostL0",
+      "shape": "box",
+      "bounds": [
+        -51.2,
+        -47.6,
+        -26.15,
+        -24.25,
+        0,
+        3.966
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostC0",
+      "shape": "box",
+      "bounds": [
+        -1.8,
+        1.8,
+        -26.15,
+        -24.25,
+        0,
+        3.966
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostR0",
+      "shape": "box",
+      "bounds": [
+        47.6,
+        51.2,
+        -26.15,
+        -24.25,
+        0,
+        3.966
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Tie0",
+      "shape": "box",
+      "bounds": [
+        -51.6,
+        51.6,
+        -26,
+        -24.4,
+        0,
+        1.25
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostL1",
+      "shape": "box",
+      "bounds": [
+        -51.2,
+        -47.6,
+        -16.55,
+        -14.65,
+        0,
+        6.762
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostC1",
+      "shape": "box",
+      "bounds": [
+        -1.8,
+        1.8,
+        -16.55,
+        -14.65,
+        0,
+        6.762
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostR1",
+      "shape": "box",
+      "bounds": [
+        47.6,
+        51.2,
+        -16.55,
+        -14.65,
+        0,
+        6.762
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Tie1",
+      "shape": "box",
+      "bounds": [
+        -51.6,
+        51.6,
+        -16.4,
+        -14.8,
+        0,
+        1.25
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostL2",
+      "shape": "box",
+      "bounds": [
+        -51.2,
+        -47.6,
+        -6.95,
+        -5.05,
+        0,
+        9.558
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostC2",
+      "shape": "box",
+      "bounds": [
+        -1.8,
+        1.8,
+        -6.95,
+        -5.05,
+        0,
+        9.558
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostR2",
+      "shape": "box",
+      "bounds": [
+        47.6,
+        51.2,
+        -6.95,
+        -5.05,
+        0,
+        9.558
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Tie2",
+      "shape": "box",
+      "bounds": [
+        -51.6,
+        51.6,
+        -6.8,
+        -5.2,
+        0,
+        1.25
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "StringerL",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        -48.8,
+        6.2,
+        60.5,
+        0,
+        12.4
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "StringerC",
+      "shape": "box",
+      "bounds": [
+        -2.2,
+        2.2,
+        6.2,
+        60.5,
+        0,
+        12.4
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "StringerR",
+      "shape": "box",
+      "bounds": [
+        48.8,
+        52.6,
+        6.2,
+        60.5,
+        0,
+        12.4
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Knee",
+      "shape": "box",
+      "bounds": [
+        -51.2,
+        51.2,
+        3.2,
+        8.6,
+        0,
+        12.4
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Traverse",
+      "shape": "box",
+      "bounds": [
+        -51.2,
+        51.2,
+        34.2,
+        37.6,
+        0,
+        5.4
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "LugLA",
+      "shape": "box",
+      "bounds": [
+        -56.85,
+        -54.25,
+        16,
+        29.5,
+        0,
+        13.75
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "LugLALo",
+      "shape": "box",
+      "bounds": [
+        -57.5,
+        -55.65,
+        16,
+        29.5,
+        0,
+        11.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLA0",
+      "shape": "cylinder",
+      "center": [
+        -56.8,
+        20.45,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashLA0",
+      "shape": "cylinder",
+      "center": [
+        -57.11,
+        20.45,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLA1",
+      "shape": "cylinder",
+      "center": [
+        -56.8,
+        25.05,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashLA1",
+      "shape": "cylinder",
+      "center": [
+        -57.11,
+        25.05,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LugLB",
+      "shape": "box",
+      "bounds": [
+        -56.85,
+        -54.25,
+        40.5,
+        54,
+        0,
+        13.75
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "LugLBLo",
+      "shape": "box",
+      "bounds": [
+        -57.5,
+        -55.65,
+        40.5,
+        54,
+        0,
+        11.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLB0",
+      "shape": "cylinder",
+      "center": [
+        -56.8,
+        44.95,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashLB0",
+      "shape": "cylinder",
+      "center": [
+        -57.11,
+        44.95,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLB1",
+      "shape": "cylinder",
+      "center": [
+        -56.8,
+        49.55,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashLB1",
+      "shape": "cylinder",
+      "center": [
+        -57.11,
+        49.55,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LugRA",
+      "shape": "box",
+      "bounds": [
+        54.25,
+        56.85,
+        16,
+        29.5,
+        0,
+        13.75
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "LugRALo",
+      "shape": "box",
+      "bounds": [
+        55.65,
+        57.5,
+        16,
+        29.5,
+        0,
+        11.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRA0",
+      "shape": "cylinder",
+      "center": [
+        56.8,
+        20.45,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashRA0",
+      "shape": "cylinder",
+      "center": [
+        57.11,
+        20.45,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRA1",
+      "shape": "cylinder",
+      "center": [
+        56.8,
+        25.05,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashRA1",
+      "shape": "cylinder",
+      "center": [
+        57.11,
+        25.05,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LugRB",
+      "shape": "box",
+      "bounds": [
+        54.25,
+        56.85,
+        40.5,
+        54,
+        0,
+        13.75
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "LugRBLo",
+      "shape": "box",
+      "bounds": [
+        55.65,
+        57.5,
+        40.5,
+        54,
+        0,
+        11.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRB0",
+      "shape": "cylinder",
+      "center": [
+        56.8,
+        44.95,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashRB0",
+      "shape": "cylinder",
+      "center": [
+        57.11,
+        44.95,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRB1",
+      "shape": "cylinder",
+      "center": [
+        56.8,
+        49.55,
+        6.55
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 1.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashRB1",
+      "shape": "cylinder",
+      "center": [
+        57.11,
+        49.55,
+        6.55
+      ],
+      "axis": "X",
+      "r": 1.22,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "FishL",
+      "shape": "box",
+      "bounds": [
+        -52.4,
+        -45.6,
+        59.15,
+        61.9,
+        2.55,
+        11.15
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "FishLHi",
+      "shape": "box",
+      "bounds": [
+        -52.4,
+        -45.6,
+        60.15,
+        62.5,
+        9.85,
+        11.45
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "FishLLo",
+      "shape": "box",
+      "bounds": [
+        -52.4,
+        -45.6,
+        60.15,
+        62.5,
+        2.15,
+        3.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishL0",
+      "shape": "cylinder",
+      "center": [
+        -50.6,
+        61.825,
+        6.15
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishL0",
+      "shape": "cylinder",
+      "center": [
+        -50.6,
+        62.11,
+        6.15
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishL1",
+      "shape": "cylinder",
+      "center": [
+        -47.4,
+        61.825,
+        8.35
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishL1",
+      "shape": "cylinder",
+      "center": [
+        -47.4,
+        62.11,
+        8.35
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "FishR",
+      "shape": "box",
+      "bounds": [
+        45.6,
+        52.4,
+        59.15,
+        61.9,
+        2.55,
+        11.15
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "FishRHi",
+      "shape": "box",
+      "bounds": [
+        45.6,
+        52.4,
+        60.15,
+        62.5,
+        9.85,
+        11.45
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "FishRLo",
+      "shape": "box",
+      "bounds": [
+        45.6,
+        52.4,
+        60.15,
+        62.5,
+        2.15,
+        3.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishR0",
+      "shape": "cylinder",
+      "center": [
+        47.4,
+        61.825,
+        6.15
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishR0",
+      "shape": "cylinder",
+      "center": [
+        47.4,
+        62.11,
+        6.15
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishR1",
+      "shape": "cylinder",
+      "center": [
+        50.6,
+        61.825,
+        8.35
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishR1",
+      "shape": "cylinder",
+      "center": [
+        50.6,
+        62.11,
+        8.35
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "FishC",
+      "shape": "box",
+      "bounds": [
+        -7.4,
+        7.4,
+        59.15,
+        61.9,
+        2.55,
+        11.15
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "FishCHi",
+      "shape": "box",
+      "bounds": [
+        -7.4,
+        7.4,
+        60.15,
+        62.5,
+        9.85,
+        11.45
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "FishCLo",
+      "shape": "box",
+      "bounds": [
+        -7.4,
+        7.4,
+        60.15,
+        62.5,
+        2.15,
+        3.85
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishC0",
+      "shape": "cylinder",
+      "center": [
+        -4.6,
+        61.825,
+        6.35
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishC0",
+      "shape": "cylinder",
+      "center": [
+        -4.6,
+        62.11,
+        6.35
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BoltFishC1",
+      "shape": "cylinder",
+      "center": [
+        4.6,
+        61.825,
+        8.15
+      ],
+      "axis": "Y",
+      "r": 0.68,
+      "length": 1.35,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "WashFishC1",
+      "shape": "cylinder",
+      "center": [
+        4.6,
+        62.11,
+        8.15
+      ],
+      "axis": "Y",
+      "r": 1.18,
+      "length": 0.22,
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Index",
+      "shape": "box",
+      "bounds": [
+        -3.15,
+        3.15,
+        60.35,
+        62.22,
+        5.35,
+        8.85
+      ],
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "Apron",
+      "shape": "box",
+      "bounds": [
+        -45.6,
+        45.6,
+        58.4,
+        62.22,
+        0,
+        2.45
+      ],
+      "finish": "steel",
+      "bevel": 0
+    }
+  ]
+}

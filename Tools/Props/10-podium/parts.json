@@ -1,0 +1,266 @@
+{
+  "recipe": "assembly",
+  "designer": "piste",
+  "title": "Three-place awards podium",
+  "target_cm": [270, 90, 68],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Chassis",
+      "shape": "box",
+      "bounds": [-135, 135, -45, 45, 0, 6],
+      "finish": "graphite",
+      "bevel": 1.6
+    },
+    {
+      "name": "Rank2Riser",
+      "shape": "box",
+      "bounds": [-134.5, -45.5, -43, 43, 5, 45],
+      "finish": "ivory",
+      "bevel": 2.7
+    },
+    {
+      "name": "Rank2Rim",
+      "shape": "box",
+      "bounds": [-134.8, -45.2, -44, 44, 44, 47],
+      "finish": "steel",
+      "bevel": 0.8
+    },
+    {
+      "name": "Rank2Tread",
+      "shape": "box",
+      "bounds": [-134.1, -45.9, -43, 43, 46.5, 50],
+      "finish": "rubber",
+      "bevel": 1
+    },
+    {
+      "name": "Rank2Plate",
+      "shape": "box",
+      "bounds": [-105.54, -74.46, -44.2, -42, 9.46, 40.54],
+      "finish": "graphite",
+      "bevel": 0.7
+    },
+    {
+      "name": "Rank2Digita",
+      "shape": "box",
+      "bounds": [-96.66, -83.34, -44.85, -43.9, 33.88, 37.21],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank2Digitb",
+      "shape": "box",
+      "bounds": [-85.56, -82.23, -44.85, -43.9, 26.221, 34.657],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank2Digitd",
+      "shape": "box",
+      "bounds": [-96.66, -83.34, -44.85, -43.9, 12.79, 16.12],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank2Digite",
+      "shape": "box",
+      "bounds": [-97.77, -94.44, -44.85, -43.9, 15.343, 23.779],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank2Digitg",
+      "shape": "box",
+      "bounds": [-96.66, -83.34, -44.85, -43.9, 23.335, 26.665],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank2LTrim",
+      "shape": "box",
+      "bounds": [-126.3, -121.7, -44, -42.4, 9, 41],
+      "finish": "enamel",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank2LTreadBand",
+      "shape": "box",
+      "bounds": [-129, -51, -35.5, -32.5, 49.6, 50.08],
+      "finish": "graphite"
+    },
+    {
+      "name": "Rank2RTrim",
+      "shape": "box",
+      "bounds": [-58.3, -53.7, -44, -42.4, 9, 41],
+      "finish": "enamel",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank2RTreadBand",
+      "shape": "box",
+      "bounds": [-129, -51, 32.5, 35.5, 49.6, 50.08],
+      "finish": "graphite"
+    },
+    {
+      "name": "Rank1Riser",
+      "shape": "box",
+      "bounds": [-44.5, 44.5, -43, 43, 5, 63],
+      "finish": "enamel",
+      "bevel": 2.7
+    },
+    {
+      "name": "Rank1Rim",
+      "shape": "box",
+      "bounds": [-44.8, 44.8, -44, 44, 62, 65],
+      "finish": "steel",
+      "bevel": 0.8
+    },
+    {
+      "name": "Rank1Tread",
+      "shape": "box",
+      "bounds": [-44.1, 44.1, -43, 43, 64.5, 67.92],
+      "finish": "rubber",
+      "bevel": 1
+    },
+    {
+      "name": "Rank1Plate",
+      "shape": "box",
+      "bounds": [-21, 21, -44.2, -42, 13, 55],
+      "finish": "graphite",
+      "bevel": 0.7
+    },
+    {
+      "name": "Rank1Digitb",
+      "shape": "box",
+      "bounds": [-2.25, 2.25, -44.85, -43.9, 35.65, 47.05],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank1Digitc",
+      "shape": "box",
+      "bounds": [-2.25, 2.25, -44.85, -43.9, 20.95, 32.35],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank1LTrim",
+      "shape": "box",
+      "bounds": [-36.3, -31.7, -44, -42.4, 9, 59],
+      "finish": "ivory",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank1LTreadBand",
+      "shape": "box",
+      "bounds": [-39, 39, -35.5, -32.5, 67.6, 68],
+      "finish": "graphite"
+    },
+    {
+      "name": "Rank1RTrim",
+      "shape": "box",
+      "bounds": [31.7, 36.3, -44, -42.4, 9, 59],
+      "finish": "ivory",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank1RTreadBand",
+      "shape": "box",
+      "bounds": [-39, 39, 32.5, 35.5, 67.6, 68],
+      "finish": "graphite"
+    },
+    {
+      "name": "Rank3Riser",
+      "shape": "box",
+      "bounds": [45.5, 134.5, -43, 43, 5, 32],
+      "finish": "ivory",
+      "bevel": 2.7
+    },
+    {
+      "name": "Rank3Rim",
+      "shape": "box",
+      "bounds": [45.2, 134.8, -44, 44, 31, 34],
+      "finish": "steel",
+      "bevel": 0.8
+    },
+    {
+      "name": "Rank3Tread",
+      "shape": "box",
+      "bounds": [45.9, 134.1, -43, 43, 33.5, 37],
+      "finish": "rubber",
+      "bevel": 1
+    },
+    {
+      "name": "Rank3Plate",
+      "shape": "box",
+      "bounds": [79.64, 100.36, -44.2, -42, 8.14, 28.86],
+      "finish": "graphite",
+      "bevel": 0.7
+    },
+    {
+      "name": "Rank3Digita",
+      "shape": "box",
+      "bounds": [85.56, 94.44, -44.85, -43.9, 24.42, 26.64],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank3Digitb",
+      "shape": "box",
+      "bounds": [92.96, 95.18, -44.85, -43.9, 19.314, 24.938],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank3Digitc",
+      "shape": "box",
+      "bounds": [92.96, 95.18, -44.85, -43.9, 12.062, 17.686],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank3Digitd",
+      "shape": "box",
+      "bounds": [85.56, 94.44, -44.85, -43.9, 10.36, 12.58],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank3Digitg",
+      "shape": "box",
+      "bounds": [85.56, 94.44, -44.85, -43.9, 17.39, 19.61],
+      "finish": "ivory",
+      "bevel": 0.18
+    },
+    {
+      "name": "Rank3LTrim",
+      "shape": "box",
+      "bounds": [53.7, 58.3, -44, -42.4, 9, 28],
+      "finish": "enamel",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank3LTreadBand",
+      "shape": "box",
+      "bounds": [51, 129, -35.5, -32.5, 36.6, 37.08],
+      "finish": "graphite"
+    },
+    {
+      "name": "Rank3RTrim",
+      "shape": "box",
+      "bounds": [121.7, 126.3, -44, -42.4, 9, 28],
+      "finish": "enamel",
+      "bevel": 0.4
+    },
+    {
+      "name": "Rank3RTreadBand",
+      "shape": "box",
+      "bounds": [51, 129, 32.5, 35.5, 36.6, 37.08],
+      "finish": "graphite"
+    }
+  ]
+}

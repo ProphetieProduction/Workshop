@@ -1,0 +1,283 @@
+{
+  "recipe": "assembly",
+  "designer": "piste",
+  "title": "Collapsible lane cone with beacon",
+  "target_cm": [46, 46, 81],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Stage1",
+      "pivot_cm": [0, 0, 13.5],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Body"
+    },
+    {
+      "name": "Stage2",
+      "pivot_cm": [0, 0, 20.3],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage1"
+    },
+    {
+      "name": "Stage3",
+      "pivot_cm": [0, 0, 27.1],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage2"
+    },
+    {
+      "name": "Stage4",
+      "pivot_cm": [0, 0, 33.9],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage3"
+    },
+    {
+      "name": "Stage5",
+      "pivot_cm": [0, 0, 40.7],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage4"
+    },
+    {
+      "name": "Stage6",
+      "pivot_cm": [0, 0, 47.5],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage5"
+    },
+    {
+      "name": "Stage7",
+      "pivot_cm": [0, 0, 54.3],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage6"
+    },
+    {
+      "name": "Stage8",
+      "pivot_cm": [0, 0, 61.1],
+      "axis": "Z",
+      "slide_cm": -5.65,
+      "parent": "Stage7"
+    }
+  ],
+  "pieces": [
+    {
+      "name": "RubberFoot",
+      "shape": "box",
+      "bounds": [-23, 23, -23, 23, 0, 4.8],
+      "finish": "rubber",
+      "bevel": 1.95,
+      "pockets": [
+        [-5, 5, -21.5, -18.1, -0.5, 5.5],
+        [-5, 5, 18.1, 21.5, -0.5, 5.5]
+      ]
+    },
+    {
+      "name": "Socket",
+      "shape": "cylinder",
+      "center": [0, 0, 6.1],
+      "axis": "Z",
+      "r": 18.5,
+      "length": 3.8,
+      "finish": "graphite",
+      "bevel": 0.89
+    },
+    {
+      "name": "FootRing",
+      "shape": "cylinder",
+      "center": [0, 0, 8.7],
+      "axis": "Z",
+      "r": 18.1,
+      "length": 2.9,
+      "finish": "enamel",
+      "bevel": 0.97
+    },
+    {
+      "name": "LFrontPlug",
+      "shape": "cylinder",
+      "center": [-17.5, -17.5, 4.96],
+      "axis": "Z",
+      "r": 1.9,
+      "length": 1.1,
+      "finish": "signal",
+      "bevel": 0.32
+    },
+    {
+      "name": "LBackPlug",
+      "shape": "cylinder",
+      "center": [-17.5, 17.5, 4.96],
+      "axis": "Z",
+      "r": 1.9,
+      "length": 1.1,
+      "finish": "signal",
+      "bevel": 0.32
+    },
+    {
+      "name": "RFrontPlug",
+      "shape": "cylinder",
+      "center": [17.5, -17.5, 4.96],
+      "axis": "Z",
+      "r": 1.9,
+      "length": 1.1,
+      "finish": "signal",
+      "bevel": 0.32
+    },
+    {
+      "name": "RBackPlug",
+      "shape": "cylinder",
+      "center": [17.5, 17.5, 4.96],
+      "axis": "Z",
+      "r": 1.9,
+      "length": 1.1,
+      "finish": "signal",
+      "bevel": 0.32
+    },
+    {
+      "name": "Sleeve0",
+      "shape": "cylinder",
+      "center": [0, 0, 10.9],
+      "axis": "Z",
+      "r": 17.4,
+      "length": 8.4,
+      "finish": "signal",
+      "bevel": 1.01
+    },
+    {
+      "name": "Sleeve1",
+      "shape": "cylinder",
+      "center": [0, 0, 17.7],
+      "axis": "Z",
+      "r": 15.82,
+      "length": 8.4,
+      "finish": "signal",
+      "bevel": 1.01,
+      "joint": "Stage1"
+    },
+    {
+      "name": "Sleeve2",
+      "shape": "cylinder",
+      "center": [0, 0, 24.5],
+      "axis": "Z",
+      "r": 14.24,
+      "length": 8.4,
+      "finish": "ivory",
+      "bevel": 1.01,
+      "joint": "Stage2"
+    },
+    {
+      "name": "Sleeve3",
+      "shape": "cylinder",
+      "center": [0, 0, 31.3],
+      "axis": "Z",
+      "r": 12.66,
+      "length": 8.4,
+      "finish": "ivory",
+      "bevel": 1.01,
+      "joint": "Stage3"
+    },
+    {
+      "name": "Sleeve4",
+      "shape": "cylinder",
+      "center": [0, 0, 38.1],
+      "axis": "Z",
+      "r": 11.08,
+      "length": 8.4,
+      "finish": "signal",
+      "bevel": 1.01,
+      "joint": "Stage4"
+    },
+    {
+      "name": "Sleeve5",
+      "shape": "cylinder",
+      "center": [0, 0, 44.9],
+      "axis": "Z",
+      "r": 9.5,
+      "length": 8.4,
+      "finish": "signal",
+      "bevel": 1.01,
+      "joint": "Stage5"
+    },
+    {
+      "name": "Sleeve6",
+      "shape": "cylinder",
+      "center": [0, 0, 51.7],
+      "axis": "Z",
+      "r": 7.92,
+      "length": 8.4,
+      "finish": "ivory",
+      "bevel": 1.01,
+      "joint": "Stage6"
+    },
+    {
+      "name": "Sleeve7",
+      "shape": "cylinder",
+      "center": [0, 0, 58.5],
+      "axis": "Z",
+      "r": 6.34,
+      "length": 8.4,
+      "finish": "ivory",
+      "bevel": 1.01,
+      "joint": "Stage7"
+    },
+    {
+      "name": "Sleeve8",
+      "shape": "cylinder",
+      "center": [0, 0, 65.3],
+      "axis": "Z",
+      "r": 4.76,
+      "length": 8.4,
+      "finish": "signal",
+      "bevel": 1.01,
+      "joint": "Stage8"
+    },
+    {
+      "name": "Bezel",
+      "shape": "cylinder",
+      "center": [0, 0, 70.35],
+      "axis": "Z",
+      "r": 4.9,
+      "length": 3.5,
+      "finish": "graphite",
+      "bevel": 0.5,
+      "joint": "Stage8"
+    },
+    {
+      "name": "Beacon",
+      "shape": "cylinder",
+      "center": [0, 0, 74.8],
+      "axis": "Z",
+      "r": 4.18,
+      "length": 7.4,
+      "finish": "signal",
+      "bevel": 0.44,
+      "joint": "Stage8"
+    },
+    {
+      "name": "LensBand",
+      "shape": "cylinder",
+      "center": [0, 0, 75.25],
+      "axis": "Z",
+      "r": 4.37,
+      "length": 1.1,
+      "finish": "ivory",
+      "bevel": 0.2,
+      "joint": "Stage8"
+    },
+    {
+      "name": "Switch",
+      "shape": "cylinder",
+      "center": [0, 0, 79.55],
+      "axis": "Z",
+      "r": 4.61,
+      "length": 2.9,
+      "finish": "graphite",
+      "bevel": 0.78,
+      "joint": "Stage8"
+    }
+  ]
+}

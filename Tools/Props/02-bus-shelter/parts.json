@@ -1,0 +1,483 @@
+{
+  "recipe": "assembly",
+  "designer": "mobilier",
+  "target_cm": [356, 166, 252],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Canopy",
+      "shape": "box",
+      "bounds": [-178, 178, -83, 83, 241, 252],
+      "finish": "enamel",
+      "bevel": 4.65
+    },
+    {
+      "name": "Soffit",
+      "shape": "box",
+      "bounds": [-173, 173, -78, 78, 235, 241.7],
+      "finish": "ivory",
+      "bevel": 2.65
+    },
+    {
+      "name": "Gutter",
+      "shape": "box",
+      "bounds": [-174, 174, 71, 81, 230, 239],
+      "finish": "graphite",
+      "bevel": 2.45
+    },
+    {
+      "name": "LampChannel",
+      "shape": "box",
+      "bounds": [-134, 134, -61, -48, 231.75, 236],
+      "finish": "graphite",
+      "bevel": 1.6
+    },
+    {
+      "name": "Diffuser",
+      "shape": "box",
+      "bounds": [-126, 126, -59, -50, 230.25, 232.5],
+      "finish": "ivory",
+      "bevel": 0.85
+    },
+    {
+      "name": "Anchor_0",
+      "shape": "box",
+      "bounds": [-162, -140, 46, 74, 0, 4],
+      "finish": "steel",
+      "bevel": 1.2
+    },
+    {
+      "name": "Boot_0",
+      "shape": "box",
+      "bounds": [-159, -143, 50, 70, 3.65, 16],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Post_0",
+      "shape": "box",
+      "bounds": [-156.8, -145.2, 53, 67, 14, 235.5],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Rafter_0",
+      "shape": "box",
+      "bounds": [-156.3, -145.7, -72, 72, 226.5, 235.5],
+      "finish": "graphite",
+      "bevel": 1.85
+    },
+    {
+      "name": "Knee_0",
+      "shape": "tube",
+      "points": [
+        [-151, 60, 182],
+        [-151, 55, 186],
+        [-151, 12, 226],
+        [-151, 8, 230]
+      ],
+      "r": 4.3,
+      "finish": "steel"
+    },
+    {
+      "name": "Anchor_1",
+      "shape": "box",
+      "bounds": [33, 55, 46, 74, 0, 4],
+      "finish": "steel",
+      "bevel": 1.2
+    },
+    {
+      "name": "Boot_1",
+      "shape": "box",
+      "bounds": [36, 52, 50, 70, 3.65, 16],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Post_1",
+      "shape": "box",
+      "bounds": [38.2, 49.8, 53, 67, 14, 235.5],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Rafter_1",
+      "shape": "box",
+      "bounds": [38.7, 49.3, -72, 72, 226.5, 235.5],
+      "finish": "graphite",
+      "bevel": 1.85
+    },
+    {
+      "name": "Knee_1",
+      "shape": "tube",
+      "points": [
+        [44, 60, 182],
+        [44, 55, 186],
+        [44, 12, 226],
+        [44, 8, 230]
+      ],
+      "r": 4.3,
+      "finish": "steel"
+    },
+    {
+      "name": "Anchor_2",
+      "shape": "box",
+      "bounds": [140, 162, 46, 74, 0, 4],
+      "finish": "steel",
+      "bevel": 1.2
+    },
+    {
+      "name": "Boot_2",
+      "shape": "box",
+      "bounds": [143, 159, 50, 70, 3.65, 16],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Post_2",
+      "shape": "box",
+      "bounds": [145.2, 156.8, 53, 67, 14, 235.5],
+      "finish": "graphite",
+      "bevel": 2.3
+    },
+    {
+      "name": "Rafter_2",
+      "shape": "box",
+      "bounds": [145.7, 156.3, -72, 72, 226.5, 235.5],
+      "finish": "graphite",
+      "bevel": 1.85
+    },
+    {
+      "name": "Knee_2",
+      "shape": "tube",
+      "points": [
+        [151, 60, 182],
+        [151, 55, 186],
+        [151, 12, 226],
+        [151, 8, 230]
+      ],
+      "r": 4.3,
+      "finish": "steel"
+    },
+    {
+      "name": "RearScreen",
+      "shape": "box",
+      "bounds": [-150, 149, 58, 62, 14.5, 100],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "BackRail",
+      "shape": "box",
+      "bounds": [-154, 154, 55, 65, 98, 105],
+      "finish": "steel",
+      "bevel": 2
+    },
+    {
+      "name": "Header",
+      "shape": "box",
+      "bounds": [-153, 153, 56, 64, 208, 221],
+      "finish": "ivory",
+      "bevel": 1.5
+    },
+    {
+      "name": "Louvre_0",
+      "shape": "box",
+      "bounds": [-149, 43, 57, 63, 118, 128],
+      "finish": "ivory",
+      "bevel": 1.7
+    },
+    {
+      "name": "Louvre_1",
+      "shape": "box",
+      "bounds": [-149, 43, 57, 63, 142, 152],
+      "finish": "ivory",
+      "bevel": 1.7
+    },
+    {
+      "name": "Louvre_2",
+      "shape": "box",
+      "bounds": [-149, 43, 57, 63, 166, 176],
+      "finish": "ivory",
+      "bevel": 1.7
+    },
+    {
+      "name": "Louvre_3",
+      "shape": "box",
+      "bounds": [-149, 43, 57, 63, 190, 200],
+      "finish": "ivory",
+      "bevel": 1.7
+    },
+    {
+      "name": "WindFoot",
+      "shape": "box",
+      "bounds": [-161, -141, -60, -38, 0, 4],
+      "finish": "steel",
+      "bevel": 1.2
+    },
+    {
+      "name": "Corner",
+      "shape": "box",
+      "bounds": [-156, -146, -54, -44, 3.5, 230],
+      "finish": "graphite",
+      "bevel": 2.4
+    },
+    {
+      "name": "Windbreak",
+      "shape": "box",
+      "bounds": [-153, -149, -48, 59, 15, 99],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "SideRail",
+      "shape": "box",
+      "bounds": [-155, -147, -49, 60, 97, 105],
+      "finish": "steel",
+      "bevel": 2
+    },
+    {
+      "name": "Visor",
+      "shape": "box",
+      "bounds": [-154, -148, -48, 60, 199, 215],
+      "finish": "ivory",
+      "bevel": 1.8
+    },
+    {
+      "name": "SeatBrace_0",
+      "shape": "tube",
+      "points": [
+        [-122, 60, 20],
+        [-122, 13, 20],
+        [-122, 9.5798, 20.6031],
+        [-122, 6.5721, 22.3396],
+        [-122, 4.3397, 25],
+        [-122, 3.1519, 28.2635],
+        [-122, 3.1519, 31.7365],
+        [-122, 4.3397, 35],
+        [-122, 6.5721, 37.6604],
+        [-122, 9.5798, 39.3969],
+        [-122, 13, 40],
+        [-122, 60, 40]
+      ],
+      "r": 2.95,
+      "finish": "graphite"
+    },
+    {
+      "name": "SeatBrace_1",
+      "shape": "tube",
+      "points": [
+        [15, 60, 20],
+        [15, 13, 20],
+        [15, 9.5798, 20.6031],
+        [15, 6.5721, 22.3396],
+        [15, 4.3397, 25],
+        [15, 3.1519, 28.2635],
+        [15, 3.1519, 31.7365],
+        [15, 4.3397, 35],
+        [15, 6.5721, 37.6604],
+        [15, 9.5798, 39.3969],
+        [15, 13, 40],
+        [15, 60, 40]
+      ],
+      "r": 2.95,
+      "finish": "graphite"
+    },
+    {
+      "name": "Seat_0",
+      "shape": "box",
+      "bounds": [-140, 33, 6, 16, 42.5, 47],
+      "finish": "ivory",
+      "bevel": 1.35
+    },
+    {
+      "name": "Seat_1",
+      "shape": "box",
+      "bounds": [-140, 33, 17, 27, 42.5, 47],
+      "finish": "ivory",
+      "bevel": 1.35
+    },
+    {
+      "name": "Seat_2",
+      "shape": "box",
+      "bounds": [-140, 33, 28, 38, 42.5, 47],
+      "finish": "ivory",
+      "bevel": 1.35
+    },
+    {
+      "name": "Seat_3",
+      "shape": "box",
+      "bounds": [-140, 33, 39, 49, 42.5, 47],
+      "finish": "ivory",
+      "bevel": 1.35
+    },
+    {
+      "name": "Backpad",
+      "shape": "box",
+      "bounds": [-139, 32, 50, 59, 64, 88],
+      "finish": "graphite",
+      "bevel": 3.7
+    },
+    {
+      "name": "InfoCase",
+      "shape": "box",
+      "bounds": [53, 141, 51, 60, 110, 213],
+      "finish": "graphite",
+      "bevel": 2.5
+    },
+    {
+      "name": "RoutePanel",
+      "shape": "box",
+      "bounds": [58, 136, 49, 52, 115, 208],
+      "finish": "ivory",
+      "bevel": 1.05
+    },
+    {
+      "name": "RouteLine",
+      "shape": "box",
+      "bounds": [66, 69, 48.25, 49.5, 125, 197],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "Stop_0",
+      "shape": "cylinder",
+      "center": [67.5, 48.25, 126],
+      "r": 3,
+      "length": 1.7,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Schedule_0",
+      "shape": "box",
+      "bounds": [77, 119, 48.15, 49.45, 124.1, 127.9],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Stop_1",
+      "shape": "cylinder",
+      "center": [67.5, 48.25, 143.25],
+      "r": 4.35,
+      "length": 1.7,
+      "axis": "Y",
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "Schedule_1",
+      "shape": "box",
+      "bounds": [77, 130, 48.15, 49.45, 141.35, 145.15],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Stop_2",
+      "shape": "cylinder",
+      "center": [67.5, 48.25, 160.5],
+      "r": 3,
+      "length": 1.7,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Schedule_2",
+      "shape": "box",
+      "bounds": [77, 112, 48.15, 49.45, 158.6, 162.4],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Stop_3",
+      "shape": "cylinder",
+      "center": [67.5, 48.25, 177.75],
+      "r": 3,
+      "length": 1.7,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Schedule_3",
+      "shape": "box",
+      "bounds": [77, 122, 48.15, 49.45, 175.85, 179.65],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Stop_4",
+      "shape": "cylinder",
+      "center": [67.5, 48.25, 195],
+      "r": 3,
+      "length": 1.7,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Schedule_4",
+      "shape": "box",
+      "bounds": [77, 107, 48.15, 49.45, 193.1, 196.9],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Sign",
+      "shape": "box",
+      "bounds": [-164, -114, -81, -72, 202, 242],
+      "finish": "graphite",
+      "bevel": 3.4
+    },
+    {
+      "name": "Bus",
+      "shape": "box",
+      "bounds": [-154, -124, -82.1, -80.4, 211, 234],
+      "finish": "ivory",
+      "bevel": 0.7,
+      "pockets": [
+        [-151, -127, -84, -79, 219, 230]
+      ]
+    },
+    {
+      "name": "Wheel_L",
+      "shape": "box",
+      "bounds": [-150.6, -145.4, -82, -80.1, 207.5, 212.75],
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "Headlamp_L",
+      "shape": "cylinder",
+      "center": [-148, -82.25, 215],
+      "r": 1.85,
+      "length": 0.8,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "Wheel_R",
+      "shape": "box",
+      "bounds": [-132.6, -127.4, -82, -80.1, 207.5, 212.75],
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "Headlamp_R",
+      "shape": "cylinder",
+      "center": [-130, -82.25, 215],
+      "r": 1.85,
+      "length": 0.8,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.2
+    }
+  ]
+}

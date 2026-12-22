@@ -1,0 +1,61 @@
+{
+  "recipe": "assembly",
+  "designer": "colette",
+  "title": "Distributeur de ruban d'emballage",
+  "target_cm": [34, 19, 22],
+  "bake": { "resolution": 1024, "margin_px": 4 },
+  "catalog": { "name": "Distributeur de ruban d'emballage", "category": "Tools" },
+  "pieces": [
+    { "name": "FootFL", "shape": "box", "bounds": [-15.5, -11.5, -8.8, -5.6, 0, 0.7], "finish": "rubber", "bevel": 0.12 },
+    { "name": "FootFR", "shape": "box", "bounds": [11.5, 15.5, -8.8, -5.6, 0, 0.7], "finish": "rubber", "bevel": 0.12 },
+    { "name": "FootBL", "shape": "box", "bounds": [-15.5, -11.5, 5.6, 8.8, 0, 0.7], "finish": "rubber", "bevel": 0.12 },
+    { "name": "FootBR", "shape": "box", "bounds": [11.5, 15.5, 5.6, 8.8, 0, 0.7], "finish": "rubber", "bevel": 0.12 },
+
+    { "name": "FixingBase", "shape": "box", "bounds": [-16.6, 16.6, -9.5, 9.5, 0.5, 2.2], "finish": "graphite", "bevel": 0.25 },
+    { "name": "BoltFL", "shape": "cylinder", "axis": "Z", "center": [-14.2, -8.85, 2.5], "r": 0.62, "length": 0.8, "finish": "steel", "bevel": 0.08 },
+    { "name": "BoltFR", "shape": "cylinder", "axis": "Z", "center": [14.2, -8.85, 2.5], "r": 0.62, "length": 0.8, "finish": "steel", "bevel": 0.08 },
+    { "name": "BoltBL", "shape": "cylinder", "axis": "Z", "center": [-14.2, 8.85, 2.5], "r": 0.62, "length": 0.8, "finish": "steel", "bevel": 0.08 },
+    { "name": "BoltBR", "shape": "cylinder", "axis": "Z", "center": [14.2, 8.85, 2.5], "r": 0.62, "length": 0.8, "finish": "steel", "bevel": 0.08 },
+
+    { "name": "Deck", "shape": "box", "bounds": [-15.4, 15.4, -8.4, 8.6, 2.0, 3.6], "finish": "enamel", "bevel": 0.3 },
+
+    { "name": "CheekL", "shape": "box", "bounds": [-14.6, -12.2, -4.6, 7.6, 3.4, 20.6], "finish": "enamel", "bevel": 0.3 },
+    { "name": "CheekR", "shape": "box", "bounds": [12.2, 14.6, -4.6, 7.6, 3.4, 20.6], "finish": "enamel", "bevel": 0.3 },
+    { "name": "RearBridge", "shape": "box", "bounds": [-14.6, 14.6, 6.0, 8.2, 17.8, 22.0], "finish": "enamel", "bevel": 0.3 },
+    { "name": "RearPost", "shape": "box", "bounds": [-13.8, 13.8, 6.4, 8.0, 3.4, 18.2], "finish": "graphite", "bevel": 0.2 },
+
+    { "name": "GripL", "shape": "box", "bounds": [-17.0, -14.4, -1.8, 4.4, 8.2, 16.6], "finish": "rubber", "bevel": 0.25 },
+    { "name": "GripR", "shape": "box", "bounds": [14.4, 17.0, -1.8, 4.4, 8.2, 16.6], "finish": "rubber", "bevel": 0.25 },
+    { "name": "GripRibL1", "shape": "box", "bounds": [-17.0, -16.55, -1.4, 4.0, 9.6, 10.2], "finish": "graphite", "bevel": 0.05 },
+    { "name": "GripRibL2", "shape": "box", "bounds": [-17.0, -16.55, -1.4, 4.0, 11.6, 12.2], "finish": "graphite", "bevel": 0.05 },
+    { "name": "GripRibL3", "shape": "box", "bounds": [-17.0, -16.55, -1.4, 4.0, 13.6, 14.2], "finish": "graphite", "bevel": 0.05 },
+    { "name": "GripRibR1", "shape": "box", "bounds": [16.55, 17.0, -1.4, 4.0, 9.6, 10.2], "finish": "graphite", "bevel": 0.05 },
+    { "name": "GripRibR2", "shape": "box", "bounds": [16.55, 17.0, -1.4, 4.0, 11.6, 12.2], "finish": "graphite", "bevel": 0.05 },
+    { "name": "GripRibR3", "shape": "box", "bounds": [16.55, 17.0, -1.4, 4.0, 13.6, 14.2], "finish": "graphite", "bevel": 0.05 },
+
+    { "name": "Spindle", "shape": "cylinder", "axis": "X", "center": [0, 1.8, 12.6], "r": 1.35, "length": 26.0, "finish": "steel", "bevel": 0.08 },
+    { "name": "HubL", "shape": "cylinder", "axis": "X", "center": [-12.0, 1.8, 12.6], "r": 3.9, "length": 0.7, "finish": "graphite", "bevel": 0.08 },
+    { "name": "HubR", "shape": "cylinder", "axis": "X", "center": [12.0, 1.8, 12.6], "r": 3.9, "length": 0.7, "finish": "graphite", "bevel": 0.08 },
+    { "name": "TapeRoll", "shape": "cylinder", "axis": "X", "center": [0, 1.8, 12.6], "r": 7.5, "length": 23.2, "finish": "ivory", "bevel": 0.12 },
+    { "name": "CoreRing", "shape": "cylinder", "axis": "X", "center": [0, 1.8, 12.6], "r": 3.85, "length": 23.5, "finish": "graphite", "bevel": 0.06 },
+
+    { "name": "TapeStrip", "shape": "obox", "half": [5.2, 4.3, 0.14], "center": [0, -2.6, 6.75], "axis": "X", "angle": -21, "finish": "ivory", "bevel": 0.03 },
+    { "name": "TapeLead", "shape": "box", "bounds": [-5.2, 5.2, -8.3, -6.2, 7.55, 7.95], "finish": "ivory", "bevel": 0.03 },
+
+    { "name": "GuideArmL", "shape": "box", "bounds": [-14.6, -12.2, -8.6, -4.2, 3.4, 8.6], "finish": "enamel", "bevel": 0.22 },
+    { "name": "GuideArmR", "shape": "box", "bounds": [12.2, 14.6, -8.6, -4.2, 3.4, 8.6], "finish": "enamel", "bevel": 0.22 },
+    { "name": "GuideRoller", "shape": "cylinder", "axis": "X", "center": [0, -6.5, 7.0], "r": 1.15, "length": 25.0, "finish": "steel", "bevel": 0.06 },
+    { "name": "GuidePlate", "shape": "box", "bounds": [-12.4, 12.4, -8.4, -6.2, 6.6, 7.7], "finish": "steel", "bevel": 0.08 },
+
+    { "name": "CutterBar", "shape": "box", "bounds": [-12.6, 12.6, -9.15, -7.7, 5.5, 7.3], "finish": "steel", "bevel": 0.08 },
+    { "name": "Tooth1", "shape": "box", "bounds": [-11.4, -10.2, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth2", "shape": "box", "bounds": [-8.6, -7.4, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth3", "shape": "box", "bounds": [-5.8, -4.6, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth4", "shape": "box", "bounds": [-3.0, -1.8, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth5", "shape": "box", "bounds": [-0.2, 1.0, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth6", "shape": "box", "bounds": [2.6, 3.8, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth7", "shape": "box", "bounds": [5.4, 6.6, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth8", "shape": "box", "bounds": [8.2, 9.4, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 },
+    { "name": "Tooth9", "shape": "box", "bounds": [10.6, 11.6, -9.5, -8.9, 6.7, 7.7], "finish": "steel", "bevel": 0.03 }
+  ]
+}

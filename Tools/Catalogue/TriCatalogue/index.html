@@ -1,0 +1,805 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/langue/langue.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="catalogue.title">Sort the catalog</title>
+<link rel="icon" href="/icone/Catalogue.ico">
+<link rel="stylesheet" href="/visionneuse/visionneuse.css">
+<style>
+:root{--bg:#14161a;--pan:#1d2025;--pan2:#262a31;--txt:#e8eaed;--dim:#9aa0a8;--vert:#2e9e4f;--rouge:#c93a3a;--bleu:#4a8fe0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 "Segoe UI",system-ui,sans-serif;height:100vh;display:flex;overflow:hidden}
+#gauche{width:300px;min-width:220px;background:var(--pan);padding:12px;overflow:auto;border-right:1px solid #000}
+#centre{flex:1;display:flex;flex-direction:column;min-width:0;padding:12px;gap:10px}
+select,input[type=text],button{font:inherit;color:var(--txt);background:var(--pan2);border:1px solid #3a3f48;border-radius:8px;padding:8px}
+select,input[type=text]{width:100%;margin-bottom:6px}
+button{cursor:pointer}
+button:hover{border-color:var(--bleu)}
+.tree div.n{padding:5px 6px;border-radius:6px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree div.n:hover{background:var(--pan2)}
+.tree div.n.sel{background:var(--bleu);color:#fff}
+.tree .c{margin-left:14px}
+.tree .cnt{color:var(--dim);font-size:13px}
+#ftypes{display:flex;flex-direction:column;gap:1px;margin:0 0 8px;font-size:13px;color:var(--dim)}
+#ftypes label{display:flex;gap:6px;align-items:center;cursor:pointer}
+#ftypes input{margin:0;flex:none}
+.tree div.n.sel .cnt{color:#dfe}
+#haut{display:flex;align-items:center;gap:12px}
+#compteur{font-size:20px;font-weight:700;min-width:90px}
+#barre{flex:1;height:10px;background:var(--pan2);border-radius:5px;overflow:hidden}
+#barre i{display:block;height:100%;width:0;background:var(--vert);transition:width .2s}
+#scene{flex:1;min-height:200px;position:relative;background:radial-gradient(circle at 50% 40%,#2b3038,#101215);border-radius:12px;overflow:hidden;touch-action:pan-y}
+model-viewer{width:100%;height:100%;--poster-color:transparent;background:transparent}
+/* Aperçu de tout type (23 nov. 2026) : animation sur le mannequin, son, image, vidéo (visionneuse partagée du Workshop) */
+#vis{position:absolute;inset:0;display:none;padding:10px}
+#vis .vis-tete{display:none}
+#vis .vis-3d{background:transparent;min-height:0}
+#atelier{display:none;margin-left:8px;background:#4a8fe033;border:1px solid #4a8fe088;color:#cfe3ff;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit;font-size:14px}
+.correctif{color:#f0b84a}
+.perso{margin:2px 0 4px}.perso .bleu{color:#5aa9ff}.perso .fait{color:#7fd49a;margin-right:8px}.perso .manque{color:#e8a06a;margin-right:8px}
+#msg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:30px;color:var(--dim)}
+#gl,#gr{position:absolute;top:0;bottom:0;width:80px;display:flex;align-items:center;justify-content:center;font-size:60px;opacity:0;pointer-events:none}
+#gl{left:0;background:linear-gradient(90deg,rgba(201,58,58,.7),transparent)}
+#gr{right:0;background:linear-gradient(270deg,rgba(46,158,79,.7),transparent)}
+#info{display:flex;gap:16px;flex-wrap:wrap}
+#info>div{flex:1;min-width:260px}
+h2{margin:0 0 4px;font-size:22px}
+.dim{color:var(--dim)}
+#prompt{max-height:5.6em;overflow:auto;font-size:14px;color:var(--dim)}
+#fichiers{max-height:6em;overflow:auto;font-size:13px;color:var(--dim)}
+#btns{display:flex;gap:10px}
+#btns button{font-size:22px;font-weight:700;padding:16px;flex:1;border:0}
+#bg{background:var(--vert)}#be{background:var(--rouge)}#bc{background:#b9852a}
+#perks{margin-top:14px;font-size:13px;color:var(--dim);border-top:1px solid #000;padding-top:8px}
+#perks b{color:var(--txt)}#perks .urg{color:#ff7b6b}#perks .att{color:#f0b84a}
+#corr input{margin:0}#tagsin{margin-top:6px;font-size:14px}
+#modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20}
+#modal .boite{background:var(--pan);padding:22px;border-radius:14px;min-width:360px;max-width:92vw;box-shadow:0 10px 40px #000a}
+#modal label{margin-top:12px}
+.interrupteur{display:flex;align-items:center;gap:12px;margin:16px 0;cursor:pointer;user-select:none}
+.interrupteur .rail{width:56px;height:30px;border-radius:15px;background:#4a4f58;position:relative;transition:background .2s;flex:none}
+.interrupteur .bouton{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 4px #0006}
+.interrupteur.on .rail{background:var(--vert)}.interrupteur.on .bouton{left:29px}
+#anneau{position:fixed;width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none;display:none;z-index:30}
+#anneau svg{width:100%;height:100%}#anneau circle{fill:none;stroke-width:6}
+#anneau .fond{stroke:#ffffff33}
+#anneau .tour{stroke:var(--rouge);stroke-linecap:round;stroke-dasharray:176;stroke-dashoffset:176;transform:rotate(-90deg);transform-origin:center}
+#anneau.go .tour{animation:tour 2s linear forwards}
+@keyframes tour{to{stroke-dashoffset:0}}
+#dictee{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#000d;padding:10px 20px;border-radius:999px;display:none;max-width:80vw;z-index:25}
+#gauche{overflow-x:hidden}
+.champloupe{position:relative;margin-bottom:6px}
+.champloupe select{margin:0;padding-left:40px;text-overflow:ellipsis}
+.champloupe button{position:absolute;left:3px;top:50%;transform:translateY(-50%);z-index:1;border:0;background:transparent;padding:4px 8px;font-size:16px;line-height:1;border-radius:6px}
+.champloupe button:hover{background:#4a8fe033}
+textarea{font:inherit;color:var(--txt);background:var(--pan2);border:1px solid #3a3f48;border-radius:8px;padding:8px;width:100%;margin-bottom:6px;resize:vertical}
+.ligne{display:flex;gap:8px;align-items:center}
+details.stats summary{cursor:pointer;color:var(--dim);margin-top:8px;font-size:14px}
+details.stats label{font-size:13px}#statin{min-height:80px;font-size:14px;font-family:Consolas,monospace}
+#msug{margin-top:-4px;margin-bottom:6px}
+.sugbox{display:none;margin:-2px 0 8px;padding:6px 10px;border-radius:10px;background:#4a8fe01a;border:1px solid #4a8fe04d;box-shadow:0 0 14px #4a8fe026 inset,0 0 10px #4a8fe01f}
+.sugbox .sug{background:#4a8fe033;border:1px solid #4a8fe066;color:#cfe2ff;border-radius:999px;padding:2px 12px;margin:2px 3px 2px 0;font-size:13px;cursor:pointer;transition:background .15s,box-shadow .15s}
+.sugbox .sug:hover{background:#4a8fe066;box-shadow:0 0 8px #4a8fe099}
+#renom{background:none;border:0;cursor:pointer;font-size:16px;padding:2px 8px;color:var(--dim)}
+#nomin{font-size:20px;font-weight:700;margin:0}
+#ba{flex:.5!important;background:var(--pan2);border:1px solid #3a3f48!important;font-size:18px!important}
+#btns button:disabled{opacity:.35;cursor:default}
+#mode{display:flex;gap:6px}#mode button{padding:8px 16px;font-weight:700}#mode button.on{background:var(--bleu);color:#fff;border-color:var(--bleu)}
+#liste{display:none;flex:1;overflow:auto;background:var(--pan);border-radius:12px}
+#liste table{width:100%;border-collapse:collapse}#liste td,#liste th{padding:7px 10px;text-align:left;border-bottom:1px solid #2a2e35;white-space:nowrap}#liste tr.art{cursor:pointer}#liste tr.art:hover,#liste tr.cur{background:var(--pan2)}
+#bp,#bn,#bv{background:var(--pan2);border:1px solid #3a3f48!important}
+#toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#000c;padding:10px 18px;border-radius:10px;display:none;max-width:80vw}
+label.opt{display:flex;gap:6px;align-items:center;margin:8px 0;color:var(--dim)}
+#quit{margin-top:10px;width:100%}
+@media(max-width:800px){body{flex-direction:column;overflow:auto;height:auto}#gauche{width:100%;max-height:35vh}#scene{height:50vh;flex:none}}
+</style>
+</head>
+<body>
+<div id="gauche">
+  <div class="champloupe"><button id="loupe" type="button" title="Browse: pick a catalog or a folder with Windows Explorer" data-i18n-attr="title:catalogue.loupe.title;aria-label:catalogue.loupe.title" aria-label="Browse: pick a catalog or a folder with Windows Explorer">🔍</button><select id="racines"></select></div>
+  <input type="text" id="libre" placeholder="Custom path, then Enter" data-i18n-attr="placeholder:catalogue.libre.placeholder">
+  <input type="text" id="q" placeholder="Search: name, tag, shelf…" data-i18n-attr="placeholder:catalogue.q.placeholder">
+  <select id="statut" title="Which items to show" data-i18n-attr="title:catalogue.statut.title">
+    <option value="" data-i18n="catalogue.filtre.atrier">To sort (not seen yet)</option>
+    <option value="a-corriger" data-i18n="catalogue.filtre.acorriger">Needs fixing</option>
+    <option value="retenu" data-i18n="catalogue.filtre.retenu">Kept</option>
+    <option value="finition" data-i18n="catalogue.filtre.finition">Finishing requested</option>
+    <option value="tous" data-i18n="catalogue.filtre.tous">All</option>
+  </select>
+  <div id="filtres" style="display:flex;gap:6px">
+    <select id="ftag" title="Only show items with this tag" data-i18n-attr="title:catalogue.ftag.title" style="flex:1;min-width:0"><option value="" data-i18n="catalogue.ftag.tous">All tags</option></select>
+    <select id="fctx" title="Only show items that belong in this context" data-i18n-attr="title:catalogue.fctx.title" style="flex:1;min-width:0"><option value="" data-i18n="catalogue.fctx.tous">All contexts</option></select>
+  </div>
+  <div id="ftypes" title="Types shown in the tree and the queue" data-i18n-attr="title:catalogue.ftypes.title">
+    <label><input type="checkbox" id="tmodeles" checked><span data-i18n="catalogue.ftypes.modeles">3D models</span></label>
+    <label><input type="checkbox" id="tsons" checked><span data-i18n="catalogue.ftypes.sons">Sounds and music</span></label>
+    <label><input type="checkbox" id="timages" checked><span data-i18n="catalogue.ftypes.images">Images and textures</span></label>
+    <label><input type="checkbox" id="tanimations" checked><span data-i18n="catalogue.ftypes.animations">Animations</span></label>
+  </div>
+  <div id="arbre" class="tree" translate="no"></div><!-- noms de dossiers : données, jamais traduits -->
+  <div id="perks"></div>
+  <div id="langue" style="margin-top:10px"></div>
+  <button id="quit" data-i18n="catalogue.quitter">Quit</button>
+</div>
+<div id="centre">
+  <div id="haut"><div id="mode"><button id="mt" class="on" data-i18n="catalogue.mode.trier">Sort</button><button id="mp" data-i18n="catalogue.mode.parcourir">Browse</button></div><button id="bv" style="display:none" data-i18n="catalogue.liste">List</button><div id="compteur">0 / 0</div><div id="barre"><i></i></div></div>
+  <div id="liste"></div>
+  <div id="scene">
+    <model-viewer id="mv" camera-controls auto-rotate shadow-intensity="1" environment-image="neutral" interaction-prompt="none"></model-viewer>
+    <div id="vis"></div>
+    <div id="msg"></div><div id="gl">🗑</div><div id="gr">✔</div>
+  </div>
+  <div id="info">
+    <div><div class="ligne"><h2 id="nom" style="margin:0" translate="no">—</h2><button id="renom" title="Rename (name and folder)" aria-label="Rename (name and folder)" data-i18n-attr="title:catalogue.renom.title;aria-label:catalogue.renom.title">✎</button><button id="atelier" type="button" title="Take this item further than sorting, in its workshop" data-i18n-attr="title:catalogue.atelier.title"></button></div>
+      <div id="renbar" style="display:none"><input type="text" id="nomin" placeholder="New name, Enter to rename, Esc to cancel" data-i18n-attr="placeholder:catalogue.nomin.placeholder"></div>
+      <div class="dim" id="meta"></div><div id="prompt"></div>
+      <div id="etiq" class="dim"></div>
+      <input type="text" id="tagsin" placeholder="Tags (comma-separated), Enter to save" data-i18n-attr="placeholder:catalogue.tagsin.placeholder">
+      <div class="sugbox" id="sugtags"></div>
+      <details class="stats" id="statpan"><summary id="statsum" data-i18n="catalogue.stats.titre">Stats &amp; context</summary>
+        <label data-i18n="catalogue.ctx.label">Context: where the item goes (comma-separated)</label>
+        <input type="text" id="ctxin" placeholder="bedroom, hotel, hospital…" data-i18n-attr="placeholder:catalogue.ctx.placeholder">
+        <div class="sugbox" id="sugctx"></div>
+        <label data-i18n="catalogue.ctxnon.label">Forbidden context: where it would look odd</label>
+        <input type="text" id="ctxnon" placeholder="patio, outdoors…" data-i18n-attr="placeholder:catalogue.ctxnon.placeholder">
+        <div class="sugbox" id="sugnon"></div>
+        <label data-i18n="catalogue.statin.label">Stats (one per line: name = value)</label>
+        <textarea id="statin" placeholder="hp = 100&#10;weight_kg = 12" data-i18n-attr="placeholder:catalogue.statin.placeholder"></textarea>
+        <div class="sugbox" id="sugstat"></div>
+        <div class="ligne"><button id="statsave" class="pri" data-i18n="catalogue.enregistrer">Save</button></div>
+      </details>
+    </div>
+    <div><div class="dim" data-i18n="catalogue.fichiers">Files:</div><div id="fichiers"></div></div>
+  </div>
+  <div id="corr" style="display:none"><input type="text" id="cnote" placeholder="What's wrong… Enter to send to “needs fixing”, Esc to cancel" data-i18n-attr="placeholder:catalogue.cnote.placeholder"></div>
+  <div id="fprec" style="display:none"><label for="fprecin" data-i18n="catalogue.fin.precision">Color or material</label><input type="text" id="fprecin" placeholder="red, #c62828, metal…" data-i18n-attr="placeholder:catalogue.fin.precision.placeholder"></div>
+  <div id="btns">
+    <button id="be" data-i18n="catalogue.btn.eliminer">🗑 DISCARD</button>
+    <button id="bc" data-i18n="catalogue.btn.corriger">🔧 NEEDS FIX</button>
+    <!-- value = l'action telle qu'enregistrée dans la fiche et envoyée au spécialiste des personnages (texte d'origine, ne pas traduire) -->
+    <select id="fin" title="Finishing: request a treatment for this item" data-i18n-attr="title:catalogue.fin.title" style="width:auto;margin:0;flex:.7">
+      <option value="" data-i18n="catalogue.fin.choisir">✨ Finishing…</option>
+      <!-- les commandes viennent de /api/finitions-commandes (noyau/finitions.js) : une seule liste -->
+    </select>
+    <button id="ba" data-i18n="catalogue.btn.annuler">↶ Undo</button>
+    <button id="bg" data-i18n="catalogue.btn.garder">✔ KEEP</button>
+    <button id="bp" style="display:none" data-i18n="catalogue.btn.precedent">◀ Previous</button><button id="bn" style="display:none" data-i18n="catalogue.btn.suivant">Next ▶</button>
+  </div>
+</div>
+<div id="modal"><div class="boite">
+  <h2 id="mtitre" data-i18n="catalogue.modal.titre">Keep</h2>
+  <div class="dim" id="mnom"></div>
+  <label data-i18n="catalogue.modal.ou">Where should it go?</label>
+  <div class="champloupe"><button id="mparc" type="button" title="Browse: pick another folder with Windows Explorer" aria-label="Browse: pick another folder with Windows Explorer" data-i18n-attr="title:catalogue.mparc.title;aria-label:catalogue.mparc.title">📁</button><select id="mracine"></select></div>
+  <label id="mcatl" data-i18n="catalogue.modal.categorie">Category</label>
+  <select id="mcat"></select>
+  <input type="text" id="mcatnew" placeholder="New category name (e.g. Props/Furniture)" data-i18n-attr="placeholder:catalogue.mcatnew.placeholder" style="display:none">
+  <div class="dim petit" id="msug"></div>
+  <div class="interrupteur on" id="minter" role="switch" aria-checked="true" tabindex="0">
+    <div class="rail"><div class="bouton"></div></div><div id="minterl" data-i18n-html="catalogue.modal.copie"><b>Keep a copy</b><div class="dim petit">The original stays where it is.</div></div>
+  </div>
+  <div class="ligne"><button id="mok" class="ok" data-i18n="catalogue.modal.confirmer">Confirm (Enter)</button><button id="mno" data-i18n="catalogue.modal.annuler">Cancel (Esc)</button></div>
+</div></div>
+<div id="anneau"><svg viewBox="0 0 72 72"><circle class="fond" cx="36" cy="36" r="28"/><circle class="tour" cx="36" cy="36" r="28"/></svg></div>
+<div id="dictee"></div>
+<div id="toast"></div>
+<script type="module" src="/model-viewer.min.js"></script>
+<script src="/visionneuse/visionneuse-client.js"></script>
+<script src="/validation-barre.js"></script><!-- lien profond #element/<cible>&validation=<id> (Workshop/Core/public/validation-barre.js) -->
+<script>
+const $=id=>document.getElementById(id);
+// Langue de l'interface : tx('catalogue.cle', {n}) (plusieurs variables locales s'appellent « t » ici, d'où Langue.t)
+const tx=(k,v)=>Langue.t(k,v);
+// clé si elle existe, sinon le texte d'origine (statuts, états, critères lus sur disque)
+function txOu(k,repli){const v=Langue.t(k);return v===k?repli:v}
+const libStatut=s=>s?txOu('catalogue.statut.'+s,s):'—';
+const libEtat=s=>txOu('catalogue.etat.'+s,s);
+// finitions : la valeur enregistrée reste le texte d'origine, l'affichage passe par la clé
+const FINITIONS={}; // libellé enregistré -> clé i18n ; rempli depuis la liste officielle du serveur (noyau/finitions.js), pas de 2e liste ici
+fetch('/api/finitions-commandes').then(r=>r.json()).then(l=>{const s=$('fin');for(const c of l){FINITIONS[c.libelle]=c.cle;const o=document.createElement('option');o.value=c.libelle;o.setAttribute('data-i18n','catalogue.fin.'+c.cle);o.textContent=tx('catalogue.fin.'+c.cle);s.appendChild(o)}}).catch(()=>{});
+const libFinition=v=>FINITIONS[v]?tx('catalogue.fin.'+FINITIONS[v]):v;
+let parcourir=false,vueListe=false;
+let file=[],idx=0,total=0,fait=0,dossier=null,busy=false;
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function taille(n){return n>=1048576?tx('catalogue.taille.mo',{n:(n/1048576).toFixed(1)}):tx('catalogue.taille.ko',{n:Math.max(1,Math.round(n/1024))})}
+function toast(t,ms){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',ms||3500)}
+async function api(u,body){
+  const r=await fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok){
+    if(r.status===404&&String(u).startsWith('/api/'))throw new Error(tx('catalogue.err.serveurAncien'));
+    throw new Error(j.erreur||('HTTP '+r.status));
+  }
+  return j;
+}
+setInterval(()=>fetch('/api/ping').catch(()=>{}),5000);fetch('/api/ping').catch(()=>{});
+
+let racinesListe=[];
+function dessinerRacines(){
+  const cur=$('racines').value;
+  $('racines').innerHTML=racinesListe.map(r=>`<option value="${esc(r.chemin)}">${esc(libRacine(r))}${r.existe?'':esc(tx('catalogue.racine.absente'))}</option>`).join('');
+  if(cur)$('racines').value=cur;
+}
+async function chargerRacines(choisir){
+  racinesListe=await api('/api/racines');
+  dessinerRacines();
+  if(choisir)$('racines').value=choisir;
+  if($('racines').value)chargerArbre($('racines').value);
+}
+$('racines').onchange=()=>chargerArbre($('racines').value);
+$('libre').onkeydown=async e=>{
+  if(e.key!=='Enter')return;
+  const chemin=$('libre').value.trim();
+  if(!confirm(tx('catalogue.libre.confirmer',{chemin})))return;
+  try{const r=await api('/api/racine',{chemin});await chargerRacines(r.chemin)}catch(x){toast(x.message)}
+};
+$('statut').onchange=()=>{if(dossier)ouvrir(dossier)};
+$('ftag').onchange=$('fctx').onchange=()=>{if(dossier)ouvrir(dossier)};
+const CLES_TYPES=['modeles','sons','images','animations'];
+function paramTypes(){return CLES_TYPES.filter(k=>$('t'+k).checked).join(',')}
+function avecTypes(u){return u+'&types='+encodeURIComponent(paramTypes())}
+async function chargerPrefsTypes(){
+  try{const t=await api('/api/types');for(const k of CLES_TYPES){const el=$('t'+k);if(el&&typeof t[k]==='boolean')el.checked=t[k]}}catch(e){}
+}
+async function sauverTypes(){
+  const o={};for(const k of CLES_TYPES)o[k]=$('t'+k).checked;
+  try{await api('/api/types',o)}catch(x){toast(x.message)}
+  const r=$('racines').value;if(!r)return;
+  const d=dossier;
+  try{
+    const t=await api(avecTypes('/api/arbre?racine='+encodeURIComponent(r)));
+    $('arbre').innerHTML='';$('arbre').appendChild(noeud(t,true));
+    ouvrir(d||r);
+  }catch(x){toast(x.message)}
+}
+document.querySelectorAll('#ftypes input').forEach(el=>{el.onchange=()=>sauverTypes()});
+let facDossier=null;
+async function chargerFacettes(d){
+  facDossier=d;
+  try{
+    const f=await api('/api/facettes?dossier='+encodeURIComponent(d));
+    const remplir=(id,lst,vide)=>{const s=$(id),cur=s.value;s.innerHTML='';
+      const o0=document.createElement('option');o0.value='';o0.textContent=vide;s.appendChild(o0);
+      lst.forEach(e=>{const o=document.createElement('option');o.value=e.valeur;o.textContent=e.valeur+' ('+e.n+')';o.translate=false;s.appendChild(o)}); // tags de Steve : données (translate="no")
+      if(cur&&lst.some(e=>e.valeur===cur))s.value=cur};
+    remplir('ftag',f.tags,tx('catalogue.ftag.tous'));remplir('fctx',f.contextes,tx('catalogue.fctx.tous'));
+  }catch(x){/* filtres indisponibles : sans conséquence */}
+}
+$('q').onkeydown=e=>{if(e.key==='Enter'&&dossier)ouvrir(dossier)};
+$('q').oninput=()=>{clearTimeout($('q').t);$('q').t=setTimeout(()=>{if(dossier)ouvrir(dossier)},350)};
+async function chargerPerks(){
+  try{
+    const p=await api('/api/perks');
+    if(!p.ok||!p.fournisseurs.length){$('perks').innerHTML='';return}
+    $('perks').innerHTML='<b>'+esc(tx('catalogue.perks.credits'))+'</b><br>'+p.fournisseurs.map(f=>{
+      let ex='';
+      if(f.jours!==null){const c=f.jours<=3?'urg':f.jours<=7?'att':'';ex=' · <span class="'+c+'">'+esc(f.jours<0?tx('catalogue.perks.expire'):f.jours===0?tx('catalogue.perks.aujourdhui'):tx('catalogue.perks.dans',{n:f.jours}))+'</span>'}
+      return esc(f.nom)+esc(tx('catalogue.perks.sep'))+'<b>'+(f.solde===null?'?':f.solde)+'</b>'+ex;
+    }).join('<br>')+'<br><span style="font-size:11px">'+esc(tx('catalogue.perks.maj',{date:p.fournisseurs[0].mis_a_jour}))+'</span>';
+  }catch(x){}
+}
+async function chargerArbre(r){
+  try{
+    const t=await api(avecTypes('/api/arbre?racine='+encodeURIComponent(r)));
+    $('arbre').innerHTML='';$('arbre').appendChild(noeud(t,true));
+    ouvrir(r);
+  }catch(x){toast(x.message)}
+}
+function noeud(t,racine){
+  const w=document.createElement('div');
+  const n=document.createElement('div');n.className='n';n.dataset.p=t.chemin;
+  n.innerHTML=esc(t.nom)+' <span class="cnt">('+t.n+')</span>';
+  n.onclick=()=>ouvrir(t.chemin);
+  w.appendChild(n);
+  const c=document.createElement('div');c.className='c';
+  t.enfants.forEach(e=>c.appendChild(noeud(e)));
+  w.appendChild(c);return w;
+}
+async function ouvrir(d){
+  dossier=d;
+  document.querySelectorAll('#arbre .n').forEach(e=>e.classList.toggle('sel',e.dataset.p===d));
+  try{
+    const sv=$('statut').value;
+    const st=parcourir&&sv===''?'tous':sv;
+    if(facDossier!==d)await chargerFacettes(d);
+    file=await api(avecTypes('/api/articles?dossier='+encodeURIComponent(d)+'&statut='+encodeURIComponent(st)+'&q='+encodeURIComponent($('q').value.trim())+'&tag='+encodeURIComponent($('ftag').value)+'&contexte='+encodeURIComponent($('fctx').value)));
+  }catch(x){toast(x.message);file=[]}
+  idx=0;total=file.length;fait=0;afficher();
+}
+function afficher(){
+  if(parcourir&&idx>=file.length)idx=Math.max(0,file.length-1);
+  const a=file[idx];
+  const mv=$('mv'),msg=$('msg');
+  $('compteur').textContent=(a?idx+1:0)+' / '+file.length;
+  $('barre').firstElementChild.style.width=(total?Math.round(100*fait/total):0)+'%';
+  $('bg').disabled=$('be').disabled=!a||!!a.correctifs?.length;
+  $('bc').disabled=!a;
+  $('corr').style.display='none';
+  $('fprec').style.display='none';$('fprecin').value='';$('fin').value='';
+  $('bp').disabled=idx<=0;$('bn').disabled=!a||idx>=file.length-1;
+  if(parcourir&&vueListe)rendreListe();
+  if(!a){
+    arreterVis();majOutil(null);
+    mv.style.display='none';msg.style.display='flex';
+    msg.textContent=total?tx('catalogue.vide.termine'):tx('catalogue.vide.aucun');
+    $('nom').textContent='—';$('meta').textContent='';$('prompt').textContent='';$('fichiers').textContent='';
+    $('etiq').textContent='';$('tagsin').value='';$('tagsin').disabled=true;
+    $('ctxin').value=$('ctxnon').value=$('statin').value='';$('statsum').textContent=tx('catalogue.stats.titre');sugCourante=null;rendreSug();return;
+  }
+  $('tagsin').disabled=false;$('tagsin').value=(a.tags||[]).join(', ');remplirStats(a);chargerSug(a);
+  $('renbar').style.display='none';
+  $('etiq').innerHTML=(a.personnage?'<div class="perso">'+(a.personnage.niveau==='unreal'?tx('catalogue.perso.unreal'):tx('catalogue.perso.esquisse'))+' · '+a.personnage.criteres.map(c=>'<span class="'+(c.fait?'fait':'manque')+'">'+(c.fait?'✓':'✗')+' '+esc(c.cle?txOu('catalogue.critere.'+c.cle,c.nom):c.nom)+'</span>').join(' ')+'</div>':(a.apercu&&a.apercu.sorte==='rigge'?'<div class="perso">'+tx('catalogue.modele',{version:esc(a.apercu.version||'')})+'</div>':''))
+    +((a.correctifs&&a.correctifs.length)?'<div class="correctif">🔧 <b>'+esc(tx('catalogue.correctif.encours'))+'</b> '+a.correctifs.map(c=>esc(c.tache)+' '+esc(c.sorte==='question'?tx('catalogue.correctif.question'):'('+(c.pour||tx('catalogue.correctif.personne'))+', '+libEtat(c.etat)+')')+' — '+esc((c.titre||'').replace(/^Corriger « [^»]* » \([^)]*\) : /,''))).join('<br>')+'</div>':'')
+    +((a.corrections&&a.corrections.length)?'<b style="color:#f0b84a">'+esc(tx('catalogue.acorriger'))+'</b> '+a.corrections.map(c=>esc(c.date||'')+' — '+esc(c.note||'')).join('<br>'):'')
+    +((a.finitions&&a.finitions.length)?'<div><b style="color:#7ab8ff">'+esc(tx('catalogue.finitions'))+'</b> '+a.finitions.map(f=>esc(libFinition(f.action))+(f.precision?' — '+esc(f.precision):'')+' ('+esc(f.etat==='demandee'?tx('catalogue.finition.demandee'):libEtat(f.etat))+')').join(', ')+'</div>':'')
+    +(a.promu_vers?'<div class="dim">'+esc(tx('catalogue.copieVers',{chemin:a.promu_vers}))+'</div>':'');
+  $('nom').textContent=a.nom;
+  $('meta').textContent=[a.rayon&&tx('catalogue.meta.rayon',{r:a.rayon}),tx('catalogue.meta.statut',{s:libStatut(a.statut)}),taille(a.taille_totale)].filter(Boolean).join('  ·  ');
+  $('prompt').textContent=a.prompt?(a.prompt.length>400?a.prompt.slice(0,400)+'…':a.prompt):(a.note||'');
+  $('fichiers').innerHTML=a.fichiers.map(f=>esc(f.rel)+' — '+taille(f.taille)).join('<br>');
+  majOutil(a);
+  const vis=$('vis'),ap=a.apercu||{};
+  if(ap.sorte==='rigge'&&window.VISIONNEUSE){ // un modèle : on l'essaie (flèches, Maj, Espace, souris), sur sa version retenue
+    mv.style.display='none';mv.removeAttribute('src');msg.style.display='none';
+    if(vis.dataset.rel!==ap.rel){arreterVis();vis.style.display='flex';vis.dataset.rel=ap.rel;VISIONNEUSE.essayer(vis,ap.rel)}
+  }else if(a.modele){
+    arreterVis();msg.style.display='none';mv.style.display='block';
+    mv.src='/fichier?chemin='+encodeURIComponent(a.modele);
+  }else if(ap.rel&&window.VISIONNEUSE){ // animation sur le mannequin, son, image, vidéo : la visionneuse partagée du Workshop
+    mv.style.display='none';mv.removeAttribute('src');msg.style.display='none';
+    if(vis.dataset.rel!==ap.rel){arreterVis();vis.style.display='flex';vis.dataset.rel=ap.rel;VISIONNEUSE.afficher(vis,ap.rel);if(ap.sorte==='son')jouerAuto(vis)}
+  }else{
+    arreterVis();mv.style.display='none';msg.style.display='flex';mv.removeAttribute('src');
+    msg.textContent=ap.horsMoteur?tx('catalogue.apercu.hors'):tx('catalogue.apercu.rien');
+  }
+}
+// Un son se joue tout seul dès que la visionneuse a posé son lecteur (Steve, 10 déc. 2026 : trier 100 voix sans cliquer ▶ à chaque fois)
+function jouerAuto(vis){const rel=vis.dataset.rel;let n=0;const t=setInterval(()=>{const a=vis.querySelector('audio');if(vis.dataset.rel!==rel||a||++n>60){clearInterval(t);if(a&&vis.dataset.rel===rel)a.play().catch(()=>{})}},50)}
+function arreterVis(){const vis=$('vis');if(window.VISIONNEUSE)VISIONNEUSE.arreter(vis);vis.innerHTML='';vis.style.display='none';delete vis.dataset.rel}
+// ---- Lien vers l'atelier du métier (Perfect Motion, Voice Forge, SoulForge…) : on y va pour travailler l'objet plus loin qu'un tri ----
+const OUTILS_LIES={perfectmotion:'🎬 Perfect Motion',voiceforge:'🎙️ Voice Forge',soulforge:'🔥 SoulForge',crazythreads:'🧵 Crazy Threads',jukebox:'🎵 Jukebox'};
+function majOutil(a){const b=$('atelier');if(!a||!a.atelier||!OUTILS_LIES[a.atelier]){b.style.display='none';return}b.style.display='inline-block';b.textContent=tx('catalogue.atelier.ouvrir',{atelier:OUTILS_LIES[a.atelier]});b.onclick=()=>ouvrirOutil(a)}
+function ouvrirOutil(a){
+  const h='#fichier='+encodeURIComponent(a.cible||'');
+  try{if(window.parent!==window&&window.parent.WORKSHOP_OUVRIR){window.parent.WORKSHOP_OUVRIR(a.atelier,h);return}}catch(e){}
+  window.open('http://'+location.hostname+':48000/#outil/'+a.atelier,'_blank'); // Catalogue ouvert seul : le Workshop dans un autre onglet
+}
+async function agir(type){
+  if(parcourir)return;
+  const a=file[idx];if(!a||busy)return;busy=true;
+  try{
+    await api(type==='garder'?'/api/garder':'/api/eliminer',{chemin:a.chemin,clip:a.clip||undefined});
+    if(type==='eliminer'&&a.entree_catalogue&&!a.clip)a.statut='elimine';
+    else file[idx].statut=type==='garder'?'retenu':a.statut;
+    pile.push({type,a,idx});
+    fait++;idx++;
+    if(type==='garder'){}else if(a.entree_catalogue&&!a.clip){toast('éliminé',2000)}else{toast(tx('catalogue.toast.corbeille'),2000)}
+    afficher();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+  busy=false;
+}
+const pile=[];
+function ouvrirCorr(){
+  if(parcourir||!file[idx]||busy)return;
+  $('corr').style.display='block';$('cnote').value='';$('cnote').focus();
+}
+function retirerDuTri(a,type,tache){
+  pile.push({type,a,idx,tache,retire:!parcourir});
+  fait++;
+  if(parcourir)idx++;else file.splice(idx,1);
+}
+async function envoyerCorr(){
+  const a=file[idx];const note=$('cnote').value.trim();
+  if(!a||busy)return;
+  if(!note){toast(tx('catalogue.corr.vide'),2500);return}
+  busy=true;
+  try{
+    const r=await api('/api/corriger',{chemin:a.chemin,clip:a.clip||undefined,note});
+
+      a.correctifs=(a.correctifs||[]).concat([{tache:r.base.tache,sorte:r.base.resultat==='question'?'question':'tache',etat:'envoyee',titre:note,pour:r.base.pour}]);
+    retirerDuTri(a,'correctif',r.base.id);
+      toast(tx('catalogue.corr.envoye',{detail:r&&r.base?' ('+r.base.phrase+')':''}),3500);
+    afficher();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+  busy=false;
+}
+$('bc').onclick=ouvrirCorr;
+$('cnote').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();envoyerCorr()}
+  else if(e.key==='Escape'){$('corr').style.display='none';$('cnote').blur()}
+};
+$('tagsin').onkeydown=async e=>{
+  if(e.key!=='Enter')return;
+  const a=file[idx];if(!a)return;
+  const tags=$('tagsin').value.split(',').map(t=>t.trim()).filter(Boolean);
+  try{const r=await api('/api/etiqueter',{chemin:a.chemin,tags});a.tags=r.tags;$('tagsin').value=r.tags.join(', ');rendreSug();$('statpan').open=false;toast(tx('catalogue.tags.ok'),1500);$('tagsin').blur()}
+  catch(x){toast(tx('catalogue.erreur',{m:x.message}),5000)}
+};
+async function annuler(){
+  if(parcourir||busy)return;busy=true;
+  try{
+    const r=await api('/api/annuler',{tache:pile.at(-1)?.tache});
+    const p=pile.pop();
+    toast(r.message,r.ok?3000:12000);
+    if(p&&r.ok&&r.type==='renommer'){ // le renommage n'est pas un tri : l'article reprend son nom et son dossier, le compteur ne bouge pas
+      if(p.a.modele)p.a.modele=p.a.modele.split(r.depuis).join(r.chemin);
+      p.a.chemin=r.chemin;p.a.nom=r.nom;idx=p.idx;
+    }else if(p&&r.ok){
+      if(r.type==='garder')p.a.statut='a-valider';
+      if(r.type==='promouvoir')p.a.statut=r.statut||'a-valider';
+      if(r.type==='corriger'){p.a.statut=r.statut||'a-valider';if(p.a.corrections)p.a.corrections.pop()}
+      if(['correctif','finition'].includes(r.type)&&p.a.correctifs)p.a.correctifs=p.a.correctifs.filter(x=>x.tache!==r.tache);
+      if(r.type==='garder'&&p.a.clip)p.a.statut=''; // clip : le statut d'avant (à valider)
+      if(r.type==='finition'){if(p.a.finitions)p.a.finitions=p.a.finitions.filter(x=>x.tache!==r.tache)}
+      if(p.retire)file.splice(p.idx,0,p.a);
+      idx=p.idx;fait=Math.max(0,fait-1);
+    }else if(p&&p.type==='garder'&&r.type==='garder'){p.a.statut='a-valider';idx=p.idx;fait=Math.max(0,fait-1)}
+    afficher();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+  busy=false;
+}
+function libRacine(r){
+  const n=(r.nom||'').toLowerCase();
+  if((r.chemin||'').replace(/\\/g,'/').includes('/Database/Taches/'))return tx('catalogue.racine.babillard');
+  if(n==='catalogue')return tx('catalogue.racine.catalogue');
+  return r.nom;
+}
+// ---- Garder : fenêtre de confirmation (où ? copie ou déplacement ?) ----
+let enModal=null,copieOn=true,racinesCache=[];
+const CATDEF={Vehicules:'Vehicles',Bateaux:'Vehicles',SpaceX:'Vehicles',Mars:'Buildings',Ville:'Buildings','Chapelle-Club':'Buildings','Stade-Pods':'Buildings',Hopital:'Buildings','Poste-Police':'Buildings','Rues-Tunnels':'Places',Foret:'Places','Parcs-Nature':'Places',Optimus:'Characters'};
+function majInter(){
+  const el=$('minter');el.classList.toggle('on',copieOn);el.setAttribute('aria-checked',copieOn);
+  $('minterl').innerHTML=copieOn?tx('catalogue.modal.copie'):tx('catalogue.modal.deplacer');
+}
+$('minter').onclick=()=>{copieOn=!copieOn;majInter()};
+$('minter').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();e.stopPropagation();copieOn=!copieOn;majInter()}};
+async function chargerCats(){
+  const r=$('mracine').value,bloc=$('mcat'),nl=$('mcatl');
+  if(!r){bloc.style.display=nl.style.display='none';$('mcatnew').style.display='none';$('minter').style.display='none';return}
+  bloc.style.display=nl.style.display='';$('minter').style.display='none'; // un seul Catalogue : jamais de copie, le serveur déplace
+  let cats=[];try{cats=await api('/api/categories?racine='+encodeURIComponent(r))}catch(x){}
+  const sug=enModal&&enModal.sug;
+  const def=(sug&&sug.categorie)||(enModal&&CATDEF[enModal.rayon])||'Props';
+  bloc.innerHTML=cats.map(c=>'<option>'+esc(c)+'</option>').join('')+'<option value="__racine">'+esc(tx('catalogue.mcat.racine'))+'</option><option value="__new">'+esc(tx('catalogue.mcat.new'))+'</option>';
+  if(cats.includes(def)){bloc.value=def;$('mcatnew').value=''}
+  else{bloc.value='__new';$('mcatnew').value=def}
+  $('mcatnew').style.display=bloc.value==='__new'?'':'none';
+  majSug();
+}
+let memAppliquee=false;
+function lireMem(){try{return JSON.parse(localStorage.getItem('tri_garder')||'{}')}catch(e){return {}}}
+function ecrireMem(m){try{localStorage.setItem('tri_garder',JSON.stringify(m))}catch(e){}}
+function majSug(){
+  const sug=enModal&&enModal.sug;
+  if(!sug){$('msug').innerHTML='';return}
+  $('msug').innerHTML=esc(tx('catalogue.sug.categorie'))+' <button type="button" id="msugbtn" style="background:#4a8fe033;border:1px solid #4a8fe066;color:#cfe2ff;border-radius:999px;padding:2px 12px;cursor:pointer">'+esc(sug.categorie)+'</button>'
+    +(memAppliquee?' <span class="dim petit">'+esc(tx('catalogue.sug.memoire'))+'</span>':'');
+  $('msugbtn').onclick=()=>{
+    const opts=[...$('mcat').options].map(o=>o.value);
+    if(opts.includes(sug.categorie)){$('mcat').value=sug.categorie;$('mcatnew').value='';$('mcatnew').style.display='none'}
+    else{$('mcat').value='__new';$('mcatnew').value=sug.categorie;$('mcatnew').style.display=''}
+  };
+}
+function remplirRacinesModal(){
+  $('mracine').innerHTML=racinesCache.filter(r=>r.existe).map(r=>'<option value="'+esc(r.chemin)+'">'+esc(libRacine(r))+'</option>').join('')
+    +'<option value="">'+esc(tx('catalogue.mracine.aucune'))+'</option>';
+}
+// ---- Parcourir avec l'explorateur Windows (ouvrir un catalogue, choisir où mettre) ----
+async function choisirDossier(titre){
+  toast(tx('catalogue.explorateur'),5000);
+  const r=await api('/api/choisir',{titre});
+  return r.chemin||null;
+}
+$('loupe').onclick=async()=>{
+  try{
+    const c=await choisirDossier(tx('catalogue.choisir.trier'));
+    if(!c)return;
+    const r=await api('/api/racine',{chemin:c});
+    await chargerRacines(r.chemin);toast(tx('catalogue.ouvert',{chemin:r.chemin}),3500);
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+};
+$('mparc').onclick=async()=>{
+  try{
+    const c=await choisirDossier(tx('catalogue.choisir.ou'));
+    if(!c)return;
+    const r=await api('/api/racine',{chemin:c});
+    racinesCache=await api('/api/racines');remplirRacinesModal();
+    $('mracine').value=r.chemin;await chargerCats();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+};
+$('mracine').onchange=chargerCats;
+$('mcat').onchange=()=>{$('mcatnew').style.display=$('mcat').value==='__new'?'':'none'};
+async function demanderGarder(){
+  if(parcourir||busy||enModal)return;
+  const a=file[idx];if(!a)return;
+  if(a.clip)return agir('garder'); // une animation d'un article à index est déjà au catalogue : garder = la marquer retenue, sans copie
+  if(a.entree_catalogue)return agir('garder'); // article du tronc : valider, la fenêtre de rangement ne s'ouvre pas
+  enModal=a;copieOn=true;memAppliquee=false;majInter();
+  $('mnom').textContent=a.nom+(a.rayon?' · '+a.rayon:'');
+  try{a.sug=await api('/api/suggestion?chemin='+encodeURIComponent(a.chemin))}catch(x){a.sug=null}
+  try{racinesCache=await api('/api/racines')}catch(x){racinesCache=[]}
+  remplirRacinesModal();
+  const mem=lireMem();
+  const pro=racinesCache.find(r=>r.nom==='Catalogue'&&r.existe&&!(r.chemin||'').replace(/\\/g,'/').includes('/Database/Taches/'));
+  const opts=[...$('mracine').options].map(o=>o.value);
+  if(mem.racine!==undefined&&opts.includes(mem.racine))$('mracine').value=mem.racine;
+  else if(pro)$('mracine').value=pro.chemin;
+  await chargerCats();
+  // la dernière destination (dossier, catégorie, copie ou déplacement) est reprise : 50 articles de suite vont au même endroit
+  if(mem.racine!==undefined&&$('mracine').value===mem.racine&&mem.cat){
+    const co=[...$('mcat').options].map(o=>o.value);
+    if(co.includes(mem.cat)){$('mcat').value=mem.cat;$('mcatnew').style.display='none'}
+    else{$('mcat').value='__new';$('mcatnew').value=mem.cat;$('mcatnew').style.display=''}
+    memAppliquee=true;
+  }
+  if(typeof mem.copie==='boolean'){copieOn=mem.copie;majInter();memAppliquee=true}
+  majSug();
+  $('modal').style.display='flex';$('mok').focus();
+}
+function fermerModal(){enModal=null;$('modal').style.display='none'}
+async function confirmerGarder(){
+  const a=enModal;if(!a||busy)return;
+  const racine=$('mracine').value;let cat='';
+  let sansCat=false;
+  if(racine){
+    const v=$('mcat').value;
+    if(v==='__racine'){sansCat=true}
+    else{cat=v==='__new'?$('mcatnew').value.trim():v;if(!cat){toast(tx('catalogue.cat.requise'),2500);return}}
+  }
+  busy=true;
+  try{
+    const r=await api('/api/promouvoir',{chemin:a.chemin,racine:racine||undefined,categorie:cat||undefined,sansCategorie:sansCat||undefined,deplacer:!!racine&&!copieOn});
+    ecrireMem({racine,cat:sansCat?'__racine':cat,copie:copieOn});
+    a.statut='retenu';pile.push({type:'garder',a,idx});fait++;idx++;fermerModal();
+    toast(!racine?tx('catalogue.garder.marque'):tx(r.deplace?'catalogue.garder.deplace':'catalogue.garder.copie',{vers:r.vers||tx('catalogue.garder.deja')}),3500);
+    afficher();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),6000)}
+  busy=false;
+}
+$('mok').onclick=confirmerGarder;$('mno').onclick=fermerModal;
+$('modal').onclick=e=>{if(e.target.id==='modal')fermerModal()};
+$('bg').onclick=demanderGarder;
+$('ba').onclick=annuler;
+// ---- Éliminer : maintenir 2 secondes (anneau qui se remplit) ----
+let holdT=null;
+function startHold(x,y){
+  if(parcourir||busy||enModal||!file[idx]||holdT)return;
+  const an=$('anneau');an.style.left=x+'px';an.style.top=y+'px';an.style.display='block';
+  an.classList.remove('go');void an.offsetWidth;an.classList.add('go');
+  holdT=setTimeout(()=>{holdT=null;an.style.display='none';an.classList.remove('go');agir('eliminer')},2000);
+}
+function stopHold(){
+  if(!holdT)return;
+  clearTimeout(holdT);holdT=null;const an=$('anneau');an.style.display='none';an.classList.remove('go');
+  toast(tx('catalogue.hold'),1600);
+}
+$('be').addEventListener('pointerdown',e=>{e.preventDefault();startHold(e.clientX,e.clientY)});
+$('be').addEventListener('pointermove',e=>{if(holdT){const an=$('anneau');an.style.left=e.clientX+'px';an.style.top=e.clientY+'px'}});
+for(const ev of ['pointerup','pointerleave','pointercancel'])$('be').addEventListener(ev,stopHold);
+// ---- Finition : demander un traitement (upscale, allègement, style) ----
+// Retexturer attend une couleur ou une matière (Entrée envoie, Échap annule) ; les autres partent tout de suite.
+function cacherPrecision(){$('fprec').style.display='none';$('fprecin').value=''}
+async function envoyerFinition(v,precision){
+  const a=file[idx];if(!v||!a||busy)return;
+  busy=true;
+  try{
+    const corps={chemin:a.chemin,action:v};
+    if(precision)corps.precision=precision;
+    const r=await api('/api/finition',corps);
+    const entree={date:new Date().toISOString().slice(0,10),action:v,etat:'demandee'};
+    if(precision)entree.precision=precision;
+    if(r.base.finition)a.finitions=(a.finitions||[]).concat([{...entree,tache:r.base.id}]);
+    a.correctifs=(a.correctifs||[]).concat([{tache:r.base.id,etat:'envoyee',titre:v}]);
+    retirerDuTri(a,r.base.finition?'finition':'correctif',r.base.id);
+    toast(tx('catalogue.fin.demandee',{action:libFinition(v),detail:r&&r.base?' ('+r.base.phrase+')':''}),4500);
+    cacherPrecision();$('fin').value='';
+    afficher();
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),5000)}
+  busy=false;
+}
+$('fin').onchange=()=>{
+  const v=$('fin').value;
+  const a=file[idx];
+  if(!v){cacherPrecision();return}
+  if(!a||busy){$('fin').value='';cacherPrecision();return}
+  if(FINITIONS[v]==='retexturer'){$('fprec').style.display='block';$('fprecin').value='';$('fprecin').focus();return}
+  cacherPrecision();$('fin').value='';
+  envoyerFinition(v);
+};
+async function envoyerPrecision(){
+  const v=$('fin').value,precision=$('fprecin').value.trim();
+  if(FINITIONS[v]!=='retexturer')return;
+  if(!precision){toast(tx('catalogue.fin.precision.vide'),2500);return}
+  await envoyerFinition(v,precision);
+}
+$('fprecin').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();envoyerPrecision()}
+  else if(e.key==='Escape'){cacherPrecision();$('fin').value='';$('fprecin').blur()}
+};
+// ---- Stats & contexte ----
+const listeVirg=t=>t.split(',').map(x=>x.trim()).filter(Boolean);
+function statsTexte(s){return Object.keys(s||{}).map(k=>k+' = '+s[k]).join('\n')}
+function lireStats(){
+  const s={};
+  $('statin').value.split('\n').forEach(l=>{
+    const i=l.indexOf('=');if(i<1)return;
+    const k=l.slice(0,i).trim(),v=l.slice(i+1).trim();
+    if(!k||v==='')return;
+    const n=Number(v.replace(',','.'));s[k]=isNaN(n)?v:n;
+  });
+  return s;
+}
+function remplirStats(a){
+  $('ctxin').value=(a.contextes||[]).join(', ');
+  $('ctxnon').value=(a.contextes_interdits||[]).join(', ');
+  $('statin').value=statsTexte(a.stats);
+  const st=a.stats||{},nb=Object.keys(st).length;
+  const bouts=[];
+  if(st.pv!==undefined)bouts.push(tx('catalogue.stats.pv',{n:st.pv}));
+  const autres=nb-(st.pv!==undefined?1:0);
+  if(autres>0)bouts.push(autres>1?tx('catalogue.stats.n',{n:autres}):tx('catalogue.stats.un'));
+  if((a.contextes||[]).length)bouts.push((a.contextes||[]).slice(0,3).join(', '));
+  $('statsum').textContent=tx('catalogue.stats.titre')+(bouts.length?' · '+bouts.join(' · '):tx('catalogue.stats.vide'));
+}
+$('statsave').onclick=async()=>{
+  const a=file[idx];if(!a)return;
+  try{
+    const r=await api('/api/stats',{chemin:a.chemin,stats:lireStats(),contextes:listeVirg($('ctxin').value),contextes_interdits:listeVirg($('ctxnon').value),tags:listeVirg($('tagsin').value)});
+    a.stats=r.stats;a.contextes=r.contextes;a.contextes_interdits=r.contextes_interdits;a.tags=r.tags;
+    if(dossier)chargerFacettes(dossier);
+    remplirStats(a);$('tagsin').value=r.tags.join(', ');rendreSug();
+    $('statpan').open=false; // enregistré = terminé : on referme l'onglet
+    toast(tx('catalogue.stats.ok'),2000);
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),5000)}
+};
+// Suggestions : pastilles cliquables dans une boîte lumineuse sous chaque champ ; un clic les ajoute, rien n'est effacé
+let sugCourante=null;
+const bas=t=>String(t).toLowerCase();
+function boite(idBoite,propositions,deja,onClick){
+  const el=$(idBoite);
+  const reste=(propositions||[]).filter(p=>!deja.includes(bas(p)));
+  if(!reste.length){el.style.display='none';el.innerHTML='';return}
+  el.style.display='block';
+  el.innerHTML='<span class="dim petit">'+esc(tx('catalogue.sug.titre'))+'</span> '+reste.map(p=>'<button type="button" class="sug">+ '+esc(p)+'</button>').join(' ');
+  el.querySelectorAll('.sug').forEach((b,i)=>b.onclick=()=>onClick(reste[i]));
+}
+function ajouterListe(id,val){const v=listeVirg($(id).value);if(!v.map(bas).includes(bas(val)))v.push(val);$(id).value=v.join(', ')}
+function clesStats(){return $('statin').value.split('\n').map(l=>bas(l.split('=')[0].trim())).filter(Boolean)}
+function rendreSug(){
+  const s=sugCourante;
+  if(!s){['sugtags','sugctx','sugnon','sugstat'].forEach(i=>{$(i).style.display='none'});return}
+  boite('sugtags',s.tags,listeVirg($('tagsin').value).map(bas),v=>{ajouterListe('tagsin',v);rendreSug()});
+  boite('sugctx',s.contextes,listeVirg($('ctxin').value).map(bas),v=>{ajouterListe('ctxin',v);rendreSug()});
+  boite('sugnon',s.contextes_interdits,listeVirg($('ctxnon').value).map(bas),v=>{ajouterListe('ctxnon',v);rendreSug()});
+  boite('sugstat',s.cles_stats,clesStats(),v=>{const t=$('statin');t.value=(t.value.trim()?t.value.replace(/\s+$/,'')+'\n':'')+v+' = ';rendreSug();t.focus();t.setSelectionRange(t.value.length,t.value.length)});
+}
+async function chargerSug(a){
+  sugCourante=null;rendreSug();
+  try{const s=await api('/api/suggestion?chemin='+encodeURIComponent(a.chemin));if(file[idx]===a){sugCourante=s;rendreSug()}}catch(x){}
+}
+['tagsin','ctxin','ctxnon','statin'].forEach(i=>$(i).addEventListener('input',rendreSug));
+// ---- Renommer (nom dans la fiche et nom du dossier) ----
+$('renom').onclick=()=>{const a=file[idx];if(!a)return;$('renbar').style.display='block';$('nomin').value=a.nom;$('nomin').focus();$('nomin').select()};
+$('nomin').onkeydown=async e=>{
+  if(e.key==='Escape'){$('renbar').style.display='none';$('nomin').blur();return}
+  if(e.key!=='Enter')return;
+  const a=file[idx],nom=$('nomin').value.trim();if(!a||!nom)return;
+  try{
+    const r=await api('/api/renommer',{chemin:a.chemin,nom});
+    if(a.modele)a.modele=a.modele.split(a.chemin).join(r.chemin);
+    a.chemin=r.chemin;a.nom=r.nom;pile.push({type:'renommer',a,idx});$('renbar').style.display='none';$('nomin').blur();afficher();toast(tx('catalogue.renomme'),1800);
+  }catch(x){toast(tx('catalogue.erreur',{m:x.message}),5000)}
+};
+// ---- Dictée : maintenir Ctrl + Espace (marche partout, y compris dans un champ ; aucune espace n'est tapée) ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,dicte=false,dicteDebut=0,texteDicte='',dicteAnnulee=false,dicteCible=null;
+function debutDictee(){
+  if(dicte)return;
+  if(!SR){toast(tx('catalogue.dictee.indispo'),3500);return}
+  const ae=document.activeElement;
+  dicteCible=(ae&&(ae.tagName==='INPUT'||ae.tagName==='TEXTAREA')&&!ae.disabled&&ae.type!=='checkbox')?ae:null;
+  dicte=true;dicteAnnulee=false;dicteDebut=Date.now();texteDicte='';
+  const d=$('dictee');d.textContent=tx('catalogue.dictee.ecoute');d.style.display='block';
+  rec=new SR();rec.lang=Langue.code==='fr'?'fr':'en';rec.interimResults=true;rec.continuous=true;
+  rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;texteDicte=t;d.textContent='🎙 '+t};
+  rec.onerror=e=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(tx('catalogue.dictee.micRefuse'),9000);
+    else if(e.error==='audio-capture')toast(tx('catalogue.dictee.aucunMic'),5000);
+    else if(e.error==='network')toast(tx('catalogue.dictee.reseau'),5000);
+    else if(e.error!=='no-speech'&&e.error!=='aborted')toast(tx('catalogue.dictee.erreur',{e:e.error}),4000);
+  };
+  rec.onend=finDicteeRecue;
+  try{rec.start()}catch(x){dicte=false;d.style.display='none';toast(tx('catalogue.dictee.demarrage',{e:x.message}),4000)}
+}
+function finDictee(){
+  if(!dicte||!rec)return;
+  if(Date.now()-dicteDebut<300){dicteAnnulee=true;try{rec.abort()}catch(x){}return}
+  try{rec.stop()}catch(x){}
+}
+function finDicteeRecue(){
+  if(!dicte)return;dicte=false;$('dictee').style.display='none';
+  const t=texteDicte.trim();if(dicteAnnulee||!t)return;
+  const el=dicteCible;dicteCible=null;
+  if(el){ // le texte dicté s'ajoute dans le champ actif, à l'endroit du curseur
+    const s=el.selectionStart==null?el.value.length:el.selectionStart,f=el.selectionEnd==null?s:el.selectionEnd;
+    const avant=el.value.slice(0,s),apres=el.value.slice(f),sep=(avant&&!/\s$/.test(avant))?' ':'';
+    el.value=avant+sep+t+apres;const pos=(avant+sep+t).length;
+    try{el.setSelectionRange(pos,pos)}catch(x){}
+    el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();toast(tx('catalogue.dictee.ok'),1500);return;
+  }
+  if(parcourir||!file[idx]){$('q').value=t;if(dossier)ouvrir(dossier);toast(tx('catalogue.dictee.recherche',{q:t}),2500)}
+  else{ouvrirCorr();$('cnote').value=t;toast(tx('catalogue.dictee.corr'),3500)}
+}
+function tagSaisie(t){return t.tagName==='INPUT'||t.tagName==='TEXTAREA'}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&e.code==='Space'){e.preventDefault();if(!e.repeat)debutDictee();return}
+  if(enModal){
+    if(e.key==='Enter'){e.preventDefault();confirmerGarder()}
+    else if(e.key==='Escape'){fermerModal()}
+    return;
+  }
+  if(tagSaisie(e.target))return;
+  if(parcourir){if(e.key==='ArrowRight'){e.preventDefault();aller(1)}else if(e.key==='ArrowLeft'){e.preventDefault();aller(-1)}return}
+  if(e.key==='ArrowRight'){e.preventDefault();demanderGarder()}
+  else if(e.key==='ArrowLeft'){e.preventDefault();if(!e.repeat)startHold(innerWidth/2,innerHeight/2)}
+  else if(e.key==='z'||e.key==='Z'){annuler()}
+  else if(e.key==='c'||e.key==='C'){e.preventDefault();ouvrirCorr()}
+});
+document.addEventListener('keyup',e=>{
+  if(dicte&&(e.code==='Space'||e.key==='Control')){e.preventDefault();finDictee();return}
+  if(tagSaisie(e.target))return;
+  if(e.key==='ArrowLeft')stopHold();
+});
+// Glissé tactile : horizontal net = décision ; le geste vertical/rotation reste au visualiseur
+(function(){
+  const s=$('scene');let x0=null,y0=null,t0=0;
+  s.addEventListener('touchstart',e=>{if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+  s.addEventListener('touchmove',e=>{if(x0===null)return;const dx=e.touches[0].clientX-x0;
+    $('gr').style.opacity=dx>40?Math.min(1,dx/200):0;$('gl').style.opacity=dx<-40?Math.min(1,-dx/200):0},{passive:true});
+  s.addEventListener('touchend',e=>{
+    $('gr').style.opacity=$('gl').style.opacity=0;
+    if(x0===null)return;const t=e.changedTouches[0];const dx=t.clientX-x0,dy=t.clientY-y0;x0=null;
+    if(Math.abs(dx)>140&&Math.abs(dx)>Math.abs(dy)*2.5&&Date.now()-t0<700){if(parcourir)aller(dx>0?1:-1);else if(dx>0)demanderGarder();else toast(tx('catalogue.glisser'),2500)}
+  },{passive:true});
+})();
+function aller(d){const n=idx+d;if(n<0||n>=file.length)return;idx=n;afficher()}
+function rendreListe(){
+  $('liste').innerHTML='<table><tr><th>#</th><th>'+esc(tx('catalogue.col.nom'))+'</th><th>'+esc(tx('catalogue.col.rayon'))+'</th><th>'+esc(tx('catalogue.col.statut'))+'</th><th>'+esc(tx('catalogue.col.taille'))+'</th></tr>'+file.map((a,i)=>'<tr class="art'+(i===idx?' cur':'')+'" data-i="'+i+'"><td>'+(i+1)+'</td><td>'+esc(a.nom)+'</td><td>'+esc(a.rayon)+'</td><td>'+esc(a.statut?libStatut(a.statut):'')+'</td><td>'+taille(a.taille_totale)+'</td></tr>').join('')+'</table>';
+  $('liste').querySelectorAll('tr.art').forEach(r=>r.onclick=()=>{idx=+r.dataset.i;vueListe=false;majVue();afficher()});
+}
+function majVue(){
+  const l=parcourir&&vueListe;
+  $('liste').style.display=l?'block':'none';$('scene').style.display=l?'none':'';
+  $('info').style.display=l?'none':'';$('bv').textContent=vueListe?tx('catalogue.vue3d'):tx('catalogue.liste');
+  if(l)rendreListe();
+}
+function setMode(p){
+  parcourir=p;$('mt').classList.toggle('on',!p);$('mp').classList.toggle('on',p);
+  for(const id of ['bg','be','bc','ba'])$(id).style.display=p?'none':'';
+  for(const id of ['bp','bn','bv'])$(id).style.display=p?'':'none';
+  if(!p)vueListe=false;
+  majVue();if(dossier)ouvrir(dossier);
+}
+$('mt').onclick=()=>setMode(false);$('mp').onclick=()=>setMode(true);
+$('bp').onclick=()=>aller(-1);$('bn').onclick=()=>aller(1);
+$('bv').onclick=()=>{vueListe=!vueListe;majVue()};
+$('quit').onclick=async()=>{try{await api('/api/quitter',{})}catch(e){}document.body.innerHTML='<p style="padding:30px">'+esc(tx('catalogue.quitte'))+'</p>'};
+chargerPrefsTypes().then(()=>chargerRacines());chargerPerks();majVue();
+// Langue : sélecteur 🌐 EN | FR et redessin du texte construit en JS après un changement
+Langue.selecteur($('langue'));
+Langue.surChangement(()=>{
+  dessinerRacines();chargerPerks();majVue();majInter();afficher();
+  for(const id of ['ftag','fctx']){const o=$(id).options[0];if(o&&o.value==='')o.textContent=tx('catalogue.'+id+'.tous')}
+  if(enModal){majSug();for(const o of $('mcat').options){if(o.value==='__racine')o.textContent=tx('catalogue.mcat.racine');if(o.value==='__new')o.textContent=tx('catalogue.mcat.new')}
+    for(const o of $('mracine').options){if(o.value==='')o.textContent=tx('catalogue.mracine.aucune');else{const r=racinesCache.find(x=>x.chemin===o.value);if(r)o.textContent=libRacine(r)}}}
+});
+// Paramètre de test en lecture seule : ?vue=trier | parcourir | liste
+// ?tag=… et ?contexte=… préchoisissent un filtre (test)
+{const P=new URLSearchParams(location.search),v=P.get('vue');
+ if(v)setTimeout(async()=>{setMode(v!=='trier');if(v==='liste'){vueListe=true;majVue()}
+   if((P.get('tag')||P.get('contexte'))&&dossier){await chargerFacettes(dossier);if(P.get('tag'))$('ftag').value=P.get('tag');if(P.get('contexte'))$('fctx').value=P.get('contexte');ouvrir(dossier)}},2500)}
+</script>
+</body>
+</html>

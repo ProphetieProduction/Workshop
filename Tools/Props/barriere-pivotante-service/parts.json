@@ -1,0 +1,554 @@
+{
+  "recipe": "assembly",
+  "designer": "paperasse",
+  "title": "Barrière pivotante de service",
+  "catalog": {
+    "name": "Barrière pivotante de service",
+    "category": "Industrial"
+  },
+  "target_cm": [
+    95,
+    24,
+    108
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Battant",
+      "pivot_cm": [
+        -38.5,
+        0,
+        0
+      ],
+      "axis": "Z",
+      "angle": 90
+    }
+  ],
+  "pieces": [
+    {
+      "name": "FloorPlate",
+      "shape": "box",
+      "bounds": [
+        -47.5,
+        47.5,
+        -12,
+        12,
+        0,
+        1.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.25
+    },
+    {
+      "name": "Anchor_m44_5_m8_8",
+      "shape": "cylinder",
+      "center": [
+        -44.5,
+        -8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_m44_5_8_8",
+      "shape": "cylinder",
+      "center": [
+        -44.5,
+        8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_m32_5_m8_8",
+      "shape": "cylinder",
+      "center": [
+        -32.5,
+        -8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_m32_5_8_8",
+      "shape": "cylinder",
+      "center": [
+        -32.5,
+        8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_33_5_m8_8",
+      "shape": "cylinder",
+      "center": [
+        33.5,
+        -8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_33_5_8_8",
+      "shape": "cylinder",
+      "center": [
+        33.5,
+        8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_44_5_m8_8",
+      "shape": "cylinder",
+      "center": [
+        44.5,
+        -8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Anchor_44_5_8_8",
+      "shape": "cylinder",
+      "center": [
+        44.5,
+        8.8,
+        1.85
+      ],
+      "axis": "Z",
+      "r": 1.2,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "PivotPost",
+      "shape": "cylinder",
+      "center": [
+        -38.5,
+        0,
+        52.9
+      ],
+      "axis": "Z",
+      "r": 4,
+      "length": 102.8,
+      "finish": "enamel",
+      "bevel": 0.15
+    },
+    {
+      "name": "PivotCap",
+      "shape": "cylinder",
+      "center": [
+        -38.5,
+        0,
+        106.1
+      ],
+      "axis": "Z",
+      "r": 4.6,
+      "length": 3.8,
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "PivotCollarBase",
+      "shape": "cylinder",
+      "center": [
+        -38.5,
+        0,
+        3.2
+      ],
+      "axis": "Z",
+      "r": 5.4,
+      "length": 3.4,
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "ReceiverPost",
+      "shape": "cylinder",
+      "center": [
+        40.2,
+        0,
+        52.9
+      ],
+      "axis": "Z",
+      "r": 3.3,
+      "length": 102.8,
+      "finish": "enamel",
+      "bevel": 0.15
+    },
+    {
+      "name": "ReceiverCap",
+      "shape": "cylinder",
+      "center": [
+        40.2,
+        0,
+        106.1
+      ],
+      "axis": "Z",
+      "r": 3.8,
+      "length": 3.8,
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "ReceiverCollarBase",
+      "shape": "cylinder",
+      "center": [
+        40.2,
+        0,
+        3.2
+      ],
+      "axis": "Z",
+      "r": 4.6,
+      "length": 3.4,
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Strike",
+      "shape": "box",
+      "bounds": [
+        35.6,
+        37.3,
+        -3.4,
+        3.4,
+        52.5,
+        63.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "StrikeLipA",
+      "shape": "box",
+      "bounds": [
+        35.4,
+        36.9,
+        -3.4,
+        -2.2,
+        52.5,
+        63.5
+      ],
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "StrikeLipB",
+      "shape": "box",
+      "bounds": [
+        35.4,
+        36.9,
+        2.2,
+        3.4,
+        52.5,
+        63.5
+      ],
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "CollarLow",
+      "shape": "cylinder",
+      "center": [
+        -38.5,
+        0,
+        27.5
+      ],
+      "axis": "Z",
+      "r": 5.3,
+      "length": 7,
+      "finish": "steel",
+      "bevel": 0.1,
+      "joint": "Battant"
+    },
+    {
+      "name": "CollarHigh",
+      "shape": "cylinder",
+      "center": [
+        -38.5,
+        0,
+        85.5
+      ],
+      "axis": "Z",
+      "r": 5.3,
+      "length": 7,
+      "finish": "steel",
+      "bevel": 0.1,
+      "joint": "Battant"
+    },
+    {
+      "name": "HingeStile",
+      "shape": "box",
+      "bounds": [
+        -34,
+        -29.8,
+        -2,
+        2,
+        21,
+        96
+      ],
+      "finish": "enamel",
+      "bevel": 0.2,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchStile",
+      "shape": "box",
+      "bounds": [
+        29.4,
+        33.4,
+        -2.2,
+        2.2,
+        18,
+        97.5
+      ],
+      "finish": "enamel",
+      "bevel": 0.2,
+      "joint": "Battant"
+    },
+    {
+      "name": "TopRail",
+      "shape": "box",
+      "bounds": [
+        -33.6,
+        33.2,
+        -2.2,
+        2.2,
+        92,
+        97.5
+      ],
+      "finish": "enamel",
+      "bevel": 0.2,
+      "joint": "Battant"
+    },
+    {
+      "name": "BottomRail",
+      "shape": "box",
+      "bounds": [
+        -33.6,
+        33.2,
+        -2.2,
+        2.2,
+        18,
+        23.5
+      ],
+      "finish": "enamel",
+      "bevel": 0.2,
+      "joint": "Battant"
+    },
+    {
+      "name": "MidRail",
+      "shape": "box",
+      "bounds": [
+        -33.6,
+        33.2,
+        -1.8,
+        1.8,
+        55,
+        60
+      ],
+      "finish": "enamel",
+      "bevel": 0.15,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar1",
+      "shape": "box",
+      "bounds": [
+        -23.1,
+        -20.9,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar2",
+      "shape": "box",
+      "bounds": [
+        -14.6,
+        -12.4,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar3",
+      "shape": "box",
+      "bounds": [
+        -6.1,
+        -3.9,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar4",
+      "shape": "box",
+      "bounds": [
+        2.4,
+        4.6,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar5",
+      "shape": "box",
+      "bounds": [
+        10.9,
+        13.1,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "Bar6",
+      "shape": "box",
+      "bounds": [
+        19.4,
+        21.6,
+        -1.3,
+        1.3,
+        22.5,
+        93
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchBody",
+      "shape": "box",
+      "bounds": [
+        32.6,
+        36,
+        -2.8,
+        2.8,
+        54,
+        62
+      ],
+      "finish": "steel",
+      "bevel": 0.12,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchTongue",
+      "shape": "box",
+      "bounds": [
+        35.2,
+        36.8,
+        -1.9,
+        1.9,
+        55.6,
+        60.4
+      ],
+      "finish": "steel",
+      "bevel": 0.08,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchLever",
+      "shape": "box",
+      "bounds": [
+        30.6,
+        36.2,
+        -5.4,
+        -2.6,
+        56.6,
+        59.6
+      ],
+      "finish": "signal",
+      "bevel": 0.15,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchPin",
+      "shape": "cylinder",
+      "center": [
+        33.6,
+        -2.7,
+        58.1
+      ],
+      "axis": "Y",
+      "r": 1,
+      "length": 0.9,
+      "finish": "graphite",
+      "bevel": 0.05,
+      "joint": "Battant"
+    },
+    {
+      "name": "LatchGrip",
+      "shape": "box",
+      "bounds": [
+        30.2,
+        32.4,
+        -6.2,
+        -2.6,
+        56.2,
+        60
+      ],
+      "finish": "rubber",
+      "bevel": 0.15,
+      "joint": "Battant"
+    }
+  ]
+}

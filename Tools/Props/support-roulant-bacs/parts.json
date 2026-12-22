@@ -1,0 +1,875 @@
+{
+  "recipe": "assembly",
+  "designer": "sony",
+  "title": "Support roulant pour piles de bacs",
+  "catalog": {
+    "name": "Support roulant pour piles de bacs",
+    "category": "Industrial"
+  },
+  "target_cm": [
+    64,
+    44,
+    19
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Deck",
+      "shape": "box",
+      "bounds": [
+        -31.6,
+        31.6,
+        -21.6,
+        21.6,
+        11,
+        13.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "RailLongL",
+      "shape": "box",
+      "bounds": [
+        -28.6,
+        -25.6,
+        -19.4,
+        19.4,
+        8.6,
+        11.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "RailLongR",
+      "shape": "box",
+      "bounds": [
+        25.6,
+        28.6,
+        -19.4,
+        19.4,
+        8.6,
+        11.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "RailCrossF",
+      "shape": "box",
+      "bounds": [
+        -25.8,
+        25.8,
+        -17.6,
+        -14.6,
+        8.6,
+        11.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "RailCrossB",
+      "shape": "box",
+      "bounds": [
+        -25.8,
+        25.8,
+        14.6,
+        17.6,
+        8.6,
+        11.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "StripF",
+      "shape": "box",
+      "bounds": [
+        -28,
+        28,
+        -17.5,
+        -15.5,
+        13.5,
+        13.9
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "StripB",
+      "shape": "box",
+      "bounds": [
+        -28,
+        28,
+        15.5,
+        17.5,
+        13.5,
+        13.9
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "CornerXLF",
+      "shape": "box",
+      "bounds": [
+        -32,
+        -30,
+        -22,
+        -14,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "CornerYLF",
+      "shape": "box",
+      "bounds": [
+        -30.2,
+        -24,
+        -22,
+        -20,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PadXLF",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -29.6,
+        -19.8,
+        -14.6,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "PadYLF",
+      "shape": "box",
+      "bounds": [
+        -29.5,
+        -24.6,
+        -20.1,
+        -19.6,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "CornerXLB",
+      "shape": "box",
+      "bounds": [
+        -32,
+        -30,
+        14,
+        22,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "CornerYLB",
+      "shape": "box",
+      "bounds": [
+        -30.2,
+        -24,
+        20,
+        22,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PadXLB",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -29.6,
+        14.6,
+        19.8,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "PadYLB",
+      "shape": "box",
+      "bounds": [
+        -29.5,
+        -24.6,
+        19.6,
+        20.1,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "CornerXRF",
+      "shape": "box",
+      "bounds": [
+        30,
+        32,
+        -22,
+        -14,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "CornerYRF",
+      "shape": "box",
+      "bounds": [
+        24,
+        30.2,
+        -22,
+        -20,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PadXRF",
+      "shape": "box",
+      "bounds": [
+        29.6,
+        30.1,
+        -19.8,
+        -14.6,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "PadYRF",
+      "shape": "box",
+      "bounds": [
+        24.6,
+        29.5,
+        -20.1,
+        -19.6,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "CornerXRB",
+      "shape": "box",
+      "bounds": [
+        30,
+        32,
+        14,
+        22,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "CornerYRB",
+      "shape": "box",
+      "bounds": [
+        24,
+        30.2,
+        20,
+        22,
+        13.4,
+        19
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PadXRB",
+      "shape": "box",
+      "bounds": [
+        29.6,
+        30.1,
+        14.6,
+        19.8,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "PadYRB",
+      "shape": "box",
+      "bounds": [
+        24.6,
+        29.5,
+        19.6,
+        20.1,
+        14.2,
+        18.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.08
+    },
+    {
+      "name": "MountLF",
+      "shape": "box",
+      "bounds": [
+        -30.700000000000003,
+        -23.5,
+        -19.5,
+        -12.700000000000001,
+        10.3,
+        11.2
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "SwivelLF",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        -16.1,
+        10.05
+      ],
+      "axis": "Z",
+      "r": 2.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "ForkTopLF",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -24.1,
+        -18.700000000000003,
+        -13.500000000000002,
+        9.3,
+        9.9
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekALF",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -29.400000000000002,
+        -18.700000000000003,
+        -13.500000000000002,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekBLF",
+      "shape": "box",
+      "bounds": [
+        -24.8,
+        -24.1,
+        -18.700000000000003,
+        -13.500000000000002,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WheelLF",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 4.5,
+      "length": 4.4,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "HubLF",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 1.9,
+      "length": 4.6,
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "AxleLF",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 0.6,
+      "length": 6.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BrakeArmLF",
+      "shape": "box",
+      "bounds": [
+        -28.400000000000002,
+        -25.8,
+        -21.5,
+        -18.3,
+        7.3,
+        8.3
+      ],
+      "finish": "signal",
+      "bevel": 0.1
+    },
+    {
+      "name": "BrakePedalLF",
+      "shape": "box",
+      "bounds": [
+        -29.3,
+        -24.900000000000002,
+        -21.900000000000002,
+        -20.700000000000003,
+        6.6,
+        8.6
+      ],
+      "finish": "signal",
+      "bevel": 0.15
+    },
+    {
+      "name": "BrakeShoeLF",
+      "shape": "box",
+      "bounds": [
+        -28.700000000000003,
+        -25.5,
+        -20.400000000000002,
+        -19.1,
+        6.2,
+        7.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.08
+    },
+    {
+      "name": "MountLB",
+      "shape": "box",
+      "bounds": [
+        -30.700000000000003,
+        -23.5,
+        12.700000000000001,
+        19.5,
+        10.3,
+        11.2
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "SwivelLB",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        16.1,
+        10.05
+      ],
+      "axis": "Z",
+      "r": 2.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "ForkTopLB",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -24.1,
+        13.500000000000002,
+        18.700000000000003,
+        9.3,
+        9.9
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekALB",
+      "shape": "box",
+      "bounds": [
+        -30.1,
+        -29.400000000000002,
+        13.500000000000002,
+        18.700000000000003,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekBLB",
+      "shape": "box",
+      "bounds": [
+        -24.8,
+        -24.1,
+        13.500000000000002,
+        18.700000000000003,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WheelLB",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 4.5,
+      "length": 4.4,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "HubLB",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 1.9,
+      "length": 4.6,
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "AxleLB",
+      "shape": "cylinder",
+      "center": [
+        -27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 0.6,
+      "length": 6.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "MountRF",
+      "shape": "box",
+      "bounds": [
+        23.5,
+        30.700000000000003,
+        -19.5,
+        -12.700000000000001,
+        10.3,
+        11.2
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "SwivelRF",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        -16.1,
+        10.05
+      ],
+      "axis": "Z",
+      "r": 2.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "ForkTopRF",
+      "shape": "box",
+      "bounds": [
+        24.1,
+        30.1,
+        -18.700000000000003,
+        -13.500000000000002,
+        9.3,
+        9.9
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekARF",
+      "shape": "box",
+      "bounds": [
+        24.1,
+        24.8,
+        -18.700000000000003,
+        -13.500000000000002,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekBRF",
+      "shape": "box",
+      "bounds": [
+        29.400000000000002,
+        30.1,
+        -18.700000000000003,
+        -13.500000000000002,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WheelRF",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 4.5,
+      "length": 4.4,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "HubRF",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 1.9,
+      "length": 4.6,
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "AxleRF",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        -16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 0.6,
+      "length": 6.4,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BrakeArmRF",
+      "shape": "box",
+      "bounds": [
+        25.8,
+        28.400000000000002,
+        -21.5,
+        -18.3,
+        7.3,
+        8.3
+      ],
+      "finish": "signal",
+      "bevel": 0.1
+    },
+    {
+      "name": "BrakePedalRF",
+      "shape": "box",
+      "bounds": [
+        24.900000000000002,
+        29.3,
+        -21.900000000000002,
+        -20.700000000000003,
+        6.6,
+        8.6
+      ],
+      "finish": "signal",
+      "bevel": 0.15
+    },
+    {
+      "name": "BrakeShoeRF",
+      "shape": "box",
+      "bounds": [
+        25.5,
+        28.700000000000003,
+        -20.400000000000002,
+        -19.1,
+        6.2,
+        7.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.08
+    },
+    {
+      "name": "MountRB",
+      "shape": "box",
+      "bounds": [
+        23.5,
+        30.700000000000003,
+        12.700000000000001,
+        19.5,
+        10.3,
+        11.2
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "SwivelRB",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        16.1,
+        10.05
+      ],
+      "axis": "Z",
+      "r": 2.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "ForkTopRB",
+      "shape": "box",
+      "bounds": [
+        24.1,
+        30.1,
+        13.500000000000002,
+        18.700000000000003,
+        9.3,
+        9.9
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekARB",
+      "shape": "box",
+      "bounds": [
+        24.1,
+        24.8,
+        13.500000000000002,
+        18.700000000000003,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekBRB",
+      "shape": "box",
+      "bounds": [
+        29.400000000000002,
+        30.1,
+        13.500000000000002,
+        18.700000000000003,
+        4.2,
+        9.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WheelRB",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 4.5,
+      "length": 4.4,
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "HubRB",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 1.9,
+      "length": 4.6,
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "AxleRB",
+      "shape": "cylinder",
+      "center": [
+        27.1,
+        16.1,
+        4.5
+      ],
+      "axis": "X",
+      "r": 0.6,
+      "length": 6.4,
+      "finish": "steel",
+      "bevel": 0
+    }
+  ]
+}

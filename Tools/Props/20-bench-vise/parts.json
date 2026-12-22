@@ -1,0 +1,373 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [35, 20, 20.5],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Travel",
+      "pivot_cm": [-10, 0, 10.95],
+      "axis": "X",
+      "slide_cm": -7.5
+    },
+    {
+      "name": "Screw",
+      "axis": "X",
+      "pivot_cm": [-17.64, 0, 10.95],
+      "parent": "Travel",
+      "angle": 135
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Foot",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Z",
+      "center": [3, 0, 1.12],
+      "r": 8.65,
+      "length": 2.24,
+      "bevel": 0.47
+    },
+    {
+      "name": "IndexRing",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [3, 0, 2.21],
+      "r": 7.53,
+      "length": 0.84,
+      "bevel": 0.21
+    },
+    {
+      "name": "Swivel",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [3, 0, 3.19],
+      "r": 7.31,
+      "length": 1.8,
+      "bevel": 0.43
+    },
+    {
+      "name": "FrontLug",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [0.4, 5.6, -10, -5.3, 0.15, 1.94],
+      "bevel": 0.54
+    },
+    {
+      "name": "FrontAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [3, -8.54, 2.04],
+      "r": 0.96,
+      "length": 0.98,
+      "bevel": 0.17
+    },
+    {
+      "name": "FrontBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [3, -8.54, 2.54],
+      "r": 0.67,
+      "length": 0.59,
+      "bevel": 0.1
+    },
+    {
+      "name": "RearLug",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [0.4, 5.6, 5.3, 10, 0.15, 1.94],
+      "bevel": 0.54
+    },
+    {
+      "name": "RearAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [3, 8.54, 2.04],
+      "r": 0.96,
+      "length": 0.98,
+      "bevel": 0.17
+    },
+    {
+      "name": "RearBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [3, 8.54, 2.54],
+      "r": 0.67,
+      "length": 0.59,
+      "bevel": 0.1
+    },
+    {
+      "name": "Saddle",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-4.1, 11.97, -5.15, 5.15, 3.55, 9.55],
+      "bevel": 1.27
+    },
+    {
+      "name": "Bed",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-5.74, 14.95, -4.88, 4.88, 7, 14.1],
+      "bevel": 1.04
+    },
+    {
+      "name": "Anvil",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [7.05, 15.2, -4.39, 4.39, 13.38, 15.15],
+      "bevel": 0.43
+    },
+    {
+      "name": "FixedColumn",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [0.29, 6.94, -5.5, 5.5, 11.4, 18.97],
+      "bevel": 1.06
+    },
+    {
+      "name": "FixedJaw",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [0.17, 5.48, -7.3, 7.3, 16.17, 20.23],
+      "bevel": 0.75
+    },
+    {
+      "name": "FixedLiner",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-0.83, 0.65, -7.46, 7.46, 17.21, 20.5],
+      "bevel": 0.29
+    },
+    {
+      "name": "NamePlate",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [0.74, 7.32, -5.21, -4.6, 7.66, 11.3],
+      "bevel": 0.22
+    },
+    {
+      "name": "LeftStud",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [1.5, -5.26, 9.45],
+      "r": 0.32,
+      "length": 0.27,
+      "bevel": 0.05
+    },
+    {
+      "name": "RightStud",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [6.56, -5.26, 9.45],
+      "r": 0.32,
+      "length": 0.27,
+      "bevel": 0.05
+    },
+    {
+      "name": "Mark0",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [2.47, 3.21, -5.39, -5.11, 8.57, 10.39],
+      "bevel": 0.08
+    },
+    {
+      "name": "Mark1",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [3.64, 4.38, -5.39, -5.11, 8.57, 10.39],
+      "bevel": 0.08
+    },
+    {
+      "name": "Mark2",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [4.81, 5.55, -5.39, -5.11, 8.57, 10.39],
+      "bevel": 0.08
+    },
+    {
+      "name": "Slide",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-10.92, 7.5, -3.29, 3.29, 8.13, 13.58],
+      "bevel": 0.53,
+      "joint": "Travel"
+    },
+    {
+      "name": "Carriage",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-13.92, -8.43, -4.65, 4.65, 7.12, 18.49],
+      "bevel": 1.07,
+      "joint": "Travel"
+    },
+    {
+      "name": "MovingJaw",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-13.48, -7.77, -7.28, 7.28, 16.12, 20.21],
+      "bevel": 0.71,
+      "joint": "Travel"
+    },
+    {
+      "name": "MovingLiner",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-8.26, -6.83, -7.46, 7.46, 17.21, 20.5],
+      "bevel": 0.29,
+      "joint": "Travel"
+    },
+    {
+      "name": "NearMovingBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-6.91, -4.97, 18.85],
+      "r": 0.41,
+      "length": 0.25,
+      "bevel": 0.06,
+      "joint": "Travel"
+    },
+    {
+      "name": "NearFixedBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-0.73, -4.97, 18.85],
+      "r": 0.41,
+      "length": 0.3,
+      "bevel": 0.06
+    },
+    {
+      "name": "FarMovingBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-6.91, 4.97, 18.85],
+      "r": 0.41,
+      "length": 0.25,
+      "bevel": 0.06,
+      "joint": "Travel"
+    },
+    {
+      "name": "FarFixedBolt",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-0.73, 4.97, 18.85],
+      "r": 0.41,
+      "length": 0.3,
+      "bevel": 0.06
+    },
+    {
+      "name": "Boss",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "X",
+      "center": [-13.86, 0, 10.95],
+      "r": 3.61,
+      "length": 2.57,
+      "bevel": 0.45,
+      "joint": "Travel"
+    },
+    {
+      "name": "Bushing",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-15.17, 0, 10.95],
+      "r": 2.68,
+      "length": 1.08,
+      "bevel": 0.19,
+      "joint": "Travel"
+    },
+    {
+      "name": "Drive",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "X",
+      "center": [-16.1, 0, 10.95],
+      "r": 1.58,
+      "length": 2.04,
+      "bevel": 0.22,
+      "joint": "Screw"
+    },
+    {
+      "name": "Hub",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "X",
+      "center": [-17.9, 0, 10.95],
+      "r": 2.13,
+      "length": 3.8,
+      "bevel": 0.53,
+      "joint": "Screw"
+    },
+    {
+      "name": "Bar",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-17.64, 0, 10.95],
+      "r": 0.62,
+      "length": 18.58,
+      "bevel": 0.13,
+      "joint": "Screw"
+    },
+    {
+      "name": "FrontStop",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-17.64, -9, 10.95],
+      "r": 1.06,
+      "length": 1.94,
+      "bevel": 0.31,
+      "joint": "Screw"
+    },
+    {
+      "name": "FrontTrim",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-17.64, -9.8, 10.95],
+      "r": 0.79,
+      "length": 0.4,
+      "bevel": 0.09,
+      "joint": "Screw"
+    },
+    {
+      "name": "RearStop",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-17.64, 9, 10.95],
+      "r": 1.06,
+      "length": 1.94,
+      "bevel": 0.31,
+      "joint": "Screw"
+    },
+    {
+      "name": "RearTrim",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-17.64, 9.8, 10.95],
+      "r": 0.79,
+      "length": 0.4,
+      "bevel": 0.09,
+      "joint": "Screw"
+    }
+  ]
+}

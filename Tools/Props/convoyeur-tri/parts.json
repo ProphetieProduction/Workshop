@@ -1,0 +1,1252 @@
+{
+  "recipe": "assembly",
+  "designer": "paperasse",
+  "title": "Convoyeur de tri sur pieds",
+  "catalog": {
+    "name": "Convoyeur de tri sur pieds",
+    "category": "Industrial"
+  },
+  "target_cm": [
+    140,
+    55,
+    84
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "pieces": [
+    {
+      "name": "PadLF",
+      "shape": "cylinder",
+      "r": 4,
+      "length": 1.4,
+      "center": [
+        -56,
+        -20,
+        0.7
+      ],
+      "axis": "Z",
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "StemLF",
+      "shape": "cylinder",
+      "r": 1.05,
+      "length": 8.4,
+      "center": [
+        -56,
+        -20,
+        5.4
+      ],
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "NutLF",
+      "shape": "cylinder",
+      "r": 1.9,
+      "length": 1.6,
+      "center": [
+        -56,
+        -20,
+        6.4
+      ],
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LegLF",
+      "shape": "box",
+      "bounds": [
+        -59,
+        -53,
+        -23,
+        -17,
+        8.8,
+        66.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "PadLB",
+      "shape": "cylinder",
+      "r": 4,
+      "length": 1.4,
+      "center": [
+        -56,
+        20,
+        0.7
+      ],
+      "axis": "Z",
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "StemLB",
+      "shape": "cylinder",
+      "r": 1.05,
+      "length": 8.4,
+      "center": [
+        -56,
+        20,
+        5.4
+      ],
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "NutLB",
+      "shape": "cylinder",
+      "r": 1.9,
+      "length": 1.6,
+      "center": [
+        -56,
+        20,
+        6.4
+      ],
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LegLB",
+      "shape": "box",
+      "bounds": [
+        -59,
+        -53,
+        17,
+        23,
+        8.8,
+        66.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "PadRF",
+      "shape": "cylinder",
+      "r": 4,
+      "length": 1.4,
+      "center": [
+        56,
+        -20,
+        0.7
+      ],
+      "axis": "Z",
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "StemRF",
+      "shape": "cylinder",
+      "r": 1.05,
+      "length": 8.4,
+      "center": [
+        56,
+        -20,
+        5.4
+      ],
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "NutRF",
+      "shape": "cylinder",
+      "r": 1.9,
+      "length": 1.6,
+      "center": [
+        56,
+        -20,
+        6.4
+      ],
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LegRF",
+      "shape": "box",
+      "bounds": [
+        53,
+        59,
+        -23,
+        -17,
+        8.8,
+        66.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "PadRB",
+      "shape": "cylinder",
+      "r": 4,
+      "length": 1.4,
+      "center": [
+        56,
+        20,
+        0.7
+      ],
+      "axis": "Z",
+      "finish": "rubber",
+      "bevel": 0
+    },
+    {
+      "name": "StemRB",
+      "shape": "cylinder",
+      "r": 1.05,
+      "length": 8.4,
+      "center": [
+        56,
+        20,
+        5.4
+      ],
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "NutRB",
+      "shape": "cylinder",
+      "r": 1.9,
+      "length": 1.6,
+      "center": [
+        56,
+        20,
+        6.4
+      ],
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "LegRB",
+      "shape": "box",
+      "bounds": [
+        53,
+        59,
+        17,
+        23,
+        8.8,
+        66.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "CrossLowL",
+      "shape": "box",
+      "bounds": [
+        -58.2,
+        -53.8,
+        -20,
+        20,
+        22,
+        26
+      ],
+      "finish": "graphite",
+      "bevel": 0.25
+    },
+    {
+      "name": "CrossLowR",
+      "shape": "box",
+      "bounds": [
+        53.8,
+        58.2,
+        -20,
+        20,
+        22,
+        26
+      ],
+      "finish": "graphite",
+      "bevel": 0.25
+    },
+    {
+      "name": "LongLowF",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        -22,
+        -18,
+        30,
+        34
+      ],
+      "finish": "graphite",
+      "bevel": 0.25
+    },
+    {
+      "name": "LongLowB",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        18,
+        22,
+        30,
+        34
+      ],
+      "finish": "graphite",
+      "bevel": 0.25
+    },
+    {
+      "name": "RailL",
+      "shape": "box",
+      "bounds": [
+        -68.8,
+        68.8,
+        -25.2,
+        -21.6,
+        64.5,
+        73.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "RailR",
+      "shape": "box",
+      "bounds": [
+        -68.8,
+        68.8,
+        21.6,
+        25.2,
+        64.5,
+        73.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "EndL",
+      "shape": "box",
+      "bounds": [
+        -70,
+        -68.4,
+        -25.2,
+        25.2,
+        63.8,
+        74.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "EndR",
+      "shape": "box",
+      "bounds": [
+        68.4,
+        70,
+        -25.2,
+        25.2,
+        63.8,
+        74.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "BoltLFa",
+      "shape": "box",
+      "bounds": [
+        -68.4,
+        -67.7,
+        -24.299999999999997,
+        -22.5,
+        65.3,
+        67.10000000000001
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLFb",
+      "shape": "box",
+      "bounds": [
+        -68.4,
+        -67.7,
+        -24.299999999999997,
+        -22.5,
+        70.89999999999999,
+        72.7
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLBa",
+      "shape": "box",
+      "bounds": [
+        -68.4,
+        -67.7,
+        22.5,
+        24.299999999999997,
+        65.3,
+        67.10000000000001
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltLBb",
+      "shape": "box",
+      "bounds": [
+        -68.4,
+        -67.7,
+        22.5,
+        24.299999999999997,
+        70.89999999999999,
+        72.7
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRFa",
+      "shape": "box",
+      "bounds": [
+        67.7,
+        68.4,
+        -24.299999999999997,
+        -22.5,
+        65.3,
+        67.10000000000001
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRFb",
+      "shape": "box",
+      "bounds": [
+        67.7,
+        68.4,
+        -24.299999999999997,
+        -22.5,
+        70.89999999999999,
+        72.7
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRBa",
+      "shape": "box",
+      "bounds": [
+        67.7,
+        68.4,
+        22.5,
+        24.299999999999997,
+        65.3,
+        67.10000000000001
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "BoltRBb",
+      "shape": "box",
+      "bounds": [
+        67.7,
+        68.4,
+        22.5,
+        24.299999999999997,
+        70.89999999999999,
+        72.7
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle1",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -64,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller1",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -64,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle2",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -57.6,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller2",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -57.6,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle3",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -51.2,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller3",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -51.2,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle4",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -44.800000000000004,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller4",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -44.800000000000004,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle5",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -38.400000000000006,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller5",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -38.400000000000006,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle6",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -32.00000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller6",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -32.00000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle7",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -25.60000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller7",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -25.60000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle8",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -19.20000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller8",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -19.20000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle9",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -12.80000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller9",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -12.80000000000001,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle10",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -6.400000000000009,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller10",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -6.400000000000009,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle11",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        -8.881784197001252e-15,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller11",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        -8.881784197001252e-15,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle12",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        6.3999999999999915,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller12",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        6.3999999999999915,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle13",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        12.799999999999992,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller13",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        12.799999999999992,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle14",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        19.199999999999992,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller14",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        19.199999999999992,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle15",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        25.599999999999994,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller15",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        25.599999999999994,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle16",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        31.999999999999993,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller16",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        31.999999999999993,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle17",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        38.39999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller17",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        38.39999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle18",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        44.79999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller18",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        44.79999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle19",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        51.19999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller19",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        51.19999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle20",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        57.59999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller20",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        57.59999999999999,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Axle21",
+      "shape": "cylinder",
+      "r": 0.9,
+      "length": 46,
+      "center": [
+        63.999999999999986,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "Roller21",
+      "shape": "cylinder",
+      "r": 2.8,
+      "length": 42.4,
+      "center": [
+        63.999999999999986,
+        0,
+        72.8
+      ],
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "PostL0",
+      "shape": "box",
+      "bounds": [
+        -61.3,
+        -58.7,
+        -26.4,
+        -23,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostL1",
+      "shape": "box",
+      "bounds": [
+        -31.3,
+        -28.7,
+        -26.4,
+        -23,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostL2",
+      "shape": "box",
+      "bounds": [
+        -1.3,
+        1.3,
+        -26.4,
+        -23,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostL3",
+      "shape": "box",
+      "bounds": [
+        28.7,
+        31.3,
+        -26.4,
+        -23,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostL4",
+      "shape": "box",
+      "bounds": [
+        58.7,
+        61.3,
+        -26.4,
+        -23,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "GuideL",
+      "shape": "box",
+      "bounds": [
+        -70,
+        70,
+        -27.5,
+        -24.6,
+        78.6,
+        84
+      ],
+      "finish": "ivory",
+      "bevel": 0.25
+    },
+    {
+      "name": "MarkL",
+      "shape": "box",
+      "bounds": [
+        -18,
+        18,
+        -27.5,
+        -27.15,
+        80.2,
+        82.4
+      ],
+      "finish": "signal",
+      "bevel": 0.08
+    },
+    {
+      "name": "PostR0",
+      "shape": "box",
+      "bounds": [
+        -61.3,
+        -58.7,
+        23,
+        26.4,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostR1",
+      "shape": "box",
+      "bounds": [
+        -31.3,
+        -28.7,
+        23,
+        26.4,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostR2",
+      "shape": "box",
+      "bounds": [
+        -1.3,
+        1.3,
+        23,
+        26.4,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostR3",
+      "shape": "box",
+      "bounds": [
+        28.7,
+        31.3,
+        23,
+        26.4,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "PostR4",
+      "shape": "box",
+      "bounds": [
+        58.7,
+        61.3,
+        23,
+        26.4,
+        73,
+        79.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "GuideR",
+      "shape": "box",
+      "bounds": [
+        -70,
+        70,
+        24.6,
+        27.5,
+        78.6,
+        84
+      ],
+      "finish": "ivory",
+      "bevel": 0.25
+    },
+    {
+      "name": "MarkR",
+      "shape": "box",
+      "bounds": [
+        -18,
+        18,
+        27.15,
+        27.5,
+        80.2,
+        82.4
+      ],
+      "finish": "signal",
+      "bevel": 0.08
+    }
+  ]
+}

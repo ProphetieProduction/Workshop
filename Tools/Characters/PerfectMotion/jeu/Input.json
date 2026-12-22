@@ -1,0 +1,15 @@
+{
+	"about": "Touches de Perfect Motion (gabarit studio §2 « Contrôles » : aucune touche écrite dans le code). Mêmes noms et mêmes touches que Space Junker / Mars LFG (Content/Data/Input.json). Clavier QWERTY (WASD) et AZERTY (ZQSD) marchent par défaut. Ctrl n'est pas utilisé : Ctrl+W ferme la fenêtre du navigateur.",
+	"rows": [
+		{ "id": "MoveForward", "action": "Move", "label": "Avancer", "group": "Déplacement", "kb": ["W", "Z"] },
+		{ "id": "MoveBack", "action": "Move", "label": "Reculer", "group": "Déplacement", "kb": ["S"] },
+		{ "id": "MoveLeft", "action": "Move", "label": "Aller à gauche", "group": "Déplacement", "kb": ["A", "Q"] },
+		{ "id": "MoveRight", "action": "Move", "label": "Aller à droite", "group": "Déplacement", "kb": ["D"] },
+		{ "id": "Run", "action": "Run", "label": "Courir", "group": "Déplacement", "kb": ["LeftShift"] },
+		{ "id": "Jump", "action": "Jump", "label": "Sauter", "group": "Déplacement", "kb": ["SpaceBar"] },
+		{ "id": "Interact", "action": "Interact", "label": "Interagir", "group": "Actions", "kb": ["E"] },
+		{ "id": "Gestures", "action": "Gestures", "label": "Gestes et animations (jouer n'importe laquelle)", "group": "Perfect Motion", "kb": ["G"] },
+		{ "id": "Pause", "action": "Pause", "label": "Pause : corriger l'animation", "group": "Perfect Motion", "kb": ["P"] },
+		{ "id": "Heroes", "action": "Heroes", "label": "Choisir le personnage", "group": "Perfect Motion", "kb": ["H"] }
+	]
+}

@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/langue/langue.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoulForge · The Workshop</title>
+<link rel="stylesheet" href="/workshop.css">
+<style>
+/* L'accueil du créateur de personnages : un écran de choix de personnage, pas un formulaire. */
+:root{--fond:#0f0d12;--pan:#1b1820;--pan2:#262230;--bord:#3a3445;--texte:#f3eee6;--doux:#a79fb0;--braise:#ff8a3d;--braise2:#ffc078;
+  --afaire:#e8873a;--valide:#5aa9ff;--fait:#5fd38d;--sautee:#4a4554}
+html,body{height:100%}
+body{background:radial-gradient(1400px 700px at 50% -20%,#3a2032 0%,#1a1220 45%,var(--fond) 100%) fixed;color:var(--texte);font:15px/1.45 "Segoe UI",system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(800px 300px at 50% 110%,#ff8a3d22,transparent 70%)}
+header.sf{display:flex;align-items:flex-end;gap:16px;padding:28px 48px 8px}
+header.sf h1{margin:0;font-size:40px;letter-spacing:6px;text-transform:uppercase;font-weight:800;background:linear-gradient(180deg,#fff2df,#ff9a4d 70%,#c9531a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px #ff7a2a55)}
+header.sf .feu{font-size:34px;display:inline-block;animation:feu 2.4s ease-in-out infinite;transform-origin:50% 90%;-webkit-text-fill-color:initial}
+header.sf .sous{color:var(--doux);font-size:16px;letter-spacing:3px;text-transform:uppercase;padding-bottom:8px}
+@keyframes feu{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.1) rotate(3deg)}}
+@keyframes lueur{0%,100%{box-shadow:0 0 0 1px #ff8a3d66,0 0 24px #ff8a3d22}50%{box-shadow:0 0 0 1px #ff8a3dcc,0 0 40px #ff8a3d55}}
+@keyframes entree{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.galerie{display:flex;flex-wrap:wrap;gap:28px;padding:28px 48px 48px;justify-content:flex-start}
+.carte{position:relative;width:250px;height:370px;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--pan);border:1px solid var(--bord);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s;animation:entree .45s ease both;box-shadow:0 12px 30px #0008}
+.carte:hover,.carte:focus-visible{transform:translateY(-8px) scale(1.02);border-color:var(--braise);box-shadow:0 18px 44px #000a,0 0 0 2px #ff8a3d88,0 0 50px #ff8a3d33;outline:none}
+.carte .portrait{position:absolute;inset:0;background:#2a2433 center 18%/cover no-repeat;transition:transform .35s ease}
+.carte:hover .portrait{transform:scale(1.06)}
+.carte .ombre{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0d0b10e6 80%,#0d0b10 100%)}
+.carte .bas{position:absolute;left:0;right:0;bottom:0;padding:16px 18px 18px}
+.carte .prenom{font-size:30px;font-weight:800;letter-spacing:1px;text-shadow:0 2px 10px #000}
+.carte .resume{color:var(--doux);font-size:13px;margin-top:6px;min-height:18px}
+.barre{display:flex;gap:4px;margin-top:10px}
+.barre i{flex:1;height:8px;border-radius:3px;background:#ffffff1a;transition:background .3s}
+.barre i.a_faire{background:var(--afaire)}.barre i.valide{background:var(--valide)}.barre i.fait{background:var(--fait)}.barre i.sautee{background:var(--sautee)}
+.barre.charge i{background:linear-gradient(90deg,#ffffff14,#ffffff30,#ffffff14);background-size:200% 100%;animation:charge 1.2s linear infinite}
+@keyframes charge{from{background-position:200% 0}to{background-position:0 0}}
+.silhouette{position:absolute;inset:0;display:grid;place-items:center;color:#4b4357}
+.silhouette svg{width:62%;height:auto;margin-top:-30%}
+.carte.nouveau{background:linear-gradient(160deg,#2a1c22,#17131b);border:2px dashed #ff8a3d99;animation:entree .45s ease both,lueur 3s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.carte.nouveau .plus{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:70px;font-weight:300;color:#1c120c;background:radial-gradient(circle at 35% 30%,#ffd1a1,#ff8a3d 55%,#c4501a);box-shadow:0 0 40px #ff8a3d77;line-height:1}
+.carte.nouveau .titre{margin-top:22px;font-size:26px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--braise2)}
+.carte.nouveau .aide{margin-top:6px;color:var(--doux);font-size:13px;padding:0 24px}
+.legende{display:flex;gap:18px;padding:0 48px;color:var(--doux);font-size:13px;flex-wrap:wrap}
+.legende span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+/* ---- Un personnage ouvert ---- */
+.vue{position:fixed;inset:0;z-index:30;display:none;background:radial-gradient(1200px 800px at 25% 40%,#2c1a26,#0d0b10 75%);animation:entree .3s ease both}
+.vue.ouverte{display:grid;grid-template-columns:minmax(340px,42%) 1fr}
+.vue .grand{position:relative;overflow:hidden}
+.vue .grand .portrait{position:absolute;inset:0;background:#221d2a center 20%/cover no-repeat}
+.vue .grand .ombre{position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,#0d0b10 100%),linear-gradient(180deg,transparent 70%,#0d0b10cc)}
+.vue .grand .silhouette svg{width:45%;margin-top:-10%}
+.vue .infos{padding:46px 56px 30px 20px;overflow:auto;display:flex;flex-direction:column}
+.vue .retour{align-self:flex-start;background:#ffffff10;border:1px solid var(--bord);border-radius:999px;padding:8px 18px;color:var(--texte);font-size:14px}
+.vue .retour:hover{border-color:var(--braise)}
+.vue h2{font-size:64px;margin:18px 0 0;font-weight:800;letter-spacing:2px;text-shadow:0 4px 24px #000}
+.vue .sousTitre{color:var(--doux);font-size:15px;margin:4px 0 14px}
+.vue .barre{max-width:620px}.vue .barre i{height:12px}
+.etapes{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;max-width:760px}
+.etape{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff12;border-left:4px solid var(--c);animation:entree .35s ease both}
+.etape .ic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.etape .nom{font-size:18px;font-weight:700}
+.etape .ligne1{color:var(--doux);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:520px}
+.etape .marque{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--c);border:1px solid var(--c)}
+.etape.a_faire{--c:var(--afaire)}.etape.valide{--c:var(--valide)}.etape.fait{--c:var(--fait)}.etape.sautee{--c:var(--sautee);opacity:.7}
+.etape.sautee .marque{color:var(--doux);border-color:var(--sautee)}
+.attente{color:var(--doux);margin-top:28px;font-size:15px}
+/* ---- Fenêtre Nouveau ---- */
+.fenetre{position:fixed;inset:0;z-index:40;background:#000c;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.fenetre.ouverte{display:flex}
+.fenetre .boite{width:min(520px,92vw);background:linear-gradient(170deg,#2a1d24,#18141c);border:1px solid #ff8a3d88;border-radius:20px;padding:30px 32px;box-shadow:0 20px 70px #000,0 0 60px #ff8a3d22;animation:entree .25s ease both}
+.fenetre h2{margin:0;font-size:28px;letter-spacing:1px}
+.fenetre p{color:var(--doux);margin:6px 0 18px}
+.fenetre input{width:100%;font-size:26px;font-weight:700;padding:14px 16px;border-radius:12px;background:#0f0d12;border:1px solid var(--bord);color:var(--texte);margin:0}
+.fenetre input:focus{outline:none;border-color:var(--braise);box-shadow:0 0 0 3px #ff8a3d33}
+.fenetre .refus{color:#ff8f7a;min-height:22px;margin-top:8px;font-size:14px}
+.fenetre .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.fenetre button{font-size:16px;padding:10px 20px;border-radius:10px}
+button.forger{background:linear-gradient(180deg,#ffa25a,#e0681f);border-color:#ffa25a;color:#1c120c;font-weight:800;letter-spacing:1px}
+button.forger:disabled{opacity:.5}
+/* ---- Lot 2 : une étape ouverte (preuves, fiche et stats éditables, Je valide) ---- */
+.vue.etapeOuverte{grid-template-columns:minmax(260px,27%) 1fr}
+.etape{cursor:pointer;transition:transform .15s ease,background .15s,border-color .15s}
+.etape:hover,.etape:focus-visible{transform:translateX(6px);background:#ffffff12;border-color:#ffffff30;outline:none}
+.etape .fleche{color:var(--doux);font-size:20px;margin-left:8px}
+.panneau{display:none;flex-direction:column;max-width:1100px;margin-top:18px;animation:entree .3s ease both}
+.panneau.ouvert{display:flex}
+.pTete{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:linear-gradient(100deg,color-mix(in srgb,var(--c) 16%,#1b1820),#1b1820 70%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 10px 30px #0006}
+.pTete.a_faire{--c:var(--afaire)}.pTete.valide{--c:var(--valide)}.pTete.fait{--c:var(--fait)}.pTete.sautee{--c:var(--sautee)}
+.pTete .ic{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:800;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c)}
+.pTete h3{margin:0;font-size:30px;font-weight:800;letter-spacing:1px}
+.pTete .pEtat{color:var(--c);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.pTete .pActions{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+button.oui{font-size:18px;font-weight:800;letter-spacing:1px;padding:12px 26px;border-radius:999px;border:1px solid #8ff0b4;color:#08200f;background:linear-gradient(180deg,#8ff0b4,#35b768);box-shadow:0 0 26px #5fd38d55;animation:lueurOui 2.6s ease-in-out infinite}
+button.oui:hover{filter:brightness(1.1);transform:translateY(-1px)}
+@keyframes lueurOui{0%,100%{box-shadow:0 0 18px #5fd38d44}50%{box-shadow:0 0 38px #5fd38daa}}
+button.retirer{font-size:14px;padding:8px 16px;border-radius:999px;background:transparent;border:1px solid #ffffff40;color:var(--doux)}
+button.retirer:hover{border-color:#ff8f7a;color:#ffb3a5}
+.pOui{color:var(--fait);font-weight:700}
+.pAttente{color:var(--doux);font-size:14px;max-width:420px}
+.pProblemes{margin:12px 0 0;padding:12px 18px;border-radius:12px;background:#e8873a14;border:1px solid #e8873a55;color:#ffd2ad;font-size:14px}
+.pProblemes li{margin:2px 0}
+.pCorps{margin-top:18px;padding-bottom:100px}
+.preuves{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+.cadre{background:#ffffff08;border:1px solid #ffffff18;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.cadre img,.cadre video{display:block;border-radius:10px;background:#3a3a3e;max-width:100%;cursor:zoom-in}
+.cadre video{cursor:default}
+.cadre .leg{color:var(--doux);font-size:13px;text-align:center}
+.grande img{height:520px;width:auto}.moyenne img{height:300px;width:auto}
+.carteJ{background:#ffffff08;border:1px solid #ffffff18;border-radius:14px;padding:16px 20px;min-width:320px;max-width:560px;flex:1}
+.carteJ h4{margin:0 0 10px;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--braise2)}
+.carteJ dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px}
+.carteJ dt{color:var(--doux)}.carteJ dd{margin:0;word-break:break-word}
+.carteJ dd code{font-size:12px;color:#cfc6d8}
+.carteJ .sous{grid-column:1/-1;border-left:2px solid #ffffff20;padding-left:12px;margin:4px 0}
+.vrai{color:var(--fait);font-weight:700}
+/* fiche et stats : un écran de personnage, section par section */
+.resumeChamps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:14px}
+.puce{padding:5px 12px;border-radius:999px;background:#e8873a26;border:1px solid var(--afaire);color:#ffd2ad;cursor:pointer;font-weight:600}
+.puce:hover{background:#e8873a44}
+.puce.okP{background:#5fd38d1f;border-color:var(--fait);color:#bff3d2;cursor:default}
+.sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:18px;align-items:start}
+.sections .large{grid-column:1/-1}
+details.bloc summary{cursor:pointer;list-style:none}details.bloc summary::-webkit-details-marker{display:none}
+details.bloc summary h3{display:inline}details.bloc summary::after{content:" ▸";color:var(--doux)}details.bloc[open] summary::after{content:" ▾"}
+.bloc{background:linear-gradient(180deg,#221d2a,#1a1720);border:1px solid #ffffff14;border-radius:16px;padding:14px 18px 10px;margin:0;box-shadow:0 8px 24px #0005}
+.bloc h3{margin:0 0 10px;font-size:17px;letter-spacing:2px;text-transform:uppercase;color:var(--braise2);font-weight:800}
+.champ{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:10px;align-items:start;padding:6px 0;border-top:1px solid #ffffff0b}
+.champ.retrait{margin-left:22px}
+.champ .cle{color:var(--doux);font-size:13px;padding-top:7px;line-height:1.3}
+.champ .cle b{color:var(--braise);margin-left:4px;font-size:12px}
+.champ .cle i{font-style:normal;font-size:11px;color:#7d7588;margin-left:4px}
+textarea.val,input.val{width:100%;box-sizing:border-box;resize:none;overflow:hidden;background:#0f0d12aa;border:1px solid #ffffff14;border-radius:8px;color:var(--texte);font:14px/1.4 "Segoe UI",system-ui,sans-serif;padding:6px 9px;margin:0;min-height:32px}
+textarea.val:hover,input.val:hover{border-color:#ffffff30}
+textarea.val:focus,input.val:focus{outline:none;border-color:var(--braise);box-shadow:0 0 0 3px #ff8a3d2a;background:#0f0d12}
+.champ.manque textarea.val{border-color:var(--afaire);background:#e8873a1c;box-shadow:0 0 0 2px #e8873a33}
+.champ.manque .cle{color:#ffc79a}
+.champ.change textarea.val,.champ.change input.val{border-left:3px solid var(--braise2)}
+textarea.libre{width:100%;box-sizing:border-box;resize:vertical;background:#0f0d1266;border:1px dashed #ffffff18;border-radius:8px;color:#d7cfe0;font:13px/1.5 "Segoe UI",system-ui,sans-serif;padding:8px 10px;margin:6px 0;min-height:40px;overflow:hidden}
+textarea.libre:focus{outline:none;border-color:var(--braise)}
+.attrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.attr{background:#0f0d1288;border:1px solid #ffffff14;border-radius:12px;padding:10px 12px}
+.attr .t{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.attr .n{font-weight:800;letter-spacing:1px}
+.attr input.val[type=number]{width:74px;font-size:22px;font-weight:800;text-align:center;padding:4px}
+.attr .pips{display:flex;gap:3px;margin:8px 0 6px}.attr .pips i{flex:1;height:6px;border-radius:2px;background:#ffffff14}.attr .pips i.on{background:linear-gradient(90deg,var(--braise),var(--braise2))}
+.attr textarea.val{font-size:12px;color:#cfc6d8;min-height:26px}
+table.comp{width:100%;border-collapse:separate;border-spacing:0 6px}
+table.comp th{color:var(--doux);font-weight:600;font-size:12px;text-align:left;padding:0 6px;letter-spacing:1px;text-transform:uppercase}
+table.comp td{padding:0 4px;vertical-align:top}
+table.comp input.val[type=number]{width:64px;text-align:center}
+button.petit{font-size:13px;padding:5px 12px;border-radius:999px}
+.barreEnr{position:fixed;right:40px;bottom:26px;z-index:35;display:none;align-items:center;gap:12px;padding:12px 16px 12px 20px;border-radius:999px;background:#1b1820f2;border:1px solid var(--braise);box-shadow:0 10px 40px #000c,0 0 30px #ff8a3d44;animation:entree .25s ease both}
+.barreEnr.visible{display:flex}
+.barreEnr span{color:var(--braise2);font-weight:600}
+.lumiere{position:fixed;inset:0;z-index:50;background:#000e;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+.lumiere.ouverte{display:flex}.lumiere img{max-width:94vw;max-height:92vh;border-radius:12px;box-shadow:0 20px 80px #000}
+@keyframes fete{0%{transform:scale(1)}30%{transform:scale(1.25)}100%{transform:scale(1)}}
+.fete{animation:fete .6s ease}
+#toast{z-index:60}
+/* lot 3 : le corps dans SoulForge */
+button.sf{font-size:16px;padding:11px 22px;border-radius:999px}
+.bandeauSF{display:none;margin:0 0 16px;padding:12px 18px;border-radius:12px;background:#ff8a3d1c;border:1px solid #ff8a3d88;color:#ffd9b8;font-weight:600;animation:lueur 2.4s ease-in-out infinite}
+.bandeauSF.visible{display:block}
+.carteJ.mesures{max-width:760px;flex:1 1 640px}.carteJ.mesures dl{grid-template-columns:repeat(2,max-content minmax(4em,1fr))}.carteJ.mesures dd{white-space:nowrap;word-break:normal}
+.carteJ .anciennes{color:var(--doux);font-size:13px;margin-top:8px}
+/* pose.png et controle.png à la même hauteur ; la capture de SoulForge (paysage, corps au centre) est recadrée en portrait (clic : entière) */
+/* lot 4 : Continuer (la prochaine étape à faire) et l'avis des dossiers de l'ancienne organisation */
+button.continuer{font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 16px;border-radius:999px;border:1px solid #ffa25a;color:#1c120c;background:linear-gradient(180deg,#ffb877,#e0681f);box-shadow:0 0 18px #ff8a3d44;cursor:pointer}
+button.continuer:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.carte button.continuer{margin-top:10px}
+.vue button.continuer{align-self:flex-start;font-size:16px;padding:11px 24px;margin-top:16px}
+.anciens{margin:0 48px 40px;color:var(--doux);font-size:13px;opacity:.8}
+.anciens summary{cursor:pointer}.anciens ul{margin:6px 0 0;padding-left:22px;columns:3 180px}
+.corpsDuo .cadre img{height:470px;width:auto}.corpsDuo .cadre.portrait img{aspect-ratio:2/3;object-fit:cover}
+</style>
+</head>
+<body>
+<header class="sf"><span class="feu">🔥</span><h1>SoulForge</h1><span class="sous" id="tSous"></span></header>
+<div class="legende" id="legende"></div>
+<div class="galerie" id="galerie"></div>
+<details class="anciens" id="anciens" hidden><summary id="anciensTitre"></summary><ul id="anciensListe" translate="no"></ul></details>
+
+<div class="vue" id="vue" role="dialog" aria-modal="true">
+  <div class="grand" id="vGrand"></div>
+  <div class="infos">
+    <button class="retour" id="vRetour"></button>
+    <h2 id="vPrenom" translate="no"></h2>
+    <div class="sousTitre" id="vSous"></div>
+    <div class="barre charge" id="vBarre"></div>
+    <button class="continuer" id="vContinuer"></button>
+    <ul class="etapes" id="vEtapes"></ul>
+    <section class="panneau" id="vPanneau">
+      <button class="retour" id="pRetour"></button>
+      <div class="pTete" id="pTete"></div>
+      <div id="pProblemes"></div>
+      <div class="pCorps" id="pCorps"></div>
+    </section>
+  </div>
+</div>
+<div class="barreEnr" id="barreEnr"><span id="eTexte"></span><button id="eAnnuler"></button><button class="forger" id="eEnregistrer"></button></div>
+<div class="lumiere" id="lumiere"><img id="lImage" alt=""></div>
+
+<div class="fenetre" id="fenetre" role="dialog" aria-modal="true">
+  <div class="boite">
+    <h2 id="nTitre"></h2>
+    <p id="nAide"></p>
+    <input type="text" id="nPrenom" maxlength="40" autocomplete="off" spellcheck="false">
+    <div class="refus" id="nRefus"></div>
+    <div class="btns"><button id="nAnnuler"></button><button class="forger" id="nForger"></button></div>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+<script src="/workshop.js"></script>
+<script>
+'use strict';
+// SoulForge, accueil (lot 1) : les cartes des personnages (visage, prénom, progression en 8 segments), un personnage ouvert
+// (ses huit étapes), et Nouveau. État lu par le module (verifier_personnage.py --json) ; images par /api/visionneuse/fichier.
+// Lot 2 : un clic sur une étape l'ouvre (#Prénom/étape) : ses preuves, la fiche et les stats corrigées sur place, « Je valide » et « Retirer mon oui ».
+// La page n'invente aucun texte : elle écrit ce que Steve tape, rien d'autre.
+const TEXTES = {
+  fr: { sous: 'Choisis ton personnage', nouveau: 'Nouveau', nouveauAide: 'Un personnage neuf, à partir du modèle', retour: '← Tous les personnages',
+    nTitre: 'Un nouveau personnage', nAide: 'Son prénom : lettres, chiffres ou tiret.', nPlace: 'Prénom', annuler: 'Annuler', forger: 'Forger',
+    forge: '{p} est né. À toi de le façonner.', verif: 'Vérification…', erreur: 'Erreur : {e}',
+    resume: '{f} fait · {v} attend ton oui · {a} à faire', sousPerso: '{f} étape(s) faite(s), {v} attendent ton oui, {a} à faire',
+    aucun: 'Aucun personnage encore. Clique sur Nouveau.',
+    etat: { a_faire: 'À faire', valide: 'Valide', fait: 'Fait', sautee: 'Plus tard' },
+    lig: { valide: 'attend ton oui', fait: 'validée par toi', sautee: 'sautée pour l’instant' },
+    etapes: { fiche: 'Fiche', stats: 'Stats', references: 'Références', corps: 'Corps', tenue: 'Tenue', animations: 'Animations', visage: 'Visage et coiffure', voix: 'Voix' },
+    refus: { prenomVide: 'Donne un prénom.', prenomLong: 'Prénom trop long (40 caractères au plus).', prenomSouligne: 'Un prénom ne commence pas par _.',
+      prenomCaracteres: 'Lettres, chiffres ou tiret seulement.', prenomReserve: 'Ce nom est réservé par Windows.', prenomExiste: '« {p} » existe déjà.',
+      dossierIntrouvable: 'Dossier des personnages introuvable.', aChange: '{f} a changé depuis son ouverture : recharge l’étape.', pasValide: 'Cette étape n’est pas valide : corrige-la d’abord.',
+      dejaValidee: 'Tu as déjà validé cette étape.', pasFaite: 'Cette étape n’est pas validée : rien à retirer.', nonValidable: 'Cette étape ne se valide pas encore.',
+      corpsAbsent: 'Pas de corps/MetaHuman/corps.json : rien à ouvrir.', corpsIllisible: 'corps.json est illisible ou ne nomme pas d’asset.', assetAbsent: 'L’asset du corps est introuvable ({a}).',
+      unrealDejaOuvert: 'Unreal est déjà ouvert : ferme-le d’abord (un seul à la fois).', lancementEnCours: 'Unreal est déjà en train de s’ouvrir.' },
+    etapesRetour: '← Les étapes', jeValide: '✓ Je valide', retirer: 'Retirer mon oui', ouiLe: 'Validée par toi le {d}', ouiSans: 'Validée par toi',
+    attendOui: 'Tout est en ordre : à toi de dire oui.', corrigeDabord: 'Pas encore valide : corrige ce qui manque, puis valide.', plusTard: 'La voix viendra dans un prochain lot.',
+    valideToast: '✓ {e} validée. Bravo.', retireToast: '{e} : ton oui est retiré.', enrDabord: 'Enregistre tes changements avant de valider.',
+    charge: 'Chargement…', changements: '{n} changement(s) non enregistré(s)', enregistrer: 'Enregistrer', annulerChg: 'Annuler les changements',
+    enregistre: 'Enregistré. L’ancienne version est gardée : {c}', rienChange: 'Rien n’a changé.', quitter: 'Tes changements ne sont pas enregistrés. Les perdre ?',
+    obligatoire: 'obligatoire', renvoi: 'renvoi', manquent: '{n} champ(s) obligatoire(s) à remplir :', complet: 'Tous les champs obligatoires sont remplis.',
+    enTete: 'En-tête', aucuneImage: 'Aucune image.', video: 'Vidéo des animations', images: 'Images', choix: 'Clips choisis', statutAnim: 'Statut',
+    corpsMH: 'Corps MetaHuman (corps.json)', controles: 'Images de contrôle', aucunControle: 'Pas d’image de contrôle dans corps/MetaHuman.', pose: 'Pose en pied (references/pose.png)',
+    visageRef: 'Visage de face (references/visage.png)', coiffure: 'Coiffure (tenue.json)', aucuneCoiffure: 'Aucune coiffure dans tenue.json.',
+    tCoiffure: 'Coiffure', tVetements: 'Vêtements', tAccessoires: 'Accessoires', tAmovible: 'Amovible', tNote: 'Note', aucun2: 'aucun', oui: 'oui', non: 'non',
+    sRace: 'Qui il est', sAttributs: 'Attributs', sDerivees: 'Valeurs dérivées', sComp: 'Compétences actives', sAutres: 'Autres', ajouter: '+ Ajouter', enlever: 'Enlever',
+    cNom: 'Nom', cNiveau: 'Niveau', cSpec: 'Spécialisation', cPourquoi: 'Pourquoi', jsonInvalide: '{k} : JSON invalide',
+    ouvrirSF: '🔥 Ouvrir dans SoulForge', ouvreSF: 'Unreal s’ouvre, ça prend une minute… Le corps y sera déjà approché d’après la photo.', sfOuvert: 'SoulForge est ouvert : ajuste le corps, puis « Enregistrer pour {p} ». Cette page se met à jour toute seule.',
+    nouveauCorps: 'Nouveau corps enregistré dans SoulForge.', ouiRetireCorps: 'Le corps a été ré-enregistré : ton oui est retiré. Revalide ce que tu vois.',
+    controle: 'Contrôle (corps/MetaHuman/controle.png)', aucunControle2: 'Pas encore d’image de contrôle : ouvre le corps dans SoulForge et enregistre.', mesures: 'Mesures (cm)', corpsInfo: 'Corps (corps.json)',
+    anciennes: '{n} ancienne(s) version(s) gardée(s) à côté.',
+    continuer: 'Continuer ›', continuerAide: 'Ouvre la prochaine étape à faire', toutFait: 'Tout est fait pour {p}. Bravo.', anciensAvis: '{n} dossiers de l’ancienne organisation ne sont pas encore au standard : ils ne sont pas dans la liste', mHeight: 'Taille', mChest: 'Poitrine', mWaist: 'Taille (tour)', mHip: 'Hanches', mAcross: 'Épaules' },
+  en: { sous: 'Choose your character', nouveau: 'New', nouveauAide: 'A brand-new character, from the template', retour: '← All characters',
+    nTitre: 'A new character', nAide: 'First name: letters, digits or hyphen.', nPlace: 'First name', annuler: 'Cancel', forger: 'Forge',
+    forge: '{p} is born. Shape them.', verif: 'Checking…', erreur: 'Error: {e}',
+    resume: '{f} done · {v} awaiting your yes · {a} to do', sousPerso: '{f} step(s) done, {v} awaiting your yes, {a} to do',
+    aucun: 'No character yet. Click New.',
+    etat: { a_faire: 'To do', valide: 'Valid', fait: 'Done', sautee: 'Later' },
+    lig: { valide: 'awaiting your yes', fait: 'approved by you', sautee: 'skipped for now' },
+    etapes: { fiche: 'Sheet', stats: 'Stats', references: 'References', corps: 'Body', tenue: 'Outfit', animations: 'Animations', visage: 'Face and hair', voix: 'Voice' },
+    refus: { prenomVide: 'Enter a first name.', prenomLong: 'First name too long (40 characters at most).', prenomSouligne: 'A first name does not start with _.',
+      prenomCaracteres: 'Letters, digits or hyphen only.', prenomReserve: 'This name is reserved by Windows.', prenomExiste: '“{p}” already exists.',
+      dossierIntrouvable: 'Character folder not found.', aChange: '{f} changed since you opened it: reload the step.', pasValide: 'This step is not valid: fix it first.',
+      dejaValidee: 'You already approved this step.', pasFaite: 'This step is not approved: nothing to withdraw.', nonValidable: 'This step cannot be approved yet.',
+      corpsAbsent: 'No corps/MetaHuman/corps.json: nothing to open.', corpsIllisible: 'corps.json is unreadable or names no asset.', assetAbsent: 'The body asset is missing ({a}).',
+      unrealDejaOuvert: 'Unreal is already open: close it first (one at a time).', lancementEnCours: 'Unreal is already starting.' },
+    etapesRetour: '← Steps', jeValide: '✓ I approve', retirer: 'Withdraw my yes', ouiLe: 'Approved by you on {d}', ouiSans: 'Approved by you',
+    attendOui: 'Everything checks out: your call.', corrigeDabord: 'Not valid yet: fix what is missing, then approve.', plusTard: 'The voice comes in a later batch.',
+    valideToast: '✓ {e} approved. Nice.', retireToast: '{e}: your yes is withdrawn.', enrDabord: 'Save your changes before approving.',
+    charge: 'Loading…', changements: '{n} unsaved change(s)', enregistrer: 'Save', annulerChg: 'Discard changes',
+    enregistre: 'Saved. The previous version is kept: {c}', rienChange: 'Nothing changed.', quitter: 'Your changes are not saved. Discard them?',
+    obligatoire: 'required', renvoi: 'link', manquent: '{n} required field(s) to fill:', complet: 'All required fields are filled.',
+    enTete: 'Header', aucuneImage: 'No image.', video: 'Animation video', images: 'Images', choix: 'Chosen clips', statutAnim: 'Status',
+    corpsMH: 'MetaHuman body (corps.json)', controles: 'Check images', aucunControle: 'No check image in corps/MetaHuman.', pose: 'Full-body pose (references/pose.png)',
+    visageRef: 'Front face (references/visage.png)', coiffure: 'Hair (tenue.json)', aucuneCoiffure: 'No hair in tenue.json.',
+    tCoiffure: 'Hair', tVetements: 'Clothes', tAccessoires: 'Accessories', tAmovible: 'Removable', tNote: 'Note', aucun2: 'none', oui: 'yes', non: 'no',
+    sRace: 'Who they are', sAttributs: 'Attributes', sDerivees: 'Derived values', sComp: 'Active skills', sAutres: 'Other', ajouter: '+ Add', enlever: 'Remove',
+    cNom: 'Name', cNiveau: 'Level', cSpec: 'Specialization', cPourquoi: 'Why', jsonInvalide: '{k}: invalid JSON',
+    ouvrirSF: '🔥 Open in SoulForge', ouvreSF: 'Unreal is opening, it takes a minute… The body will already be approximated from the photo.', sfOuvert: 'SoulForge is open: adjust the body, then “Enregistrer pour {p}” (Save for {p}). This page updates by itself.',
+    nouveauCorps: 'New body saved in SoulForge.', ouiRetireCorps: 'The body was saved again: your yes is withdrawn. Approve what you see again.',
+    controle: 'Check (corps/MetaHuman/controle.png)', aucunControle2: 'No check image yet: open the body in SoulForge and save.', mesures: 'Measurements (cm)', corpsInfo: 'Body (corps.json)',
+    anciennes: '{n} previous version(s) kept beside it.',
+    continuer: 'Continue ›', continuerAide: 'Opens the next step to do', toutFait: 'Everything is done for {p}. Nice.', anciensAvis: '{n} folders from the old organization are not up to the standard yet: they are not in the list', mHeight: 'Height', mChest: 'Chest', mWaist: 'Waist', mHip: 'Hips', mAcross: 'Shoulders' },
+};
+const T = () => TEXTES[(window.Langue && Langue.code) in TEXTES ? Langue.code : 'en'];
+const f = (s, v) => String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] !== undefined ? v[k] : m));
+const ORDRE = ['fiche', 'stats', 'references', 'corps', 'visage', 'tenue', 'animations', 'voix'];
+// Un <textarea> avale le premier saut de ligne de son contenu : chaque textarea commence donc par « \n », sinon une première ligne vide se perdrait.
+const ICONES = { a_faire: '○', valide: '◐', fait: '✓', sautee: '⤼' };
+const image = c => '/api/visionneuse/fichier?chemin=' + encodeURIComponent(c);
+const SILHOUETTE = '<div class="silhouette"><svg viewBox="0 0 100 120" fill="currentColor" aria-hidden="true"><circle cx="50" cy="38" r="22"/><path d="M8 120c0-26 19-44 42-44s42 18 42 44z"/></svg></div>';
+// Appel du module : un refus porte un code, que la page écrit dans la langue de l'interface (repli : le texte du serveur).
+const cibleSF = new URLSearchParams(location.search).get('wannabe');
+async function appel(u, body) {
+  if (cibleSF) u += (u.includes('?') ? '&' : '?') + 'wannabe=' + encodeURIComponent(cibleSF);
+  const r = await fetch(u, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  let j = {}; try { j = await r.json(); } catch (e) { /* vide */ }
+  if (!r.ok) { const m = j.code && T().refus[j.code]; throw Object.assign(new Error(m ? f(m, j.vars) : (j.erreur || ('HTTP ' + r.status))), { code: j.code }); }
+  return j;
+}
+
+let PERSOS = [], ANCIENS = [], ETATS = {}, ouvert = null, etapeOuverte = null;
+const portrait = p => p.visage ? '<div class="portrait" style="background-image:url(\'' + esc(image(p.visage)) + '\')"></div>' : SILHOUETTE;
+const barre = e => e ? ORDRE.map(k => { const x = e.etapes.find(y => y.cle === k); return '<i class="' + (x ? x.etat : '') + '" title="' + esc(T().etapes[k] + ' : ' + T().etat[x ? x.etat : 'a_faire']) + '"></i>'; }).join('') : ORDRE.map(() => '<i></i>').join('');
+const resume = e => e ? f(T().resume, { f: e.progression.fait, v: e.progression.valide, a: e.progression.a_faire }) : T().verif;
+
+function dessinerTextes() {
+  const t = T();
+  $('tSous').textContent = t.sous; $('vRetour').textContent = t.retour; $('pRetour').textContent = t.etapesRetour;
+  $('nTitre').textContent = t.nTitre; $('nAide').textContent = t.nAide; $('nPrenom').placeholder = t.nPlace;
+  $('nAnnuler').textContent = t.annuler; $('nForger').textContent = t.forger;
+  $('eAnnuler').textContent = t.annulerChg; $('eEnregistrer').textContent = t.enregistrer;
+  $('vContinuer').textContent = t.continuer; $('vContinuer').title = t.continuerAide;
+  $('legende').innerHTML = ['fait', 'valide', 'a_faire', 'sautee'].map(k => '<span style="--c:var(--' + (k === 'a_faire' ? 'afaire' : k) + ')">' + esc(t.etat[k]) + '</span>').join('');
+}
+function dessinerGalerie() {
+  const t = T();
+  $('galerie').innerHTML = PERSOS.map((p, i) => '<div class="carte" tabindex="0" data-p="' + esc(p.prenom) + '" style="animation-delay:' + (i * 70) + 'ms">' + portrait(p) +
+    '<div class="ombre"></div><div class="bas"><div class="prenom" translate="no">' + esc(p.prenom) + '</div><div class="barre' + (ETATS[p.prenom] ? '' : ' charge') + '">' + barre(ETATS[p.prenom]) + '</div>' +
+    '<div class="resume">' + esc(resume(ETATS[p.prenom])) + '</div><button class="continuer" data-c="' + esc(p.prenom) + '" title="' + esc(t.continuerAide) + '">' + esc(t.continuer) + '</button></div></div>').join('') +
+    '<div class="carte nouveau" tabindex="0" id="cNouveau" style="animation-delay:' + (PERSOS.length * 70) + 'ms"><div class="plus">+</div><div class="titre">' + esc(t.nouveau) + '</div><div class="aide">' + esc(t.nouveauAide) + '</div></div>';
+}
+$('galerie').onclick = e => { const b = e.target.closest('button.continuer'); if (b) { e.stopPropagation(); return continuer(b.dataset.c); } const c = e.target.closest('.carte'); if (!c) return; if (c.id === 'cNouveau') return ouvrirNouveau(); ouvrir(c.dataset.p); };
+$('galerie').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('button')) { e.preventDefault(); e.target.click(); } };
+// Lot 4 : « Continuer » ouvre la prochaine étape à faire, donnée par la bibliothèque (GET suivante : etape_suivante).
+async function continuer(prenom) {
+  let r; try { r = await appel('api/suivante?prenom=' + encodeURIComponent(prenom)); } catch (e) { return toast(f(T().erreur, { e: prenom + ' : ' + e.message }), 6000); }
+  if (r.termine || !r.etape) return toast(f(T().toutFait, { p: prenom }), 4000);
+  if (ouvert !== prenom) ouvrir(prenom, r.etape);
+  else if (etapeOuverte !== r.etape && lacher()) ouvrirEtape(r.etape);
+}
+$('vContinuer').onclick = () => { if (ouvert) continuer(ouvert); };
+// Les dossiers de l'ancienne organisation (fiche.json sans statut.json) : signalés sous la liste, sans action.
+function dessinerAnciens() {
+  const d = $('anciens'); d.hidden = !ANCIENS.length; if (!ANCIENS.length) return;
+  $('anciensTitre').textContent = f(T().anciensAvis, { n: ANCIENS.length });
+  $('anciensListe').innerHTML = ANCIENS.map(a => '<li title="' + esc(a.motif) + '">' + esc(a.nom) + '</li>').join('');
+}
+
+async function chargerEtat(prenom) {
+  try { ETATS[prenom] = (await appel('api/etat?prenom=' + encodeURIComponent(prenom))).personnage; }
+  catch (e) { toast(f(T().erreur, { e: prenom + ' : ' + e.message }), 6000); return; }
+  dessinerGalerie(); if (ouvert === prenom) dessinerVue();
+}
+async function charger() {
+  const l = await appel('api/personnages'); PERSOS = l.personnages; ANCIENS = l.anciens || [];
+  dessinerGalerie(); dessinerAnciens();
+  // Les cartes d'abord ; l'état de chacun arrive quand son vérificateur a fini (quelques secondes).
+  PERSOS.filter(p => !ETATS[p.prenom]).forEach(p => chargerEtat(p.prenom));
+}
+
+// ---- Un personnage ouvert : grand visage, prénom, ses huit étapes ----
+const majHash = () => history.replaceState(null, '', ouvert ? '#' + encodeURIComponent(ouvert) + (etapeOuverte ? '/' + etapeOuverte : '') : location.pathname + location.search);
+function ouvrir(prenom, etape) { ouvert = prenom; etapeOuverte = null; $('vue').classList.add('ouverte'); dessinerVue(); if (etape) ouvrirEtape(etape); else majHash(); }
+function fermerVue() { if (!lacher()) return; if (cibleSF && parent !== window) { parent.document.getElementById('retour')?.click(); return; } arreterSuivi(); ouvert = null; etapeOuverte = null; $('vue').classList.remove('ouverte', 'etapeOuverte'); $('vPanneau').classList.remove('ouvert'); majHash(); }
+function dessinerVue() {
+  const p = PERSOS.find(x => x.prenom === ouvert); if (!p) return fermerVue();
+  const e = ETATS[p.prenom], t = T();
+  $('vGrand').innerHTML = portrait(p) + '<div class="ombre"></div>';
+  $('vPrenom').textContent = p.prenom;
+  $('vSous').textContent = e ? f(t.sousPerso, { f: e.progression.fait, v: e.progression.valide, a: e.progression.a_faire }) : t.verif;
+  $('vBarre').className = 'barre' + (e ? '' : ' charge'); $('vBarre').innerHTML = barre(e);
+  $('vEtapes').style.display = etapeOuverte ? 'none' : '';
+  $('vEtapes').innerHTML = e ? e.etapes.map((x, i) => {
+    const ligne = x.etat === 'a_faire' ? x.problemes.join(' · ') : t.lig[x.etat];
+    return '<li class="etape ' + x.etat + '" tabindex="0" data-e="' + x.cle + '" style="animation-delay:' + (i * 45) + 'ms"><span class="ic">' + ICONES[x.etat] + '</span><div><div class="nom">' + esc(t.etapes[x.cle] || x.cle) + '</div>' +
+      '<div class="ligne1" title="' + esc(x.problemes.join('\n') || ligne) + '">' + esc(ligne) + '</div></div><span><span class="marque">' + esc(t.etat[x.etat]) + '</span><span class="fleche">›</span></span></li>';
+  }).join('') : '<li class="attente">' + esc(t.verif) + '</li>';
+  if (etapeOuverte) dessinerTete();
+}
+$('vRetour').onclick = fermerVue;
+$('vEtapes').onclick = e => { const l = e.target.closest('.etape'); if (l) ouvrirEtape(l.dataset.e); };
+$('vEtapes').onkeydown = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.etape')) { e.preventDefault(); ouvrirEtape(e.target.closest('.etape').dataset.e); } };
+
+// ======================= Une étape ouverte =======================
+let PREUVES = null, EDIT = null; // EDIT : { type: 'fiche'|'stats', ... } quand la fiche ou les stats sont à l'écran
+const etapeDe = cle => { const e = ETATS[ouvert]; return e && e.etapes.find(x => x.cle === cle); };
+function lacher() { if (EDIT && nbChangements() && !confirm(T().quitter)) return false; EDIT = null; majBarreEnr(); return true; }
+async function ouvrirEtape(cle) {
+  if (!ORDRE.includes(cle)) return;
+  etapeOuverte = cle; PREUVES = null; EDIT = null; majBarreEnr(); majHash();
+  $('vue').classList.add('etapeOuverte'); $('vEtapes').style.display = 'none'; $('vPanneau').classList.add('ouvert');
+  dessinerTete(); $('pCorps').innerHTML = '<div class="attente">' + esc(T().charge) + '</div>'; $('pProblemes').innerHTML = '';
+  const prenom = ouvert;
+  try {
+    PREUVES = (await appel('api/preuves?prenom=' + encodeURIComponent(prenom) + '&etape=' + cle)).preuves;
+    if (cle === 'fiche') EDIT = Object.assign({ type: 'fiche' }, await appel('api/fiche?prenom=' + encodeURIComponent(prenom)));
+    if (cle === 'stats') { const s = await appel('api/stats?prenom=' + encodeURIComponent(prenom)); EDIT = { type: 'stats', stats: s.stats, problemes: s.problemes, travail: structuredClone(s.stats.donnees) }; }
+  } catch (e) { if (ouvert === prenom && etapeOuverte === cle) $('pCorps').innerHTML = '<div class="attente">⚠️ ' + esc(e.message) + '</div>'; return; }
+  if (ouvert !== prenom || etapeOuverte !== cle) return;
+  dessinerTete(); dessinerCorps();
+  // lot 3 : l'étape corps surveille son dossier (SoulForge peut y enregistrer à tout moment)
+  if (cle === 'corps') { if (!SUIVI || SUIVI.prenom !== prenom) suivre(prenom, PREUVES.suivi, false); else majBandeau(); if (PREUVES.retrait) { toast(T().ouiRetireCorps, 6000); chargerEtat(prenom); } }
+  else arreterSuivi();
+}
+function fermerEtape() { if (!lacher()) return; arreterSuivi(); etapeOuverte = null; PREUVES = null; $('vue').classList.remove('etapeOuverte'); $('vPanneau').classList.remove('ouvert'); majHash(); dessinerVue(); }
+$('pRetour').onclick = fermerEtape;
+
+function dessinerTete() {
+  const t = T(), x = etapeDe(etapeOuverte), et = x ? x.etat : 'a_faire', oui = PREUVES && PREUVES.oui;
+  let actions = '';
+  if (x && et === 'valide') actions = '<span class="pAttente">' + esc(t.attendOui) + '</span><button class="oui" id="bOui">' + esc(t.jeValide) + '</button>';
+  else if (x && et === 'fait') actions = '<span class="pOui">' + esc(oui && oui.date ? f(t.ouiLe, { d: oui.date }) : t.ouiSans) + '</span><button class="retirer" id="bRetirer">' + esc(t.retirer) + '</button>';
+  else if (x && et === 'a_faire') actions = '<span class="pAttente">' + esc(t.corrigeDabord) + '</span>';
+  else if (et === 'sautee') actions = '<span class="pAttente">' + esc(t.plusTard) + '</span>';
+  if (etapeOuverte === 'corps') actions = '<button class="forger sf" id="bSF">' + esc(t.ouvrirSF) + '</button>' + actions;
+  $('pTete').className = 'pTete ' + et;
+  $('pTete').innerHTML = '<span class="ic">' + (x ? ICONES[et] : '…') + '</span><div><div class="pEtat">' + esc(x ? t.etat[et] : t.verif) + '</div><h3>' + esc(t.etapes[etapeOuverte]) + '</h3></div><div class="pActions">' + actions + '</div>';
+  const pbs = x ? x.problemes.filter(p => !(etapeOuverte === 'fiche' && EDIT && /champ\(s\) obligatoire\(s\) vide/.test(p))) : [];
+  $('pProblemes').innerHTML = pbs.length && et !== 'sautee' ? '<ul class="pProblemes">' + pbs.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '';
+  if ($('bOui')) $('bOui').onclick = () => direOui(true);
+  if ($('bRetirer')) $('bRetirer').onclick = () => direOui(false);
+  if ($('bSF')) $('bSF').onclick = ouvrirSF;
+}
+async function direOui(oui) {
+  if (oui && EDIT && nbChangements()) return toast(T().enrDabord, 4000);
+  const prenom = ouvert, cle = etapeOuverte, b = $(oui ? 'bOui' : 'bRetirer'); if (b) b.disabled = true;
+  try {
+    const r = await appel('api/' + (oui ? 'valider' : 'retirer'), { prenom, etape: cle });
+    ETATS[prenom] = r.personnage;
+    PREUVES = Object.assign({}, PREUVES, { oui: oui ? { valide: true, par: 'Steve', date: dateDuJour() } : { valide: false, par: null, date: null } });
+    toast(f(oui ? T().valideToast : T().retireToast, { e: T().etapes[cle] }), 3500);
+    dessinerGalerie();
+    if (ouvert === prenom) { dessinerVue(); const seg = $('vBarre').children[ORDRE.indexOf(cle)]; if (seg && oui) seg.classList.add('fete'); $('pTete').classList.add('fete'); }
+  } catch (e) { toast(e.message, 6000); if (b) b.disabled = false; chargerEtat(prenom); }
+}
+const deux = n => String(n).padStart(2, '0');
+const dateDuJour = () => { const d = new Date(); return d.getFullYear() + '-' + deux(d.getMonth() + 1) + '-' + deux(d.getDate()); };
+
+// ---- Preuves ----
+const vignette = (c, leg, cls) => '<div class="cadre ' + (cls || 'moyenne') + '"><img src="' + esc(image(c)) + '" data-grand="' + esc(image(c)) + '" alt="' + esc(leg) + '" loading="lazy"><div class="leg">' + esc(leg) + '</div></div>';
+function valeurJ(v) {
+  const t = T();
+  if (v === null || v === undefined || v === '') return '<span style="color:#7d7588">—</span>';
+  if (v === true) return '<span class="vrai">✓ ' + esc(t.oui) + '</span>';
+  if (v === false) return esc(t.non);
+  if (Array.isArray(v)) return v.length ? v.map(x => x && typeof x === 'object' ? '<div class="sous"><dl>' + lignesJ(x) + '</dl></div>' : esc(x)).join('') : esc(t.aucun2);
+  if (typeof v === 'object') return '<div class="sous"><dl>' + lignesJ(v) + '</dl></div>';
+  if (typeof v === 'string' && /^\/|\.(uasset|png|jpg|mp4|json|fbx|glb)$/i.test(v)) return '<code>' + esc(v) + '</code>';
+  return esc(v);
+}
+function lignesJ(o) { return Object.entries(o).map(([k, v]) => '<dt>' + esc(k.replace(/_/g, ' ')) + '</dt><dd>' + valeurJ(v) + '</dd>').join(''); }
+const carteJ = (titre, o) => '<div class="carteJ"><h4>' + esc(titre) + '</h4>' + (o && typeof o === 'object' && !Array.isArray(o) ? '<dl>' + lignesJ(o) + '</dl>' : '<div>' + valeurJ(o) + '</div>') + '</div>';
+function dessinerCorps() {
+  const t = T(), p = PREUVES || {}, c = $('pCorps');
+  switch (etapeOuverte) {
+    case 'fiche': c.innerHTML = htmlFiche(); brancherEdition(); break;
+    case 'stats': c.innerHTML = htmlStats(); brancherEdition(); break;
+    case 'references': c.innerHTML = '<div class="preuves">' + (p.images && p.images.length ? p.images.map(i => vignette(i.chemin, 'references/' + i.nom, 'grande')).join('') : esc(t.aucuneImage)) + '</div>'; break;
+    case 'corps': { // lot 3 : pose.png et controle.png côte à côte, les mesures de corps.json
+      const cj = p.corps && typeof p.corps === 'object' ? p.corps : null, mes = cj && cj.mesures && typeof cj.mesures === 'object' ? cj.mesures : null;
+      const infos = cj ? Object.fromEntries(Object.entries(cj).filter(([k]) => k !== 'mesures')) : null;
+      const ordre = ['Height', 'Across Shoulder', 'Chest', 'Waist', 'Hip'], cles = mes ? ordre.filter(k => k in mes).concat(Object.keys(mes).filter(k => !ordre.includes(k))) : [];
+      c.innerHTML = '<div class="bandeauSF" id="sfBandeau"></div><div class="preuves corpsDuo">' + (p.pose ? vignette(p.pose, t.pose, 'portrait') : '') +
+        (p.controle ? vignette(p.controle, t.controle, 'portrait') : '<div class="carteJ" style="max-width:360px"><h4>' + esc(t.controle) + '</h4><div style="color:var(--doux)">' + esc(t.aucunControle2) + '</div></div>') + '</div>' +
+        '<div class="preuves" style="margin-top:18px">' + (mes ? '<div class="carteJ mesures"><h4>' + esc(t.mesures) + '</h4><dl>' + cles.map(k => '<dt>' + esc(k) + '</dt><dd>' + esc(Math.round(mes[k] * 10) / 10) + '</dd>').join('') + '</dl></div>' : '') +
+        '<div class="carteJ"><h4>' + esc(t.corpsInfo) + '</h4>' + (infos ? '<dl>' + lignesJ(infos) + '</dl>' : valeurJ(null)) +
+        (p.anciennes && p.anciennes.length ? '<div class="anciennes">' + esc(f(t.anciennes, { n: p.anciennes.length })) + '</div>' : '') + '</div></div>';
+      majBandeau(); break; }
+    case 'visage': c.innerHTML = '<div class="preuves">' + (p.visage ? vignette(p.visage, t.visageRef, 'grande') : '<div class="carteJ">' + esc(t.aucuneImage) + '</div>') +
+      (p.coiffure ? carteJ(t.coiffure, p.coiffure) : '<div class="carteJ"><h4>' + esc(t.coiffure) + '</h4>' + esc(t.aucuneCoiffure) + '</div>') + '</div>'; break;
+    case 'tenue': { const tn = p.tenue || {}; c.innerHTML = '<div class="preuves">' + carteJ(t.tCoiffure, tn.coiffure || null) +
+      (tn.vetements || []).map((v, i) => carteJ(t.tVetements + ' ' + (i + 1), v)).join('') + carteJ(t.tAccessoires, tn.accessoires || []) +
+      carteJ(t.tAmovible, tn.amovible === true) + (tn.note ? carteJ(t.tNote, tn.note) : '') + '</div>'; break; }
+    case 'animations': { const ch = p.choix || {}, l = {}; for (const k of ['attente', 'marche', 'course']) if (ch[k]) l[k] = ch[k].id || ch[k].lien;
+      for (const k of ['combat', 'gestes']) if (Array.isArray(ch[k]) && ch[k].length) l[k] = ch[k].map(x => x.id || x.lien).join(', ');
+      c.innerHTML = '<div class="preuves">' + (p.video ? '<div class="cadre"><video src="' + esc(image(p.video)) + '" controls loop muted autoplay playsinline style="height:440px"></video><div class="leg">' + esc(p.video_note || '') + '</div></div>' : '') +
+        '<div style="display:flex;flex-direction:column;gap:18px;flex:1">' + carteJ(t.choix, l) + (p.statut ? carteJ(t.statutAnim, p.statut) : '') + (p.video_detail ? carteJ(t.video, p.video_detail) : '') + '</div></div>' +
+        '<h4 style="color:var(--braise2);letter-spacing:2px;text-transform:uppercase;margin:22px 0 10px">' + esc(t.images) + '</h4><div class="preuves">' + (p.images || []).map(i => vignette(i.chemin, i.nom)).join('') + '</div>'; break; }
+    default: c.innerHTML = '<div class="attente">' + esc(t.plusTard) + '</div>';
+  }
+}
+// ---- Lot 3 : ouvrir le corps dans SoulForge, puis suivre le dossier (corps.json, controle.png) ----
+let SUIVI = null; // { prenom, sig, lance, depuis, unreal, timer } tant que l'étape corps est ouverte
+const sigDe = s => s ? s.corps + '|' + s.controle : '';
+function arreterSuivi() { if (SUIVI) clearInterval(SUIVI.timer); SUIVI = null; majBandeau(); }
+function suivre(prenom, base, lance) { arreterSuivi(); SUIVI = { prenom, sig: sigDe(base), lance: !!lance, depuis: Date.now(), unreal: false, timer: setInterval(tourSuivi, 3000) }; majBandeau(); }
+function majBandeau() {
+  const b = $('sfBandeau'); if (!b) return;
+  const S = SUIVI && SUIVI.prenom === ouvert ? SUIVI : null, t = T();
+  const texte = !S ? '' : S.unreal ? f(t.sfOuvert, { p: S.prenom }) : S.lance && Date.now() - S.depuis < 180000 ? t.ouvreSF : '';
+  b.textContent = texte; b.classList.toggle('visible', !!texte);
+}
+async function tourSuivi() {
+  const S = SUIVI; if (!S) return;
+  let r; try { r = (await appel('api/suivi?prenom=' + encodeURIComponent(S.prenom))).suivi; } catch (e) { return; }
+  if (SUIVI !== S) return;
+  if (r.unreal) S.lance = false; // il est là : le bandeau dit quoi faire
+  S.unreal = r.unreal;
+  const sig = sigDe(r), corpsChange = sig.split('|')[0] !== S.sig.split('|')[0];
+  if (sig !== S.sig) {
+    S.sig = sig;
+    if (corpsChange) toast('🔥 ' + T().nouveauCorps, 4000);
+    if (ouvert === S.prenom && etapeOuverte === 'corps') await rechargerCorps();
+    chargerEtat(S.prenom);
+  }
+  majBandeau();
+}
+// Le dossier a changé : les preuves sont relues (le module retire alors le oui si le corps est plus récent que lui).
+async function rechargerCorps() {
+  const prenom = ouvert;
+  try { const p = (await appel('api/preuves?prenom=' + encodeURIComponent(prenom) + '&etape=corps')).preuves; if (ouvert !== prenom || etapeOuverte !== 'corps') return; PREUVES = p; }
+  catch (e) { return; }
+  dessinerTete(); dessinerCorps();
+  if (PREUVES.retrait) toast(T().ouiRetireCorps, 6000);
+}
+async function ouvrirSF() {
+  const prenom = ouvert, b = $('bSF'); if (b) b.disabled = true;
+  try { const r = await appel('api/ouvrir', { prenom }); suivre(prenom, r.suivi, true); toast(T().ouvreSF, 5000); }
+  catch (e) { toast(e.message, 7000); }
+  finally { const b2 = $('bSF'); if (b2) b2.disabled = false; }
+}
+$('pCorps').addEventListener('click', e => { const i = e.target.closest('img[data-grand]'); if (i) { $('lImage').src = i.dataset.grand; $('lumiere').classList.add('ouverte'); } });
+$('lumiere').onclick = () => $('lumiere').classList.remove('ouverte');
+
+// ---- Fiche : section par section ; un champ « - Clé : valeur » = une ligne ; le reste reste tel quel (texte libre) ----
+const sansAccent = s => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/’/g, "'").toLowerCase().trim();
+const vide = v => { const x = String(v).trim(); return x === '' || sansAccent(x).startsWith('a definir') || x.startsWith('<'); }; // comme vide() du vérificateur
+const elems = () => EDIT.fiche.sections.flatMap(s => s.elements);
+function htmlFiche() {
+  const t = T(), secs = EDIT.fiche.sections;
+  const manq = elems().filter(e => e.type === 'champ' && e.classe === 'obligatoire' && vide(e.valeur));
+  const tete = '<div class="resumeChamps" id="fResume">' + resumeManques(manq) + '</div>';
+  return tete + '<div class="sections">' + secs.map(s => {
+    const corps = s.elements.map(e => {
+      if (e.type === 'texte') return e.lignes.every(l => !l.trim()) ? '' : '<textarea class="libre" spellcheck="false" data-t="' + e.i + '">\n' + esc(e.lignes.join('\n')) + '</textarea>';
+      const ob = e.classe === 'obligatoire', marque = ob ? '<b title="' + esc(t.obligatoire) + '">★</b>' : e.classe === 'renvoi' ? '<i>↗ ' + esc(t.renvoi) + '</i>' : '';
+      return '<label class="champ' + (e.retrait ? ' retrait' : '') + (ob && vide(e.valeur) ? ' manque' : '') + '" id="ch' + e.i + '"><span class="cle">' + esc(e.cle) + marque + '</span>' +
+        '<textarea class="val" rows="1" data-c="' + e.i + '" data-ob="' + (ob ? 1 : 0) + '">\n' + esc(e.valeur) + '</textarea></label>';
+    }).join('');
+    if (!corps.trim()) return '';
+    if (s.titre === null) return '<details class="bloc large"><summary><h3>' + esc(t.enTete) + '</h3></summary>' + corps + '</details>'; // l'en-tête technique, replié
+    return '<section class="bloc"><h3>' + esc(s.titre.replace(/^\s*#+\s*/, '')) + '</h3>' + corps + '</section>';
+  }).join('') + '</div>';
+}
+function resumeManques(manq) {
+  const t = T();
+  if (!manq.length) return '<span class="puce okP">✓ ' + esc(t.complet) + '</span>';
+  return '<span style="color:#ffc79a;font-weight:600">' + esc(f(t.manquent, { n: manq.length })) + '</span>' + manq.map(e => '<span class="puce" data-va="' + e.i + '">' + esc(e.cle) + '</span>').join('');
+}
+// Le texte de fiche.md recomposé : lignes d'origine, sauf ce que Steve a tapé. Un champ reste sur une ligne.
+function texteFiche() {
+  const out = [];
+  for (const s of EDIT.fiche.sections) {
+    if (s.titre !== null) out.push(s.titre);
+    for (const e of s.elements) {
+      if (e.type === 'texte') { const a = document.querySelector('textarea[data-t="' + e.i + '"]'); out.push(...(a ? a.value.replace(/\r\n?/g, '\n').split('\n') : e.lignes)); continue; }
+      const a = document.querySelector('textarea[data-c="' + e.i + '"]'), v = a ? a.value.replace(/\s*[\r\n]+\s*/g, ' ') : e.valeur;
+      if (v === e.valeur) { out.push(e.prefixe + e.valeur); continue; }
+      out.push(v ? (/\s$/.test(e.prefixe) ? e.prefixe : e.prefixe + ' ') + v : e.prefixe.replace(/\s+$/, '')); // vidé : « - Clé : » sans espace final
+    }
+  }
+  return out.join('\n');
+}
+function texteOrigine() {
+  if (EDIT.texteOrigine) return EDIT.texteOrigine;
+  const out = [];
+  for (const s of EDIT.fiche.sections) { if (s.titre !== null) out.push(s.titre); for (const e of s.elements) out.push(...(e.type === 'texte' ? e.lignes : [e.prefixe + e.valeur])); }
+  return (EDIT.texteOrigine = out.join('\n'));
+}
+
+// ---- Stats : race et éveil, attributs (avec leurs « pourquoi »), dérivées, compétences ; le reste en clair ----
+function champStat(chemin, v, opts) {
+  opts = opts || {};
+  const p = esc(JSON.stringify(chemin)), num = typeof v === 'number' || (v === null && opts.num);
+  if (v !== null && typeof v === 'object') return '<textarea class="val" data-p="' + p + '" data-k="j" spellcheck="false">\n' + esc(JSON.stringify(v)) + '</textarea>';
+  if (num) return '<input class="val" type="number" step="any" data-p="' + p + '" data-k="n" value="' + esc(v === null ? '' : v) + '">';
+  return '<textarea class="val" rows="1" data-p="' + p + '" data-k="t" data-null="' + (v === null ? 1 : 0) + '">\n' + esc(v === null ? '' : v) + '</textarea>';
+}
+const ligneStat = (lib, chemin, v, opts) => '<label class="champ' + ((v === null || v === '') && opts && opts.ob ? ' manque' : '') + '"><span class="cle">' + esc(lib) + (opts && opts.ob ? '<b>★</b>' : '') + '</span>' + champStat(chemin, v, opts) + '</label>';
+function htmlStats() {
+  const t = T(), d = EDIT.travail, vus = new Set(['format', 'attributs', 'pourquoi_attributs', 'derivees', 'competences_actives']);
+  let h = '<div class="sections">';
+  h += '<section class="bloc"><h3>' + esc(t.sRace) + '</h3>' + ['race', 'eveil', 'statut'].filter(k => k in d).map(k => (vus.add(k), ligneStat(k, [k], d[k], { ob: k !== 'statut' }))).join('') + '</section>';
+  if (d.attributs && typeof d.attributs === 'object') {
+    const pq = d.pourquoi_attributs && typeof d.pourquoi_attributs === 'object' ? d.pourquoi_attributs : null;
+    h += '<section class="bloc large"><h3>' + esc(t.sAttributs) + '</h3><div class="attrs">' + Object.entries(d.attributs).map(([k, v]) => '<div class="attr"><div class="t"><span class="n">' + esc(k) + '</span>' + champStat(['attributs', k], v, { num: true }) + '</div>' +
+      '<div class="pips">' + [1, 2, 3, 4, 5, 6].map(n => '<i class="' + (typeof v === 'number' && v >= n ? 'on' : '') + '"></i>').join('') + '</div>' +
+      (pq && k in pq ? champStat(['pourquoi_attributs', k], pq[k]) : '') + '</div>').join('') + '</div></section>';
+  }
+  if (d.derivees && typeof d.derivees === 'object') h += '<section class="bloc"><h3>' + esc(t.sDerivees) + '</h3>' + Object.entries(d.derivees).map(([k, v]) => ligneStat(k.replace(/_/g, ' '), ['derivees', k], v, { num: k !== 'Initiative' })).join('') + '</section>';
+  if (Array.isArray(d.competences_actives)) {
+    h += '<section class="bloc"><h3>' + esc(t.sComp) + '</h3><table class="comp"><tr><th>' + esc(t.cNom) + '</th><th>' + esc(t.cNiveau) + '</th><th>' + esc(t.cSpec) + '</th><th>' + esc(t.cPourquoi) + '</th><th></th></tr>' +
+      d.competences_actives.map((c, i) => c && typeof c === 'object' ? '<tr>' + ['nom', 'niveau', 'specialisation', 'pourquoi'].map(k => '<td>' + champStat(['competences_actives', i, k], k in c ? c[k] : null, { num: k === 'niveau' }) + '</td>').join('') +
+        '<td><button class="petit" data-enlever="' + i + '" title="' + esc(t.enlever) + '">✕</button></td></tr>' : '').join('') +
+      '</table><button class="petit" id="sAjouter">' + esc(t.ajouter) + '</button></section>';
+  }
+  const autres = Object.keys(d).filter(k => !vus.has(k));
+  if (autres.length) h += '<section class="bloc"><h3>' + esc(t.sAutres) + '</h3>' + autres.map(k => ligneStat(k.replace(/_/g, ' '), [k], d[k])).join('') + '</section>';
+  return h + '</div>';
+}
+// Les valeurs tapées, remises dans EDIT.travail avec leur type : nombre (vide = null), texte (vide = null s'il était null), JSON.
+function collecterStats() {
+  for (const el of document.querySelectorAll('#pCorps [data-p]')) {
+    const ch = JSON.parse(el.dataset.p), k = el.dataset.k, s = el.value;
+    let v;
+    if (k === 'n') { const x = s.trim(); v = x === '' ? null : (Number.isFinite(Number(x)) ? Number(x) : x); }
+    else if (k === 'j') { try { v = JSON.parse(s); } catch (e) { throw new Error(f(T().jsonInvalide, { k: ch.join('.') })); } }
+    else v = s === '' && el.dataset.null === '1' ? null : s;
+    let o = EDIT.travail; for (const c of ch.slice(0, -1)) o = o[c]; o[ch[ch.length - 1]] = v;
+  }
+}
+
+// ---- Édition commune : grandir les champs, compter les changements, enregistrer ----
+function grandir(a) { if (a.tagName === 'TEXTAREA') { a.style.height = 'auto'; a.style.height = (a.scrollHeight + 2) + 'px'; } }
+function brancherEdition() {
+  const c = $('pCorps');
+  requestAnimationFrame(() => c.querySelectorAll('textarea').forEach(grandir));
+  c.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => d.querySelectorAll('textarea').forEach(grandir)));
+  c.oninput = e => {
+    const a = e.target; grandir(a);
+    if (EDIT && EDIT.type === 'fiche' && a.dataset.c !== undefined) {
+      const el = elems().find(x => x.i === +a.dataset.c), lab = a.closest('.champ');
+      lab.classList.toggle('change', a.value !== el.valeur);
+      if (a.dataset.ob === '1') { lab.classList.toggle('manque', vide(a.value)); majResume(); }
+    }
+    if (EDIT && EDIT.type === 'stats') { const lab = a.closest('.champ'); if (lab) lab.classList.add('change'); }
+    majBarreEnr();
+  };
+  c.onclick = e => {
+    const p = e.target.closest('.puce[data-va]');
+    if (p) { const ch = $('ch' + p.dataset.va); ch.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(() => ch.querySelector('textarea').focus(), 300); return; }
+    if (!EDIT || EDIT.type !== 'stats') return;
+    const en = e.target.closest('[data-enlever]'), aj = e.target.closest('#sAjouter');
+    if (!en && !aj) return;
+    try { collecterStats(); } catch (x) { return toast(x.message, 5000); }
+    if (en) EDIT.travail.competences_actives.splice(+en.dataset.enlever, 1);
+    else EDIT.travail.competences_actives.push({ nom: '', niveau: null, specialisation: null, pourquoi: '' });
+    c.innerHTML = htmlStats(); brancherEdition(); majBarreEnr();
+  };
+}
+function majResume() { const manq = elems().filter(e => e.type === 'champ' && e.classe === 'obligatoire' && vide((document.querySelector('textarea[data-c="' + e.i + '"]') || { value: e.valeur }).value)); $('fResume').innerHTML = resumeManques(manq); }
+function nbChangements() {
+  if (!EDIT || !document.querySelector('#pCorps textarea, #pCorps input')) return 0;
+  if (EDIT.type === 'fiche') {
+    const a = texteFiche().split('\n'), b = texteOrigine().split('\n');
+    let n = Math.abs(a.length - b.length); for (let i = 0; i < Math.min(a.length, b.length); i++) if (a[i] !== b[i]) n++;
+    return n;
+  }
+  try { collecterStats(); } catch (e) { return 1; }
+  let n = 0;
+  const cmp = (x, y) => { if (x && y && typeof x === 'object' && typeof y === 'object') { for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) cmp(x[k], y[k]); } else if (JSON.stringify(x) !== JSON.stringify(y)) n++; };
+  cmp(EDIT.travail, EDIT.stats.donnees);
+  return n;
+}
+function majBarreEnr() { const n = nbChangements(); $('barreEnr').classList.toggle('visible', n > 0); $('eTexte').textContent = f(T().changements, { n }); }
+async function enregistrer() {
+  if (!EDIT) return;
+  const prenom = ouvert, cle = etapeOuverte; $('eEnregistrer').disabled = true;
+  try {
+    let r;
+    if (EDIT.type === 'fiche') r = await appel('api/fiche', { prenom, version: EDIT.fiche.version, texte: texteFiche() });
+    else { collecterStats(); r = await appel('api/stats', { prenom, version: EDIT.stats.version, donnees: EDIT.travail }); }
+    toast(r.inchange ? T().rienChange : '💾 ' + f(T().enregistre, { c: r.copie }), 5000);
+    EDIT = null; majBarreEnr();
+    await chargerEtat(prenom);
+    if (ouvert === prenom && etapeOuverte === cle) await ouvrirEtape(cle);
+  } catch (e) { toast(e.message, 7000); }
+  finally { $('eEnregistrer').disabled = false; }
+}
+$('eEnregistrer').onclick = enregistrer;
+$('eAnnuler').onclick = () => { const cle = etapeOuverte; EDIT = null; majBarreEnr(); ouvrirEtape(cle); };
+window.addEventListener('beforeunload', e => { if (EDIT && nbChangements()) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's' && EDIT) { e.preventDefault(); if (nbChangements()) enregistrer(); } });
+
+// ---- Nouveau : le prénom, puis la carte apparaît ----
+function ouvrirNouveau() { $('nPrenom').value = ''; $('nRefus').textContent = ''; $('fenetre').classList.add('ouverte'); setTimeout(() => $('nPrenom').focus(), 30); }
+const fermerNouveau = () => $('fenetre').classList.remove('ouverte');
+async function forger() {
+  const prenom = $('nPrenom').value.trim();
+  $('nForger').disabled = true;
+  try {
+    const r = await appel('api/nouveau', { prenom });
+    fermerNouveau(); toast('🔥 ' + f(T().forge, { p: r.prenom }), 4000);
+    await charger();
+  } catch (e) { $('nRefus').textContent = e.message; }
+  finally { $('nForger').disabled = false; }
+}
+$('nForger').onclick = forger; $('nAnnuler').onclick = fermerNouveau;
+$('nPrenom').onkeydown = e => { if (e.key === 'Enter') forger(); };
+$('nPrenom').oninput = () => { $('nRefus').textContent = ''; };
+$('fenetre').onclick = e => { if (e.target.id === 'fenetre') fermerNouveau(); };
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('lumiere').classList.contains('ouverte')) return $('lumiere').classList.remove('ouverte');
+  if ($('fenetre').classList.contains('ouverte')) fermerNouveau();
+  else if (etapeOuverte) { if (!(document.activeElement && /TEXTAREA|INPUT/.test(document.activeElement.tagName))) fermerEtape(); }
+  else if (ouvert) fermerVue();
+});
+
+if (window.Langue) Langue.surChangement(() => { dessinerTextes(); dessinerGalerie(); dessinerAnciens(); if (ouvert) dessinerVue(); if (etapeOuverte && PREUVES && !(EDIT && nbChangements())) dessinerCorps(); majBarreEnr(); });
+dessinerTextes();
+async function reprendre() {
+  if (!cibleSF) return charger();
+  // Prepare only after the user enters the editor, never during a gallery read.
+  await appel('api/preparer', { prenom: cibleSF });
+  await charger();
+  if (!PERSOS.some(p => p.prenom === cibleSF)) throw new Error('Wannabe unavailable');
+}
+reprendre().then(() => { const [h, e] = location.hash.slice(1).split('/').map(decodeURIComponent); if (h && PERSOS.some(p => p.prenom === h)) ouvrir(h, ORDRE.includes(e) ? e : null); })
+  .catch(e => { $('galerie').innerHTML = '<div class="attente">⚠️ ' + esc(e.message) + '</div>'; });
+</script>
+</body>
+</html>

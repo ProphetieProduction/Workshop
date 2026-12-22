@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/langue/langue.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Forge</title>
+<link rel="stylesheet" href="/workshop.css">
+<style>
+main.at>section{flex:1 1 380px;min-width:320px}
+.bandeau{display:flex;align-items:center;gap:10px;background:#000;border:1px solid #3a3f48;border-radius:8px;padding:6px 12px;margin-bottom:8px;font-family:Consolas,monospace;letter-spacing:2px}
+.voyant{width:12px;height:12px;border-radius:50%;background:#444}
+.enondes .voyant{background:var(--rouge);box-shadow:0 0 8px var(--rouge)}
+.enondes .bt{color:#ff7b6b;font-weight:700}
+#trans{background:#0b0c0e;border:1px solid #2a2e35;border-radius:8px;height:260px;overflow:auto;padding:10px;font-family:Consolas,monospace;font-size:14px}
+#trans div{margin-bottom:6px}#trans .moi{color:var(--dim)}#trans .elle{color:#e8d9a8}
+.avert{border-left:3px solid var(--or);padding:4px 10px;margin:8px 0;color:var(--dim);font-size:13px}
+input[type=range]{width:100%}
+#radio textarea#repliques{background:#1c2128;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:8px;font:inherit;font-size:13px;width:100%;box-sizing:border-box;resize:vertical}
+.gl{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.fiche{border-bottom:1px solid #2a2e35;padding:8px 0}
+.fiche .ligne{flex-wrap:wrap}
+.fiche button{padding:4px 10px;font-size:14px}
+.fiche.sel{background:var(--pan2);border-radius:8px;padding:8px}
+.fiche .nom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.off{opacity:.65}
+.niveau{height:10px;background:#0b0c0e;border:1px solid #3a3f48;border-radius:6px;overflow:hidden;margin:6px 0}
+.niveau i{display:block;height:100%;width:0;background:var(--vert);transition:width .08s}
+.hide{display:none}
+audio{width:100%;height:34px;margin:4px 0}
+.cmp td{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rep{border:1px solid #2a2e35;border-left:4px solid #555;border-radius:6px;padding:6px 10px;margin-bottom:6px;background:var(--pan2)}
+.rep.retenue{border-left-color:var(--vert)}.rep.a-corriger{border-left-color:var(--or)}.rep.ecartee{opacity:.55}
+.rep .rt{font-size:15px}.rep .rs{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);margin-right:6px}
+.rep audio{height:30px}
+#detail{margin-top:10px;border-top:1px solid #2a2e35;padding-top:8px}
+</style>
+</head>
+<body>
+<main class="at">
+
+<section class="pan" id="radio">
+  <h2 data-i18n="voiceforge.radio">The radio</h2>
+  <div class="bandeau" id="bandeau"><span class="voyant"></span><span class="bt" id="bt" data-i18n="voiceforge.horsOndes">OFF AIR</span><span class="dim petit" id="qui" style="margin-left:auto;letter-spacing:0"></span></div>
+  <div id="trans"><div class="dim" data-i18n="voiceforge.appuyezParlerEcrivez">Press Talk or write a message, then Send.</div></div>
+  <div class="ligne" style="margin-top:8px">
+    <input type="text" id="msg" class="gr" placeholder="Write a message (always available)" style="margin:0" data-i18n-attr="placeholder:voiceforge.ecrireMessageToujours">
+    <button class="pri" id="envoyer" data-i18n="voiceforge.envoyer">Send</button>
+    <button id="parler" data-i18n="voiceforge.parler">Talk</button>
+  </div>
+  <div class="avert" id="avertMicro"></div>
+  <div class="ligne"><button id="testMicro" data-i18n="voiceforge.testerMicro">Test the microphone</button><span class="petit dim" id="microEtat"></span></div>
+  <div class="niveau"><i id="niveau"></i></div>
+  <div class="avert" data-i18n="voiceforge.reponsesEssaiModele">Test answers: a language model will come later. For now, the person on the radio picks from the line list.</div>
+  <h3 data-i18n="voiceforge.repertoireRepliques">Line list</h3>
+  <textarea id="repliques" style="min-height:130px" placeholder="One line per row. With keywords: hello, hi =&gt; Well hello there!" data-i18n-attr="placeholder:voiceforge.repliquesPh"></textarea>
+  <div class="dim petit" data-i18n="voiceforge.repliqueLigneForme">One line per row. Format “word1, word2 => line”: played if your message contains one of the words. Otherwise: a random line (without “=>”), or a rephrasing if there is none.</div>
+</section>
+
+<section class="pan" id="regler">
+  <h2 data-i18n="voiceforge.reglerVoix">Tune the voice</h2>
+  <div class="gl">
+    <div><label for="filtreLg" data-i18n="voiceforge.langueVoix">Voice language</label>
+      <select id="filtreLg"><option value="en" data-i18n="voiceforge.anglais">English</option><option value="fr" data-i18n="voiceforge.francais">French</option><option value="" data-i18n="voiceforge.toutes">All</option></select></div>
+    <div><label for="voix" data-i18n="voiceforge.voixSysteme">System voice</label><select id="voix"></select></div>
+  </div>
+  <div class="dim petit" id="nbVoix"></div>
+  <label><span data-i18n="voiceforge.vitesse">Speed</span> <b id="vVit"></b></label><input type="range" id="vit" min="0.5" max="2" step="0.05" value="1">
+  <label><span data-i18n="voiceforge.hauteur">Pitch</span> <b id="vHau"></b></label><input type="range" id="hau" min="0" max="2" step="0.05" value="1">
+  <label><span data-i18n="voiceforge.volume">Volume</span> <b id="vVol"></b></label><input type="range" id="vol" min="0" max="1" step="0.05" value="1">
+  <label for="essai" data-i18n="voiceforge.texteEssai">Test text</label>
+  <textarea id="essai" style="min-height:60px" data-i18n="voiceforge.iciStationVous">This is the station. Do you read me? Over.</textarea>
+  <div class="ligne"><button class="pri" id="ecouter" data-i18n="voiceforge.ecouter">Listen</button><button id="stop" data-i18n="voiceforge.arreter">Stop</button></div>
+  <h3 data-i18n="voiceforge.personnage">The character</h3>
+  <label for="nom" data-i18n="voiceforge.nomVoixNom">Voice name (card name)</label><input type="text" id="nom">
+  <label for="pers" data-i18n="voiceforge.personnalite">Personality</label><textarea id="pers" style="min-height:60px" placeholder="E.g.: gruff pilot, dry humor" data-i18n-attr="placeholder:voiceforge.piloteBourruHumour"></textarea>
+  <div class="gl">
+    <div><label for="accent" data-i18n="voiceforge.accentVoulu">Desired accent</label><input type="text" id="accent" placeholder="E.g.: British English" data-i18n-attr="placeholder:voiceforge.accentExemple"></div>
+    <div><label for="langue" data-i18n="voiceforge.langueBase">Base language</label><input type="text" id="langue" placeholder="en-US" data-i18n-attr="placeholder:voiceforge.langueBasePh"></div>
+  </div>
+  <label for="notes" data-i18n="voiceforge.notes">Notes</label><textarea id="notes" style="min-height:50px"></textarea>
+  <label for="tags" data-i18n="voiceforge.tagsSeparesVirgules">Tags (comma-separated)</label><input type="text" id="tags"><div id="sugTags"></div>
+  <div class="ligne"><button class="ok" id="sauver" data-i18n="voiceforge.enregistrerVoix">Save the voice</button><span class="dim petit" id="etat"></span></div>
+  <div class="dim petit" data-i18n="voiceforge.chaqueEnregistrementCree">Each save creates a new card: nothing is overwritten. Sound samples are then added to the card (right column).</div>
+</section>
+
+<section class="pan" id="fiches">
+  <h2 data-i18n="voiceforge.voixSauvegardees">Saved voices</h2>
+  <div class="ligne"><input type="text" id="cherche" class="gr" placeholder="Search by name or tag" style="margin:0" data-i18n-attr="placeholder:voiceforge.chercherNomTag">
+    <label style="margin:0;display:flex;align-items:center;gap:4px"><input type="checkbox" id="fCorr"> <span data-i18n="voiceforge.corriger">needs fixing</span></label></div>
+  <div id="liste" style="margin-top:8px"></div>
+
+  <div id="detail" class="hide">
+    <h3 id="dNom"></h3>
+    <div id="dCompat" class="petit dim"></div>
+    <h3 data-i18n="voiceforge.echantillonsSonores">Sound samples</h3>
+    <div id="dEch"></div>
+    <div class="ligne" style="flex-wrap:wrap">
+      <button id="bSynth" title="Makes a sound file with the chosen Windows voice: local, no browser" data-i18n-attr="title:voiceforge.fabriqueFichierSon" data-i18n="voiceforge.fabriquerVoixWindows">Make with the Windows voice</button>
+      <button id="bRec" data-i18n="voiceforge.enregistrerMicro">Record with the microphone</button>
+      <button id="bImp" data-i18n="voiceforge.importerFichierSon">Import a sound file</button>
+      <input type="file" id="fSon" accept=".wav,.mp3,.ogg,.m4a,.flac" class="hide">
+    </div>
+    <div class="petit dim" id="recEtat"></div>
+    <h3 data-i18n="voiceforge.repliquesVoix">Voice lines</h3>
+    <div class="petit dim" id="repBilan"></div>
+    <div id="repListe"></div>
+    <div class="gl">
+      <div><label for="rTexte" data-i18n="voiceforge.nouvelleReplique">New line</label><input type="text" id="rTexte" placeholder="E.g.: Copy that, I'm on it." data-i18n-attr="placeholder:voiceforge.recuOccupe"></div>
+      <div class="gl"><div><label for="rCtx" data-i18n="voiceforge.contexte">Context</label><input type="text" id="rCtx" placeholder="greeting" data-i18n-attr="placeholder:voiceforge.accueil"></div><div><label for="rEmo" data-i18n="voiceforge.emotion">Emotion</label><input type="text" id="rEmo" placeholder="calm" data-i18n-attr="placeholder:voiceforge.calme"></div></div>
+    </div>
+    <div class="ligne" style="flex-wrap:wrap">
+      <button id="rAjout" class="pri" data-i18n="voiceforge.ajouter">Add</button>
+      <button id="rImp" title="A .txt or .md: one line per line of dialogue, “text | context | emotion” accepted" data-i18n-attr="title:voiceforge.txtRepliqueLigne" data-i18n="voiceforge.importerListeTxt">Import a list (.txt, .md)</button>
+      <input type="file" id="fRep" accept=".txt,.md,.markdown,text/plain" class="hide">
+      <button id="rGen" title="Makes the sample for lines that have none, with the card's Windows voice" data-i18n-attr="title:voiceforge.fabriqueEchantillonRepliques" data-i18n="voiceforge.genererEchantillons">Generate the samples</button>
+      <button id="rExp" class="ok" title="Copies the kept lines as voix_replique.wav into the card's Lots/ folder" data-i18n-attr="title:voiceforge.copieRepliquesRetenues" data-i18n="voiceforge.exporterLotRetenu">Export the kept batch</button>
+    </div>
+    <div class="petit dim" id="repEtat"></div>
+    <h3 data-i18n="voiceforge.personnages">Characters</h3>
+    <div id="dPers" class="petit"></div>
+    <div class="ligne"><select id="sPers" class="gr" style="margin:0"></select><button id="bAttr" class="pri" data-i18n="voiceforge.attribuer">Assign</button></div>
+    <h3 data-i18n="voiceforge.contextesInterditsStats">Contexts, forbidden and stats</h3>
+    <div id="dStats"></div>
+    <div class="ligne" style="margin-top:8px"><button id="bAnn" data-i18n="voiceforge.annulerDernierGeste">Undo last action</button></div>
+  </div>
+
+  <h3 data-i18n="voiceforge.comparerCoteCote">Compare side by side</h3>
+  <div class="petit dim" data-i18n="voiceforge.cocheComparerFiches">Check “compare” on the cards (and the current setting), then listen to the same text with each.</div>
+  <textarea id="cmpTexte" style="min-height:44px;margin-top:6px"></textarea>
+  <div id="cmp"></div>
+  <div class="ligne"><button class="pri" id="cmpTout" data-i18n="voiceforge.toutJouerSuite">Play all in a row</button><button id="cmpStop" data-i18n="voiceforge.arreter2">Stop</button><label style="margin:0;display:flex;gap:4px;align-items:center"><input type="checkbox" id="cmpActuel"> <span data-i18n="voiceforge.reglageActuel">the current setting</span></label></div>
+
+  <h3 data-i18n="voiceforge.fournisseursVoixSynthese">Providers (online speech synthesis)</h3>
+  <div class="off" id="fourn"></div>
+  <div class="dim petit"><span data-i18n="voiceforge.adaptateursDesactivesDefaut">Adapters disabled by default: no external call, no key in the code or in the task list. To enable one:</span> <code>noyau/fournisseurs.js</code>.</div>
+</section>
+
+</main>
+<script src="/workshop.js"></script>
+<script>
+const tv = (k, v) => Langue.t('voiceforge.' + k, v); // langue de l'interface (noyau/langue)
+let voixSys = [], chargee = null, cache = [], sel = null, PERSOS = [], SUG = {}, comp = new Set(memLire('vf_comp', []));
+const synth = window.speechSynthesis;
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const listeDe = id => $(id).value.split(',').map(x => x.trim()).filter(Boolean);
+
+function lirePar(id) { return $(id).value; }
+function reglages() {
+  return { voix_systeme: $('voix').value, langue: $('langue').value || (voixPar($('voix').value) || {}).lang || '',
+    vitesse: +$('vit').value, hauteur: +$('hau').value, volume: +$('vol').value };
+}
+function voixPar(nom) { return voixSys.find(v => v.name === nom); }
+function etiquettes() { $('vVit').textContent = (+$('vit').value).toFixed(2); $('vHau').textContent = (+$('hau').value).toFixed(2); $('vVol').textContent = (+$('vol').value).toFixed(2); }
+function memoriser() { memEcrire('vf_reglages', { lg: $('filtreLg').value, voix: $('voix').value, vit: +$('vit').value, hau: +$('hau').value, vol: +$('vol').value, essai: $('essai').value }); }
+
+function remplirVoix(garder) {
+  voixSys = synth ? synth.getVoices() : [];
+  const f = $('filtreLg').value;
+  const l = voixSys.filter(v => !f || v.lang.toLowerCase().startsWith(f));
+  const cur = garder || $('voix').value;
+  $('voix').innerHTML = l.map(v => '<option value="' + esc(v.name) + '">' + esc(v.name) + ' (' + esc(v.lang) + ')</option>').join('') || '<option value="">' + esc(tv('aucuneVoixOpt')) + '</option>';
+  if (cur && l.some(v => v.name === cur)) $('voix').value = cur;
+  $('nbVoix').textContent = !synth ? tv('pasSynthese') : tv('nbVoix', { n: voixSys.length, m: l.length });
+  $('qui').textContent = $('voix').value;
+}
+
+function parler(texte, r, fin) {
+  if (!synth) { toast(tv('syntheseIndispo')); if (fin) fin(); return; }
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(texte);
+  const v = voixPar(r.voix_systeme);
+  if (v) { u.voice = v; u.lang = v.lang; } else if (r.langue) u.lang = r.langue;
+  u.rate = r.vitesse; u.pitch = r.hauteur; u.volume = r.volume;
+  u.onend = u.onerror = () => { if (fin) fin(); };
+  synth.speak(u);
+}
+
+// ---------- Radio ----------
+function ajouter(cls, qui, t) {
+  const d = document.createElement('div'); d.className = cls;
+  d.textContent = '[' + new Date().toTimeString().slice(0, 8) + '] ' + qui + ' : ' + t;
+  $('trans').appendChild(d); $('trans').scrollTop = 1e9;
+}
+function enOndes(b) { $('radio').classList.toggle('enondes', b); $('bt').textContent = b ? tv('enOndes') : tv('horsOndesJs'); }
+function normal(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function choisirReplique(message) {
+  const lignes = lirePar('repliques').split('\n').map(x => x.trim()).filter(Boolean);
+  const m = normal(message);
+  const libres = [];
+  for (const l of lignes) {
+    const i = l.indexOf('=>');
+    if (i < 0) { libres.push(l); continue; }
+    const mots = l.slice(0, i).split(',').map(x => normal(x.trim())).filter(Boolean);
+    if (mots.some(w => m.includes(w))) return l.slice(i + 2).trim();
+  }
+  if (libres.length) return libres[Math.floor(Math.random() * libres.length)];
+  return tv('repliqueDefaut', { m: message });
+}
+function envoyerMessage(t) {
+  t = t.trim(); if (!t) return;
+  ajouter('moi', tv('vous'), t);
+  const rep = choisirReplique(t);
+  enOndes(true); ajouter('elle', ($('nom').value || 'RADIO').toUpperCase(), rep);
+  parler(rep, reglages(), () => enOndes(false));
+}
+$('envoyer').onclick = () => { const t = $('msg').value; $('msg').value = ''; envoyerMessage(t); };
+$('msg').onkeydown = e => { if (e.key === 'Enter') $('envoyer').click(); };
+
+let rec = null;
+if (!SR) {
+  $('parler').disabled = true;
+  $('avertMicro').textContent = tv('micIndispo');
+} else {
+  $('avertMicro').textContent = tv('micAvert');
+  $('parler').onclick = () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SR(); rec.lang = $('langue').value || (Langue.code === 'fr' ? 'fr' : 'en'); rec.interimResults = false;
+    rec.onresult = e => { const t = e.results[0][0].transcript; $('msg').value = ''; envoyerMessage(t); };
+    rec.onerror = e => toast(tv('reconnaissance', { e: e.error }));
+    rec.onend = () => { rec = null; $('parler').textContent = tv('parlerJs'); };
+    $('parler').textContent = tv('ecouteArreter');
+    try { rec.start(); } catch (e) { rec = null; $('parler').textContent = tv('parlerJs'); }
+  };
+}
+
+// ---------- Micro : test du niveau (5 s) ----------
+let microTest = false;
+function messageMicro(e) {
+  const n = e && e.name;
+  if (n === 'NotAllowedError' || n === 'SecurityError') return tv('micRefuse');
+  if (n === 'NotFoundError' || n === 'OverconstrainedError') return tv('aucunMic');
+  if (n === 'NotReadableError') return tv('micOccupe');
+  return tv('micImpossible', { e: (e && e.message) || n || tv('erreurInconnue') });
+}
+$('testMicro').onclick = async () => {
+  if (microTest) return;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $('microEtat').textContent = tv('pasAccesMic'); return; }
+  microTest = true; $('testMicro').disabled = true; $('microEtat').textContent = tv('parle5s');
+  let flux, ctx, maxi = 0;
+  try {
+    flux = await navigator.mediaDevices.getUserMedia({ audio: true });
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(flux).connect(an);
+    const d = new Uint8Array(an.fftSize), fin = Date.now() + 5000;
+    await new Promise(ok => { const t = setInterval(() => {
+      an.getByteTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x - 128)); const n = Math.min(1, m / 90); maxi = Math.max(maxi, n);
+      $('niveau').style.width = Math.round(n * 100) + '%'; if (Date.now() > fin) { clearInterval(t); ok(); } }, 80); });
+    $('microEtat').textContent = maxi > 0.05 ? tv('micOk', { n: Math.round(maxi * 100) }) : tv('micFaible');
+  } catch (e) { $('microEtat').textContent = messageMicro(e); }
+  if (flux) flux.getTracks().forEach(t => t.stop()); if (ctx) ctx.close();
+  $('niveau').style.width = '0'; microTest = false; $('testMicro').disabled = false;
+};
+
+// ---------- Régler ----------
+['vit', 'hau', 'vol'].forEach(i => $(i).oninput = () => { etiquettes(); memoriser(); });
+$('essai').addEventListener('input', memoriser);
+$('filtreLg').onchange = () => { remplirVoix(); memoriser(); };
+$('voix').onchange = () => { $('qui').textContent = $('voix').value; const v = voixPar($('voix').value); if (v && !$('langue').value) $('langue').placeholder = v.lang; memoriser(); };
+$('ecouter').onclick = () => parler($('essai').value || tv('essaiDefaut'), reglages());
+$('stop').onclick = () => { if (synth) synth.cancel(); enOndes(false); };
+
+function ficheEnFormulaire(f) {
+  $('filtreLg').value = ''; remplirVoix(f.voix_systeme);
+  $('vit').value = f.vitesse; $('hau').value = f.hauteur; $('vol').value = f.volume; etiquettes();
+  $('essai').value = f.texte_essai || ''; $('nom').value = f.nom; $('pers').value = f.personnalite || '';
+  $('accent').value = f.accent || ''; $('langue').value = f.langue || ''; $('notes').value = f.notes || '';
+  $('tags').value = (f.tags || []).join(', ');
+  $('repliques').value = (f.repliques || []).join('\n');
+  chargee = f; $('etat').textContent = tv('chargeeEtat', { x: f.nom });
+}
+
+$('sauver').onclick = async () => {
+  const nom = $('nom').value.trim();
+  if (!nom) { toast(tv('donnerNom')); return; }
+  const r = reglages();
+  try {
+    const j = await api('/api/voix/creer', Object.assign({ nom, accent: $('accent').value, personnalite: $('pers').value,
+      texte_essai: $('essai').value, notes: $('notes').value, repliques: $('repliques').value.split('\n').map(x => x.trim()).filter(Boolean),
+      tags: listeDe('tags'), version_de: chargee ? chargee.chemin : '' }, r));
+    memEcrire('vf_tags', listeDe('tags'));
+    toast(tv('voixEnregistree', { x: j.voix.nom })); chargee = j.voix; $('etat').textContent = tv('enregistreeEtat', { x: j.voix.nom }); await liste(); choisir(j.voix.chemin);
+  } catch (e) { toast(tv('erreur', { e: e.message }), 5000); }
+};
+
+// ---------- Fiches ----------
+async function liste() {
+  try {
+    const q = $('cherche').value.trim();
+    const j = await api('/api/voix?q=' + encodeURIComponent(q) + ($('fCorr').checked ? '&acorriger=1' : ''));
+    cache = j.voix;
+  } catch (e) { $('liste').textContent = tv('erreur', { e: e.message }); return; }
+  $('liste').innerHTML = cache.length ? cache.map((v, i) => '<div class="fiche' + (sel === v.chemin ? ' sel' : '') + '"><div class="nom"><b>' + esc(v.nom) + '</b> <span class="dim petit">' + esc(v.voix_systeme) + ' · ' + esc(v.langue) + ' · v' + v.vitesse + ' h' + v.hauteur + '</span>' +
+    (v.statut === 'a-corriger' ? ' <span class="manque petit">' + esc(tv('stAcorriger')) + '</span>' : '') + (v.statut === 'elimine' ? ' <span class="manque petit">' + esc(tv('stEcartee')) + '</span>' : '') +
+    (v.echantillons.length ? ' <span class="petit">🔊' + v.echantillons.length + '</span>' : '') + (v.personnages.length ? ' <span class="petit dim">→ ' + v.personnages.map(p => esc(p.nom)).join(', ') + '</span>' : '') + '</div><div>' + (v.tags || []).map(t => '<span class="etiq">' + esc(t) + '</span>').join('') + '</div>' +
+    (v.statut === 'a-corriger' && v.corrections.length ? '<div class="petit manque">' + esc(v.corrections[v.corrections.length - 1].note) + '</div>' : '') +
+    '<div class="ligne"><button class="pri" data-a="ent" data-i="' + i + '">' + esc(tv('b.entendre')) + '</button><button data-a="ch" data-i="' + i + '">' + esc(tv('b.charger')) + '</button><button data-a="det" data-i="' + i + '">' + esc(tv('b.details')) + '</button><button data-a="ren" data-i="' + i + '">' + esc(tv('b.renommer')) + '</button><button data-a="cor" data-i="' + i + '">' + esc(tv('b.aCorriger')) + '</button>' +
+    (v.statut === 'a-corriger' || v.statut === 'elimine' ? '<button data-a="ok" data-i="' + i + '">' + esc(tv('b.remettre')) + '</button>' : '') +
+    '<button class="mal bElim" data-i="' + i + '" title="' + esc(tv('b.maintenir')) + '">' + esc(tv('b.ecarter2s')) + '</button>' +
+    '<label style="margin:0;display:flex;gap:4px;align-items:center"><input type="checkbox" data-a="cmp" data-i="' + i + '"' + (comp.has(v.id) ? ' checked' : '') + '> ' + esc(tv('b.comparer')) + '</label></div></div>').join('') : '<div class="dim">' + esc(tv('aucuneSauvee')) + '</div>';
+  $('liste').querySelectorAll('.bElim').forEach(b => maintenir(b, async () => { const v = cache[+b.dataset.i]; try { await api('/api/voix/maj', { chemin: v.chemin, statut: 'elimine', note: '' }); toast(tv('voixEcartee')); await liste(); if (sel === v.chemin) choisir(v.chemin); } catch (e) { toast(tv('erreur', { e: e.message }), 5000); } },
+    { aide: tv('aideEcarter') }));
+  rendreComparaison();
+  const sug = [...new Set([...(SUG.tags || []), ...(memLire('vf_tags', []) || [])])]; majSugTags(sug);
+}
+$('liste').onclick = async e => {
+  const b = e.target.closest('button[data-a]'); if (!b) return;
+  const v = cache[+b.dataset.i]; if (!v) return;
+  try {
+    if (b.dataset.a === 'ent') {
+      enOndes(true); parler(v.texte_essai || tv('jeSuis', { x: v.nom }), { voix_systeme: v.voix_systeme, langue: v.langue, vitesse: v.vitesse, hauteur: v.hauteur, volume: v.volume }, () => enOndes(false));
+    } else if (b.dataset.a === 'ch') ficheEnFormulaire(v);
+    else if (b.dataset.a === 'det') choisir(v.chemin);
+    else if (b.dataset.a === 'ren') { const n = await demander(tv('renommerVoix'), v.nom); if (n && n.trim()) { await api('/api/voix/maj', { chemin: v.chemin, nom: n }); await liste(); if (sel === v.chemin) choisir(v.chemin); } }
+    else if (b.dataset.a === 'cor') {
+      const r = await modale({ titre: tv('corrTitre', { x: v.nom }), texte: tv('corrTexte'), note: { obligatoire: true, placeholder: tv('corrPh') }, ok: tv('corrOk') });
+      if (r) { await api('/api/voix/maj', { chemin: v.chemin, statut: 'a-corriger', note: r.note }); await liste(); if (sel === v.chemin) choisir(v.chemin); }
+    }
+    else if (b.dataset.a === 'ok') { await api('/api/voix/maj', { chemin: v.chemin, statut: 'a-valider' }); await liste(); if (sel === v.chemin) choisir(v.chemin); }
+  } catch (err) { toast(tv('erreur', { e: err.message }), 5000); }
+};
+$('liste').addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.a === 'cmp') { const v = cache[+e.target.dataset.i]; if (e.target.checked) comp.add(v.id); else comp.delete(v.id); memEcrire('vf_comp', [...comp]); rendreComparaison(); }
+});
+$('cherche').oninput = liste; $('fCorr').onchange = liste;
+
+// ---------- Détails d'une fiche : échantillons, personnages, stats ----------
+let majSugTags = () => {};
+let panneauStatsMaj = null;
+async function choisir(chemin) {
+  sel = chemin;
+  const v = cache.find(x => x.chemin === chemin); if (!v) return;
+  $('detail').classList.remove('hide'); $('dNom').textContent = v.nom;
+  $('dCompat').textContent = tv('dCompat', { x: v.voix_systeme, s: v.statut });
+  $('dEch').innerHTML = v.echantillons.length ? v.echantillons.map(e => '<div class="petit dim">' + esc(e.source) + ' · ' + esc(e.date) + (e.duree ? ' · ' + String(e.duree).replace('.', ',') + ' s' : '') + (e.note ? ' · ' + esc(e.note) : '') +
+    '</div><audio controls preload="none" src="' + esc(urlFichier(e.abs)) + '"></audio>').join('') : '<div class="dim petit">' + esc(tv('aucunEch')) + '</div>';
+  $('dPers').innerHTML = v.personnages.length ? v.personnages.map(p => '<span class="etiq">' + esc(p.nom) + ' <a href="#" data-p="' + esc(p.id) + '" style="color:var(--rouge)" title="' + esc(tv('retirer')) + '">x</a></span>').join('') : '<span class="dim">' + esc(tv('aucunPerso')) + '</span>';
+  $('dPers').querySelectorAll('a').forEach(a => a.onclick = async e => { e.preventDefault(); const p = PERSOS.find(x => x.id === a.dataset.p); if (!p) return;
+    try { await api('/api/voix/retirer', { chemin: v.chemin, personnage: p.chemin }); toast(tv('voixRetiree')); await recharger(); } catch (x) { toast(tv('erreur', { e: x.message }), 5000); } });
+  $('sPers').innerHTML = PERSOS.length ? PERSOS.map(p => '<option value="' + esc(p.chemin) + '">' + esc(p.nom) + (p.voix ? esc(tv('voixDe', { x: p.voix.nom })) : '') + '</option>').join('') : '<option value="">' + esc(tv('aucunPersoCat')) + '</option>';
+  const dp = memLire('vf_perso', ''); if (dp) $('sPers').value = dp;
+  $('bAttr').disabled = !PERSOS.length; $('bAnn').disabled = !v.peut_annuler;
+  panneauSt(v);
+  rendreRepliques(v);
+  liste_marquer();
+}
+
+// ---------- Répliques de la voix (palier 2) ----------
+const REP_CLES = { 'a-ecouter': 'aEcouter', retenue: 'retenue', 'a-corriger': 'aCorriger', ecartee: 'ecartee' };
+const REP_LIB = new Proxy({}, { get: (o, k) => (REP_CLES[k] ? tv('rep.' + REP_CLES[k]) : undefined) });
+function rendreRepliques(v) {
+  const rep = v.repertoire || [], n = s => rep.filter(r => r.statut === s).length;
+  $('repBilan').textContent = rep.length ? tv('rep.bilan', { n: rep.length, r: n('retenue'), c: n('a-corriger'), e: n('a-ecouter') }) + (n('ecartee') ? tv('rep.bilanEc', { n: n('ecartee') }) : '') + tv('rep.bilanEch', { n: rep.filter(r => r.fichier && !r.perime).length }) : tv('rep.aucune');
+  $('repListe').innerHTML = rep.map((r, i) => '<div class="rep ' + esc(r.statut) + '"><div class="rt"><span class="rs">' + esc(REP_LIB[r.statut] || r.statut) + '</span> ' + esc(r.texte) + '</div>' +
+    '<div class="petit dim">' + esc(r.contexte ? tv('rep.contexte', { x: r.contexte }) : tv('rep.sansContexte')) + ' · ' + esc(r.emotion ? tv('rep.emotion', { x: r.emotion }) : tv('rep.sansEmotion')) + (r.duree ? ' · ' + String(r.duree).replace('.', ',') + ' s' : '') + (r.perime ? ' · <span class="manque">' + esc(tv('rep.perime')) + '</span>' : '') + '</div>' +
+    (r.note ? '<div class="petit manque">' + esc(r.note) + '</div>' : '') +
+    (r.fichier ? '<audio controls preload="none" src="' + esc(urlFichier(r.abs)) + '"></audio>' : '') +
+    '<div class="ligne"><button data-ra="gen" data-i="' + i + '">' + esc(r.fichier ? tv('rep.regenerer') : tv('rep.generer')) + '</button>' +
+    '<button class="ok" data-ra="ret" data-i="' + i + '"' + (r.statut === 'retenue' || !r.fichier ? ' disabled' : '') + '>' + esc(tv('rep.retenir')) + '</button>' +
+    '<button data-ra="cor" data-i="' + i + '">' + esc(tv('b.aCorriger')) + '</button><button data-ra="mod" data-i="' + i + '">' + esc(tv('rep.modifier')) + '</button>' +
+    (r.statut === 'ecartee' ? '<button data-ra="ecouter" data-i="' + i + '">' + esc(tv('rep.remettre')) + '</button>' : '<button data-ra="eca" data-i="' + i + '">' + esc(tv('rep.ecarter')) + '</button>') + '</div></div>').join('');
+}
+async function repAppel(action, corps, msg) {
+  const j = await api('/api/voix/repliques/' + action, Object.assign({ chemin: sel }, corps));
+  if (msg) $('repEtat').textContent = typeof msg === 'function' ? msg(j) : msg;
+  await recharger(); return j;
+}
+$('repListe').onclick = async e => {
+  const b = e.target.closest('button[data-ra]'); if (!b || !sel) return;
+  const v = cache.find(x => x.chemin === sel), r = v && v.repertoire[+b.dataset.i]; if (!r) return;
+  try {
+    const a = b.dataset.ra;
+    if (a === 'gen') { b.disabled = true; $('repEtat').textContent = tv('rep.fabrication'); await repAppel('generer', { id: r.id }, tv('rep.fabrique')); }
+    else if (a === 'ret') await repAppel('modifier', { id: r.id, statut: 'retenue' }, tv('rep.retenueOk'));
+    else if (a === 'eca') await repAppel('modifier', { id: r.id, statut: 'ecartee' }, tv('rep.ecarteeOk'));
+    else if (a === 'ecouter') await repAppel('modifier', { id: r.id, statut: 'a-ecouter' }, '');
+    else if (a === 'cor') {
+      const m = await modale({ titre: tv('rep.corrTitre'), texte: r.texte, note: { obligatoire: true, placeholder: tv('rep.corrPh') }, ok: tv('corrOk') });
+      if (m) await repAppel('modifier', { id: r.id, statut: 'a-corriger', note: m.note }, tv('rep.marquee'));
+    } else if (a === 'mod') {
+      const t = await demander(tv('rep.modifierTitre'), r.texte);
+      if (t && t.trim()) await repAppel('modifier', { id: r.id, texte: t }, tv('rep.texteModifie'));
+    }
+  } catch (x) { toast(tv('erreur', { e: x.message }), 5000); await recharger(); }
+};
+$('rAjout').onclick = async () => {
+  const t = $('rTexte').value.trim(); if (!t || !sel) { toast(tv('rep.ecrire')); return; }
+  try { await repAppel('ajouter', { texte: t, contexte: $('rCtx').value, emotion: $('rEmo').value }, tv('rep.ajoutee')); $('rTexte').value = ''; } catch (e) { toast(tv('erreur', { e: e.message }), 5000); }
+};
+$('rTexte').onkeydown = e => { if (e.key === 'Enter') $('rAjout').click(); };
+$('rImp').onclick = () => $('fRep').click();
+$('fRep').onchange = async () => {
+  const f = $('fRep').files[0]; if (!f || !sel) return;
+  try { const contenu = await f.text(); await repAppel('importer', { contenu, nomFichier: f.name }, j => tv('rep.importees', { n: j.ajoutees }) + (j.doublons ? tv('rep.doublons', { n: j.doublons }) : '') + '.'); }
+  catch (e) { toast(tv('erreur', { e: e.message }), 5000); }
+  $('fRep').value = '';
+};
+$('rGen').onclick = async () => {
+  if (!sel) return; $('rGen').disabled = true; $('repEtat').textContent = tv('rep.fabricationTout');
+  try { await repAppel('generer', {}, j => j.faites ? tv('rep.faites', { n: j.faites }) + (j.erreur ? ' ' + tv('erreur', { e: j.erreur }) : '') : tv('rep.rienGenerer')); }
+  catch (e) { $('repEtat').textContent = tv('erreur', { e: e.message }); }
+  $('rGen').disabled = false;
+};
+$('rExp').onclick = async () => {
+  if (!sel) return;
+  try { await repAppel('exporter', {}, j => tv('rep.exportes', { n: j.lot.fichiers.length, d: j.lot.dossier })); } catch (e) { $('repEtat').textContent = tv('erreur', { e: e.message }); }
+};
+function liste_marquer() { $('liste').querySelectorAll('.fiche').forEach((d, i) => d.classList.toggle('sel', cache[i] && cache[i].chemin === sel)); }
+async function recharger() { await charger(); await liste(); if (sel) choisir(sel); }
+
+function panneauSt(v) {
+  const el = $('dStats'), st = o => Object.keys(o || {}).map(k => k + ' = ' + o[k]).join('\n');
+  el.innerHTML = '<label>' + esc(tv('st.ctx')) + '</label><input type="text" id="sCtxI"><div id="sCtxS"></div>' +
+    '<label>' + esc(tv('st.non')) + '</label><input type="text" id="sNonI"><div id="sNonS"></div>' +
+    '<label>' + esc(tv('st.stats')) + '</label><textarea id="sStI" style="min-height:50px" placeholder="age = 40"></textarea><div id="sStS"></div>' +
+    '<div class="ligne"><button class="pri" id="sOk">' + esc(tv('enregistrer')) + '</button></div>';
+  $('sCtxI').value = (v.contextes || []).join(', '); $('sNonI').value = (v.contextes_interdits || []).join(', '); $('sStI').value = st(v.stats);
+  const m1 = pastilles($('sCtxS'), SUG.contextes || [], { deja: () => listeDe('sCtxI'), onChoisir: x => ajouterAuChamp($('sCtxI'), x) });
+  const m2 = pastilles($('sNonS'), SUG.contextes_interdits || [], { deja: () => listeDe('sNonI'), onChoisir: x => ajouterAuChamp($('sNonI'), x) });
+  const m3 = pastilles($('sStS'), [...new Set([...(SUG.cles_stats || []), ...tv('sugStats').split(',')])], { deja: () => $('sStI').value.split('\n').map(l => l.split('=')[0].trim()).filter(Boolean),
+    onChoisir: x => { const t = $('sStI'); t.value = (t.value.trim() ? t.value.replace(/\s+$/, '') + '\n' : '') + x + ' = '; t.focus(); } });
+  ['sCtxI', 'sNonI', 'sStI'].forEach(i => $(i).addEventListener('input', () => { m1(); m2(); m3(); }));
+  $('sOk').onclick = async () => {
+    const stats = {}; for (const l of $('sStI').value.split('\n')) { const i = l.indexOf('='); if (i > 0) { const k = l.slice(0, i).trim(), x = l.slice(i + 1).trim(); if (k && x !== '') stats[k] = x.replace(',', '.'); } }
+    try { await api('/api/voix/maj', { chemin: v.chemin, contextes: listeDe('sCtxI'), contextes_interdits: listeDe('sNonI'), stats }); toast(tv('enregistre')); await liste(); choisir(v.chemin); } catch (e) { toast(tv('erreur', { e: e.message }), 5000); }
+  };
+}
+$('bAnn').onclick = async () => { try { await api('/api/voix/annuler', { chemin: sel }); toast(tv('gesteAnnule')); await recharger(); } catch (e) { toast(tv('erreur', { e: e.message }), 5000); } };
+$('bAttr').onclick = async () => {
+  const p = $('sPers').value; if (!p || !sel) return; memEcrire('vf_perso', p);
+  try { await api('/api/voix/attribuer', { chemin: sel, personnage: p }); toast(tv('voixAttribuee')); await recharger(); } catch (e) { toast(tv('erreur', { e: e.message }), 5000); }
+};
+
+// échantillons : voix Windows
+$('bSynth').onclick = async () => {
+  const v = cache.find(x => x.chemin === sel); if (!v) return;
+  $('bSynth').disabled = true; $('recEtat').textContent = tv('fabricationSon');
+  try {
+    const r = await api('/api/voix/synthese', { chemin: v.chemin, texte: v.texte_essai || $('essai').value || tv('jeSuis', { x: v.nom }), voix_systeme: v.voix_systeme, vitesse: v.vitesse, hauteur: v.hauteur, volume: v.volume });
+    $('recEtat').textContent = tv('echAjoute', { d: r.duree ? ' (' + r.duree + ' s)' : '' });
+    await recharger();
+  } catch (e) { $('recEtat').textContent = tv('erreur', { e: e.message }); }
+  $('bSynth').disabled = false;
+};
+// échantillons : micro (enregistré puis converti en WAV 16 bits)
+function versWav(audioBuf) {
+  const n = audioBuf.length, sr = audioBuf.sampleRate, ch = audioBuf.numberOfChannels, mono = new Float32Array(n);
+  for (let c = 0; c < ch; c++) { const d = audioBuf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / ch; }
+  const b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, mono[i])) * 32767, true);
+  return b;
+}
+function enBase64(buf) { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+let mr = null, morceaux = [], fluxRec = null;
+$('bRec').onclick = async () => {
+  if (mr) { mr.stop(); return; }
+  if (!sel) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) { $('recEtat').textContent = tv('pasEnregistrer'); return; }
+  try { fluxRec = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { $('recEtat').textContent = messageMicro(e); return; }
+  morceaux = []; mr = new MediaRecorder(fluxRec);
+  mr.ondataavailable = e => { if (e.data.size) morceaux.push(e.data); };
+  mr.onstop = async () => {
+    fluxRec.getTracks().forEach(t => t.stop()); const chemin = sel; mr = null; $('bRec').textContent = tv('enregistrerMicroJs');
+    try {
+      const ab = await new Blob(morceaux).arrayBuffer(); const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const audio = await ctx.decodeAudioData(ab); ctx.close();
+      await api('/api/voix/echantillon', { chemin, nomFichier: 'micro.wav', base64: enBase64(versWav(audio)), source: 'micro' });
+      $('recEtat').textContent = tv('enrAjoute', { n: audio.duration.toFixed(1) }); await recharger();
+    } catch (e) { $('recEtat').textContent = tv('erreur', { e: e.message }); }
+  };
+  mr.start(); $('bRec').textContent = tv('arreterEnr'); $('recEtat').textContent = tv('enrEnCours');
+  setTimeout(() => { if (mr) mr.stop(); }, 30000);
+};
+$('bImp').onclick = () => $('fSon').click();
+$('fSon').onchange = async () => {
+  const f = $('fSon').files[0]; if (!f || !sel) return;
+  try { await api('/api/voix/echantillon', { chemin: sel, nomFichier: f.name, base64: await fichierEnBase64(f), source: 'import' }); $('recEtat').textContent = tv('fichierImporte'); await recharger(); }
+  catch (e) { $('recEtat').textContent = tv('erreur', { e: e.message }); }
+  $('fSon').value = '';
+};
+
+// ---------- Comparaison côte à côte ----------
+function candidats() {
+  const l = cache.filter(v => comp.has(v.id)).map(v => ({ nom: v.nom, r: { voix_systeme: v.voix_systeme, langue: v.langue, vitesse: v.vitesse, hauteur: v.hauteur, volume: v.volume } }));
+  if ($('cmpActuel').checked) l.unshift({ nom: tv('reglageActuelJs'), r: reglages() });
+  return l;
+}
+function rendreComparaison() {
+  const l = candidats();
+  $('cmp').innerHTML = l.length ? '<table class="cmp"><tr><th>' + esc(tv('cmp.voix')) + '</th><th>' + esc(tv('cmp.systeme')) + '</th><th>v / h</th><th></th></tr>' + l.map((c, i) => '<tr><td>' + esc(c.nom) + '</td><td>' + esc(c.r.voix_systeme) + '</td><td>' + c.r.vitesse + ' / ' + c.r.hauteur + '</td><td><button data-i="' + i + '">▶</button></td></tr>').join('') + '</table>' : '<div class="dim petit">' + esc(tv('cmp.rien')) + '</div>';
+  $('cmp').querySelectorAll('button').forEach(b => b.onclick = () => { const c = candidats()[+b.dataset.i]; parler($('cmpTexte').value || tv('essaiDefaut'), c.r); });
+}
+$('cmpActuel').onchange = rendreComparaison;
+$('cmpTout').onclick = () => {
+  const l = candidats(); if (!l.length) return toast(tv('cmp.cocher'));
+  let i = 0; const texte = $('cmpTexte').value || tv('essaiDefaut');
+  const suite = () => { if (i >= l.length) { enOndes(false); return; } const c = l[i++]; enOndes(true); $('qui').textContent = c.nom; parler(texte, c.r, () => setTimeout(suite, 500)); };
+  suite();
+};
+$('cmpStop').onclick = () => { if (synth) synth.cancel(); enOndes(false); };
+
+// ---------- Fournisseurs ----------
+async function fournisseurs() {
+  try {
+    const r = await api('/api/fournisseurs?outil=voix'); const l = r.fournisseurs || [];
+    $('fourn').innerHTML = l.length ? l.map(f => '<div class="ligne"><span class="gr">' + esc(f.nom) + (f.simule ? ' <span class="dim">' + esc(tv('f.simule')) + '</span>' : '') + '</span><button disabled>' + esc(f.actif ? tv('f.active') : tv('f.desactive')) + '</button></div>').join('') : '<div class="dim petit">' + esc(tv('f.aucun')) + '</div>';
+  } catch (e) { $('fourn').innerHTML = '<div class="dim petit">' + esc(tv('f.indispo')) + '</div>'; }
+}
+async function charger() {
+  try { PERSOS = (await api('/api/personnages')).personnages; } catch (e) { PERSOS = []; }
+  try { SUG = await api('/api/noyau/suggestions?type=voix'); } catch (e) { SUG = {}; }
+}
+
+(async () => {
+  await enTete('Voice Forge');
+  const m = memLire('vf_reglages', null);
+  if (m) { $('filtreLg').value = m.lg === undefined ? (Langue.code === 'fr' ? 'fr' : 'en') : m.lg; } else $('filtreLg').value = Langue.code === 'fr' ? 'fr' : 'en';
+  if (m) { $('vit').value = m.vit; $('hau').value = m.hau; $('vol').value = m.vol; if (m.essai) $('essai').value = m.essai; }
+  $('cmpTexte').value = $('essai').value;
+  majSugTags = pastilles($('sugTags'), tv('sugTags').split(','), { deja: () => listeDe('tags'), onChoisir: x => ajouterAuChamp($('tags'), x) });
+  $('tags').addEventListener('input', () => majSugTags());
+  etiquettes();
+  $('repliques').value = tv('repliquesDefaut');
+  if (synth) { synth.onvoiceschanged = () => remplirVoix(m && m.voix); }
+  remplirVoix(m && m.voix);
+  setTimeout(() => { if (!voixSys.length) remplirVoix(m && m.voix); }, 800);
+  await charger(); await liste(); fournisseurs();
+  // Changement de langue : redessiner le texte construit en JS
+  Langue.surChangement(() => { remplirVoix(); enOndes($('radio').classList.contains('enondes')); liste(); fournisseurs(); if (sel) choisir(sel); });
+  const h = decodeURIComponent((location.hash.match(/^#voix=(.+)$/) || [])[1] || ''); // lien direct vers une fiche
+  const hv = h && cache.find(x => x.nom === h); if (hv) { choisir(hv.chemin); $('detail').scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

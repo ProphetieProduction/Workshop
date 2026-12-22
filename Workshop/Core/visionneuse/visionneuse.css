@@ -1,0 +1,47 @@
+/* Visionneuse du Workshop : styles partagés (Accueil et SoulForge web). */
+.vis{display:flex;flex-direction:column;gap:8px;min-height:0;color:#e8eaee;font-size:14px}
+.vis-tete{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vis-ic{font-size:26px}
+.vis-titre{flex:1;min-width:0;display:flex;flex-direction:column}
+.vis-titre b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.vis-titre small,.vis-dim{color:#9aa3b2;font-size:12px}
+.vis-bouton{background:#2c313a;color:#e8eaee;border:1px solid #444b57;border-radius:8px;padding:6px 10px;font:inherit;cursor:pointer;white-space:nowrap}
+.vis-bouton:hover{background:#363c47}.vis-bouton:disabled{opacity:.6;cursor:default}
+.vis-corps{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.vis-charge{color:#9aa3b2;padding:10px}
+.vis-erreur{color:#ffb4a8;padding:10px}
+.vis-vide{color:#9aa3b2;padding:20px;text-align:center}
+.vis-3d{position:relative;flex:1;min-height:320px;background:#23262c;border-radius:10px;overflow:hidden}
+.vis-3d canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.vis-3d model-viewer{width:100%;height:100%;min-height:320px;background:#23262c;--poster-color:transparent}
+.vis-par-dessus{position:absolute;inset:auto 0 0 0;z-index:2;background:#000a;color:#fff;text-align:center;padding:8px}
+.vis-par-dessus[hidden]{display:none}
+.vis-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.vis-ctl[hidden]{display:none}
+.vis-ctl select{background:#2c313a;color:#e8eaee;border:1px solid #444b57;border-radius:8px;padding:6px;font:inherit;max-width:100%}
+.vis-image{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#2a2e35 0 25%,#23262c 0 50%) 0 0/20px 20px;border-radius:10px;overflow:auto}
+.vis-image img{max-width:100%;max-height:70vh;object-fit:contain}
+.vis-son,.vis-autre{text-align:center;padding:20px}
+.vis-son audio{width:min(520px,100%)}
+.vis-gros{font-size:56px}
+.vis-video{width:100%;max-height:70vh;border-radius:10px;background:#000}
+.vis-texte{flex:1;margin:0;white-space:pre-wrap;word-break:break-word;background:#1b1e23;border-radius:10px;padding:12px;overflow:auto;max-height:70vh;font:13px/1.45 Consolas,Menlo,monospace;tab-size:2}
+.vis-liste{list-style:none;margin:0;padding:0;overflow:auto}
+.vis-ligne{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;color:inherit;font:inherit;padding:6px 8px;cursor:pointer}
+.vis-ligne:hover{background:#2c313a}.vis-ligne.actif{background:#2f4a6b}
+.vis-ligne .vis-nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vis-ligne small{color:#9aa3b2}
+.vis-gris{opacity:.55}
+.vis-zip{display:flex;flex-direction:column;gap:8px}
+.vis-zip>.vis-liste{max-height:30vh;background:#1b1e23;border-radius:10px;padding:4px}
+.vis-sous{display:flex;flex-direction:column;gap:8px}
+.vis-sous .vis-3d{min-height:300px}
+.vis-parcours{height:100%}
+.vis-barre{display:flex;gap:6px}
+.vis-chemin{flex:1;min-width:0;background:#1b1e23;color:#e8eaee;border:1px solid #444b57;border-radius:8px;padding:6px 10px;font:inherit}
+.vis-deux{flex:1;min-height:0;display:flex;gap:10px}
+.vis-gauche{flex:0 0 min(34%,320px);background:#1b1e23;border-radius:10px;padding:4px}
+.vis-droite{flex:1;min-width:0;display:flex;flex-direction:column;overflow:auto}
+@media (max-width:700px){.vis-deux{flex-direction:column}.vis-gauche{flex:0 0 auto;max-height:35vh}}/* Essayer un modèle (25 nov. 2026) : la vue prend le clavier quand on pilote */
+.vis-essai{cursor:pointer;outline:none}
+.vis-essai.vis-pilote{cursor:default;box-shadow:0 0 0 2px #4ade80 inset}

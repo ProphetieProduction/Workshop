@@ -1,0 +1,418 @@
+{
+  "recipe": "assembly",
+  "designer": "sony",
+  "title": "Table de tri rabattable",
+  "catalog": {
+    "name": "Table de tri rabattable",
+    "category": "Furniture"
+  },
+  "target_cm": [
+    120,
+    17,
+    67
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Plateau",
+      "pivot_cm": [
+        0,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "angle": 90
+    },
+    {
+      "name": "Supports",
+      "pivot_cm": [
+        0,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "angle": 90
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Plinth",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -8.5,
+        8.5,
+        0,
+        3.9
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "BackPlate",
+      "shape": "box",
+      "bounds": [
+        -56.4,
+        56.4,
+        6.8,
+        8.3,
+        3.5,
+        66.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PostL",
+      "shape": "box",
+      "bounds": [
+        -60,
+        -56.2,
+        2.2,
+        8.5,
+        3.9,
+        67
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "PostR",
+      "shape": "box",
+      "bounds": [
+        56.2,
+        60,
+        2.2,
+        8.5,
+        3.9,
+        67
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "TopRail",
+      "shape": "box",
+      "bounds": [
+        -56.4,
+        56.4,
+        2.4,
+        8.3,
+        64.8,
+        66.8
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "Anchor-46_12",
+      "shape": "cylinder",
+      "center": [
+        -46,
+        6.6,
+        12
+      ],
+      "axis": "Y",
+      "r": 1.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "Anchor-46_58",
+      "shape": "cylinder",
+      "center": [
+        -46,
+        6.6,
+        58
+      ],
+      "axis": "Y",
+      "r": 1.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "Anchor46_12",
+      "shape": "cylinder",
+      "center": [
+        46,
+        6.6,
+        12
+      ],
+      "axis": "Y",
+      "r": 1.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "Anchor46_58",
+      "shape": "cylinder",
+      "center": [
+        46,
+        6.6,
+        58
+      ],
+      "axis": "Y",
+      "r": 1.3,
+      "length": 0.7,
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "HingeLedge",
+      "shape": "box",
+      "bounds": [
+        -56.2,
+        56.2,
+        3.6,
+        6.6,
+        3.6,
+        6.4
+      ],
+      "finish": "graphite",
+      "bevel": 0.15
+    },
+    {
+      "name": "HingeCheekL",
+      "shape": "box",
+      "bounds": [
+        -59.8,
+        -56,
+        -3.4,
+        -1.8,
+        3.6,
+        6.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "HingeCheekR",
+      "shape": "box",
+      "bounds": [
+        56,
+        59.8,
+        -3.4,
+        -1.8,
+        3.6,
+        6.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "HingePin",
+      "shape": "cylinder",
+      "center": [
+        0,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "r": 1.2,
+      "length": 119.6,
+      "finish": "steel"
+    },
+    {
+      "name": "ArmL",
+      "shape": "box",
+      "bounds": [
+        -59.6,
+        -55.6,
+        -6.6,
+        -4.1,
+        5,
+        66
+      ],
+      "finish": "steel",
+      "bevel": 0.15,
+      "joint": "Supports"
+    },
+    {
+      "name": "ArmPadL",
+      "shape": "box",
+      "bounds": [
+        -59.6,
+        -55.6,
+        -6.2,
+        -4.15,
+        62.6,
+        66
+      ],
+      "finish": "rubber",
+      "bevel": 0.08,
+      "joint": "Supports"
+    },
+    {
+      "name": "ArmKnuckleL",
+      "shape": "cylinder",
+      "center": [
+        -57.6,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "r": 1.7,
+      "length": 4,
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Supports"
+    },
+    {
+      "name": "ArmR",
+      "shape": "box",
+      "bounds": [
+        55.6,
+        59.6,
+        -6.6,
+        -4.1,
+        5,
+        66
+      ],
+      "finish": "steel",
+      "bevel": 0.15,
+      "joint": "Supports"
+    },
+    {
+      "name": "ArmPadR",
+      "shape": "box",
+      "bounds": [
+        55.6,
+        59.6,
+        -6.2,
+        -4.15,
+        62.6,
+        66
+      ],
+      "finish": "rubber",
+      "bevel": 0.08,
+      "joint": "Supports"
+    },
+    {
+      "name": "ArmKnuckleR",
+      "shape": "cylinder",
+      "center": [
+        57.6,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "r": 1.7,
+      "length": 4,
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Supports"
+    },
+    {
+      "name": "Top",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -4.2,
+        -1,
+        5,
+        67
+      ],
+      "finish": "enamel",
+      "bevel": 0.3,
+      "joint": "Plateau"
+    },
+    {
+      "name": "TopKnuckle",
+      "shape": "cylinder",
+      "center": [
+        0,
+        -2.6,
+        5
+      ],
+      "axis": "X",
+      "r": 1.65,
+      "length": 14,
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Plateau"
+    },
+    {
+      "name": "Handle",
+      "shape": "box",
+      "bounds": [
+        -9,
+        9,
+        -6,
+        -4.2,
+        59.5,
+        62.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.2,
+      "joint": "Plateau"
+    },
+    {
+      "name": "LaneRibA",
+      "shape": "box",
+      "bounds": [
+        -20.6,
+        -19.4,
+        -1,
+        0.1,
+        8,
+        64
+      ],
+      "finish": "graphite",
+      "bevel": 0.08,
+      "joint": "Plateau"
+    },
+    {
+      "name": "LaneRibB",
+      "shape": "box",
+      "bounds": [
+        19.4,
+        20.6,
+        -1,
+        0.1,
+        8,
+        64
+      ],
+      "finish": "graphite",
+      "bevel": 0.08,
+      "joint": "Plateau"
+    },
+    {
+      "name": "BackStop",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        -1,
+        0.2,
+        62.6,
+        64.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.08,
+      "joint": "Plateau"
+    },
+    {
+      "name": "ArmBrace",
+      "shape": "box",
+      "bounds": [
+        -59.6,
+        59.6,
+        -8.2,
+        -6.4,
+        63.4,
+        66
+      ],
+      "finish": "steel",
+      "bevel": 0.12,
+      "joint": "Supports"
+    }
+  ]
+}

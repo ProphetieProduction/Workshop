@@ -1,0 +1,424 @@
+{
+  "recipe": "assembly",
+  "designer": "mobilier",
+  "target_cm": [
+    180,
+    95,
+    48
+  ],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "WallRail",
+      "shape": "box",
+      "bounds": [
+        -88.4,
+        88.4,
+        42.15,
+        47.5,
+        39.6,
+        48
+      ],
+      "finish": "graphite",
+      "bevel": 0.7
+    },
+    {
+      "name": "Canopy",
+      "shape": "obox",
+      "half": [
+        90.0,
+        42.55,
+        1.25
+      ],
+      "center": [
+        0.0,
+        4.1663,
+        34.8434
+      ],
+      "axis": "X",
+      "angle": 14.0,
+      "finish": "enamel",
+      "bevel": 0.35
+    },
+    {
+      "name": "Soffit",
+      "shape": "obox",
+      "half": [
+        88.05,
+        38.2,
+        0.9
+      ],
+      "center": [
+        0.0,
+        4.5292,
+        33.3879
+      ],
+      "axis": "X",
+      "angle": 14.0,
+      "finish": "ivory",
+      "bevel": 0.22
+    },
+    {
+      "name": "FootPlate_0",
+      "shape": "box",
+      "bounds": [
+        -82.35,
+        -69.65,
+        43.05,
+        47.5,
+        0,
+        7.15
+      ],
+      "finish": "graphite",
+      "bevel": 0.45
+    },
+    {
+      "name": "BracketLeg_0",
+      "shape": "box",
+      "bounds": [
+        -79.7,
+        -72.3,
+        37.6,
+        46.15,
+        0.0,
+        43.1668
+      ],
+      "finish": "steel",
+      "bevel": 0.28
+    },
+    {
+      "name": "BracketArm_0",
+      "shape": "obox",
+      "half": [
+        2.7,
+        28.2,
+        1.45
+      ],
+      "center": [
+        -76.0,
+        15.0315,
+        34.2544
+      ],
+      "axis": "X",
+      "angle": 14.0,
+      "finish": "steel",
+      "bevel": 0.14
+    },
+    {
+      "name": "BracketWeb_0",
+      "shape": "obox",
+      "half": [
+        2.15,
+        25.6618,
+        1.35
+      ],
+      "center": [
+        -76.0,
+        15.7353,
+        21.4209
+      ],
+      "axis": "X",
+      "angle": -17.2783,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Bolt_f00",
+      "shape": "cylinder",
+      "center": [
+        -81.05,
+        42.55,
+        3.5
+      ],
+      "r": 0.85,
+      "length": 2.3,
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_f01",
+      "shape": "cylinder",
+      "center": [
+        -70.95,
+        42.55,
+        3.5
+      ],
+      "r": 0.85,
+      "length": 2.3,
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_l00",
+      "shape": "cylinder",
+      "center": [
+        -76.0,
+        37.05,
+        16.5
+      ],
+      "r": 1.05,
+      "length": 2.6,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_l01",
+      "shape": "cylinder",
+      "center": [
+        -76.0,
+        37.05,
+        30.5
+      ],
+      "r": 1.05,
+      "length": 2.6,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "FootPlate_1",
+      "shape": "box",
+      "bounds": [
+        69.65,
+        82.35,
+        43.05,
+        47.5,
+        0,
+        7.15
+      ],
+      "finish": "graphite",
+      "bevel": 0.45
+    },
+    {
+      "name": "BracketLeg_1",
+      "shape": "box",
+      "bounds": [
+        72.3,
+        79.7,
+        37.6,
+        46.15,
+        0.0,
+        43.1668
+      ],
+      "finish": "steel",
+      "bevel": 0.28
+    },
+    {
+      "name": "BracketArm_1",
+      "shape": "obox",
+      "half": [
+        2.7,
+        28.2,
+        1.45
+      ],
+      "center": [
+        76.0,
+        15.0315,
+        34.2544
+      ],
+      "axis": "X",
+      "angle": 14.0,
+      "finish": "steel",
+      "bevel": 0.14
+    },
+    {
+      "name": "BracketWeb_1",
+      "shape": "obox",
+      "half": [
+        2.15,
+        25.6618,
+        1.35
+      ],
+      "center": [
+        76.0,
+        15.7353,
+        21.4209
+      ],
+      "axis": "X",
+      "angle": -17.2783,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Bolt_f10",
+      "shape": "cylinder",
+      "center": [
+        70.95,
+        42.55,
+        3.5
+      ],
+      "r": 0.85,
+      "length": 2.3,
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_f11",
+      "shape": "cylinder",
+      "center": [
+        81.05,
+        42.55,
+        3.5
+      ],
+      "r": 0.85,
+      "length": 2.3,
+      "axis": "Y",
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_l10",
+      "shape": "cylinder",
+      "center": [
+        76.0,
+        37.05,
+        16.5
+      ],
+      "r": 1.05,
+      "length": 2.6,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Bolt_l11",
+      "shape": "cylinder",
+      "center": [
+        76.0,
+        37.05,
+        30.5
+      ],
+      "r": 1.05,
+      "length": 2.6,
+      "axis": "Y",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "GutterBed",
+      "shape": "box",
+      "bounds": [
+        -87.4,
+        87.4,
+        -46.75,
+        -33.2174,
+        21.55,
+        24.45
+      ],
+      "finish": "graphite",
+      "bevel": 0.16
+    },
+    {
+      "name": "GutterLip",
+      "shape": "box",
+      "bounds": [
+        -86.6,
+        86.6,
+        -47.22,
+        -45.15,
+        21.55,
+        27.1124
+      ],
+      "finish": "graphite",
+      "bevel": 0.16
+    },
+    {
+      "name": "GutterLiner",
+      "shape": "box",
+      "bounds": [
+        -83.2,
+        83.2,
+        -45.35,
+        -35.6674,
+        23.15,
+        24.2
+      ],
+      "finish": "ivory",
+      "bevel": 0.08
+    },
+    {
+      "name": "GutterCheek_0",
+      "shape": "box",
+      "bounds": [
+        -89.35,
+        -84.15,
+        -47.5,
+        -33.0674,
+        21.35,
+        27.4624
+      ],
+      "finish": "graphite",
+      "bevel": 0.12,
+      "pockets": [
+        [
+          -92,
+          -82,
+          -46.15,
+          -33.7674,
+          23.85,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "GutterCheek_1",
+      "shape": "box",
+      "bounds": [
+        84.15,
+        89.35,
+        -47.5,
+        -33.0674,
+        21.35,
+        27.4624
+      ],
+      "finish": "graphite",
+      "bevel": 0.12,
+      "pockets": [
+        [
+          82,
+          92,
+          -46.15,
+          -33.7674,
+          23.85,
+          30
+        ]
+      ]
+    },
+    {
+      "name": "Downspout",
+      "shape": "box",
+      "bounds": [
+        -90,
+        -83.15,
+        -46.05,
+        -41.7,
+        11.6,
+        23.05
+      ],
+      "finish": "steel",
+      "bevel": 0.18
+    },
+    {
+      "name": "SpoutCollar",
+      "shape": "box",
+      "bounds": [
+        -89.4,
+        -82.35,
+        -46.45,
+        -41.15,
+        20.35,
+        23.55
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    }
+  ]
+}

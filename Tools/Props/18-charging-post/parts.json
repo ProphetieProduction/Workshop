@@ -1,0 +1,404 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [52, 45, 143],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Foot",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-26, 26, -18, 18, 0, 4.9],
+      "bevel": 1.83
+    },
+    {
+      "name": "Pedestal",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-21, 21, -13, 13, 4, 8.4],
+      "bevel": 1.4
+    },
+    {
+      "name": "StudLF",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-22.3, -13.8, 5],
+      "r": 1.28,
+      "length": 1.37,
+      "bevel": 0.2
+    },
+    {
+      "name": "StudLB",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-22.3, 13.8, 5],
+      "r": 1.28,
+      "length": 1.37,
+      "bevel": 0.2
+    },
+    {
+      "name": "StudRF",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [22.3, -13.8, 5],
+      "r": 1.28,
+      "length": 1.37,
+      "bevel": 0.2
+    },
+    {
+      "name": "StudRB",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [22.3, 13.8, 5],
+      "r": 1.28,
+      "length": 1.37,
+      "bevel": 0.2
+    },
+    {
+      "name": "Column",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-14.8, 14.8, -8, 8, 7.5, 97.4],
+      "bevel": 2.72
+    },
+    {
+      "name": "RearAccess",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-11.3, 11.3, 7.7, 8.73, 14, 82],
+      "bevel": 0.43
+    },
+    {
+      "name": "PortInlay",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-15.38, -14.22, -3.4, 3.4, 12.6, 84.7],
+      "bevel": 0.39
+    },
+    {
+      "name": "StarboardInlay",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [14.22, 15.38, -3.4, 3.4, 12.6, 84.7],
+      "bevel": 0.39
+    },
+    {
+      "name": "Neck",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-19.5, 19.5, -10.5, 10.5, 85, 91.3],
+      "bevel": 2
+    },
+    {
+      "name": "Head",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-21, 21, -11, 11, 87, 143],
+      "bevel": 5.67
+    },
+    {
+      "name": "Fascia",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-16.5, 16.5, -12.75, -9.9, 112, 137],
+      "bevel": 1.27
+    },
+    {
+      "name": "Glass",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-14.2, 14.2, -13.28, -12, 117, 134],
+      "bevel": 0.54
+    },
+    {
+      "name": "ChargeTrack",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-9.8, 9.8, -13.48, -13.05, 121, 122.6],
+      "bevel": 0.15
+    },
+    {
+      "name": "ChargeLevel",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-9.5, 2.7, -13.72, -13.45, 121.1, 122.5],
+      "bevel": 0.08
+    },
+    {
+      "name": "Level0",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-6, -3.9, -13.62, -13.07, 125.4, 130.6],
+      "bevel": 0.21
+    },
+    {
+      "name": "Level1",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-2.75, -0.65, -13.62, -13.07, 125.4, 130.6],
+      "bevel": 0.21
+    },
+    {
+      "name": "Level2",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [0.5, 2.6, -13.62, -13.07, 125.4, 130.6],
+      "bevel": 0.21
+    },
+    {
+      "name": "Level3",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [3.75, 5.85, -13.62, -13.07, 125.4, 130.6],
+      "bevel": 0.21
+    },
+    {
+      "name": "Status",
+      "shape": "box",
+      "finish": "signal",
+      "bounds": [-5.3, 5.3, -12.99, -12.4, 113.42, 114.74],
+      "bevel": 0.21
+    },
+    {
+      "name": "StopSeat",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-10.6, -11.55, 103.4],
+      "r": 4.1,
+      "length": 2,
+      "bevel": 0.35
+    },
+    {
+      "name": "Stop",
+      "shape": "cylinder",
+      "finish": "signal",
+      "axis": "Y",
+      "center": [-10.6, -13.34, 103.4],
+      "r": 2.78,
+      "length": 2.3,
+      "bevel": 0.35
+    },
+    {
+      "name": "CablePlate",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-15.6, -6.6, -15.3, -9.8, 91.3, 96.5],
+      "bevel": 1.04
+    },
+    {
+      "name": "StrainRelief",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Z",
+      "center": [-11, -13.5, 90.6],
+      "r": 1.61,
+      "length": 4.6,
+      "bevel": 0.24
+    },
+    {
+      "name": "Holster",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [10, -11.5, 101.35],
+      "r": 6.82,
+      "length": 2.7,
+      "bevel": 0.64
+    },
+    {
+      "name": "Ring",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [10, -13, 101.35],
+      "r": 5.46,
+      "length": 2.1,
+      "bevel": 0.31
+    },
+    {
+      "name": "Plug",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [10, -17.2, 101.35],
+      "r": 4.67,
+      "length": 7.8,
+      "bevel": 0.7
+    },
+    {
+      "name": "Release",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Y",
+      "center": [10, -21.3, 101.35],
+      "r": 4.4,
+      "length": 2.25,
+      "bevel": 0.53
+    },
+    {
+      "name": "Grip",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [6.9, 13.1, -27, -19.8, 88, 104.5],
+      "bevel": 2.25
+    },
+    {
+      "name": "Thumb",
+      "shape": "box",
+      "finish": "signal",
+      "bounds": [8, 12, -25.9, -21.25, 104.07, 105.39],
+      "bevel": 0.54
+    },
+    {
+      "name": "Boot",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Z",
+      "center": [10, -23, 87.55],
+      "r": 2.32,
+      "length": 5.4,
+      "bevel": 0.47
+    },
+    {
+      "name": "Spool",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [0, -14.5, 69],
+      "r": 10.4,
+      "length": 14.5,
+      "bevel": 0.44
+    },
+    {
+      "name": "Retainer",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [0, -21.33, 69],
+      "r": 12.54,
+      "length": 2.22,
+      "bevel": 0.45
+    },
+    {
+      "name": "Cap",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [0, -22.6, 69],
+      "r": 7.55,
+      "length": 1.8,
+      "bevel": 0.45
+    },
+    {
+      "name": "Lead",
+      "shape": "tube",
+      "finish": "rubber",
+      "points": [
+        [-11, -13.5, 89.65],
+        [-11.35, -13.5, 86.35],
+        [-13, -13.5, 82.3],
+        [-15.6, -13.5, 78.2],
+        [-17.1, -13.5, 72.7],
+        [-17.7, -13.5, 64.2],
+        [-17.7, -13.5, 37],
+        [-17.3599, -13.5437, 33.5469],
+        [-16.3527, -13.5875, 30.2265],
+        [-14.717, -13.6312, 27.1664],
+        [-12.5158, -13.675, 24.4842],
+        [-9.8336, -13.7188, 22.283],
+        [-6.7735, -13.7625, 20.6473],
+        [-3.4531, -13.8063, 19.6401],
+        [0, -13.85, 19.3],
+        [3.4531, -13.8937, 19.6401],
+        [6.7735, -13.9375, 20.6473],
+        [9.8336, -13.9812, 22.283],
+        [12.5158, -14.025, 24.4842],
+        [14.717, -14.0687, 27.1664],
+        [16.3527, -14.1125, 30.2265],
+        [17.3599, -14.1563, 33.5469],
+        [17.7, -14.2, 37],
+        [17.7, -14.2, 48.8],
+        [17.2, -14.2, 54.7],
+        [15.7, -14.2, 60.1],
+        [13.25, -14.2, 66],
+        [11.3136, -14.2, 71.8208],
+        [10.6207, -14.3219, 73.8122],
+        [9.5804, -14.4437, 75.6462],
+        [8.2269, -14.5656, 77.2628],
+        [6.6043, -14.6875, 78.6093],
+        [4.7658, -14.8094, 79.6416],
+        [2.7714, -14.9312, 80.3258],
+        [0.6864, -15.0531, 80.6398],
+        [-1.421, -15.175, 80.5731],
+        [-3.482, -15.2969, 80.128],
+        [-5.4291, -15.4187, 79.319],
+        [-7.1986, -15.5406, 78.1725],
+        [-8.7328, -15.6625, 76.7261],
+        [-9.9814, -15.7844, 75.0271],
+        [-10.9037, -15.9062, 73.131],
+        [-11.4694, -16.0281, 71.0998],
+        [-11.66, -16.15, 69],
+        [-12.5, -18.5, 36],
+        [-12.2598, -18.75, 33.5614],
+        [-11.5485, -19, 31.2165],
+        [-10.3934, -19.25, 29.0554],
+        [-8.8388, -19.5, 27.1612],
+        [-6.9446, -19.75, 25.6066],
+        [-4.7835, -20, 24.4515],
+        [-2.4386, -20.25, 23.7402],
+        [0, -20.5, 23.5],
+        [2.4386, -20.75, 23.7402],
+        [4.7835, -21, 24.4515],
+        [6.9446, -21.25, 25.6066],
+        [8.8388, -21.5, 27.1612],
+        [10.3934, -21.75, 29.0554],
+        [11.5485, -22, 31.2165],
+        [12.2598, -22.25, 33.5614],
+        [12.5, -22.5, 36],
+        [12.45, -23, 49.65],
+        [12.2, -23.85, 58.5],
+        [10.85, -24, 66],
+        [10.25, -23.72, 74],
+        [10, -23, 86.3]
+      ],
+      "r": 1.26
+    },
+    {
+      "name": "Vent0",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-11.5, 11.5, 10.83, 11.65, 112, 113.8],
+      "bevel": 0.33
+    },
+    {
+      "name": "Vent1",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-11.5, 11.5, 10.83, 11.65, 116, 117.8],
+      "bevel": 0.33
+    },
+    {
+      "name": "Vent2",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-11.5, 11.5, 10.83, 11.65, 120, 121.8],
+      "bevel": 0.33
+    },
+    {
+      "name": "Vent3",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-11.5, 11.5, 10.83, 11.65, 124, 125.8],
+      "bevel": 0.33
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "Grok Engine",
+	"Description": "Perfect Motion — outil Unreal de validation (motions, s'habiller, entrer en voiture). Pas le jeu Prophetie.",
+	"Modules": [
+		{
+			"Name": "PerfectMotion",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	],
+	"AdditionalPluginDirectories": [
+		"../Garage/Plugins"
+	],
+	"Plugins": [
+		{ "Name": "GrokGarage", "Enabled": true },
+		{ "Name": "MetaHumanCharacter", "Enabled": true },
+		{ "Name": "PythonScriptPlugin", "Enabled": true },
+		{ "Name": "EditorScriptingUtilities", "Enabled": true },
+		{ "Name": "ControlRig", "Enabled": true },
+		{ "Name": "FullBodyIK", "Enabled": true }
+	]
+}

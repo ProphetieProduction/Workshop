@@ -1,0 +1,956 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/langue/langue.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="voiceforge.v2.titrePage">Voice Forge</title>
+<style>
+:root{--fond:#0d0e13;--pan:#171821;--pan2:#20222c;--bord:#2d303c;--txt:#f3efe8;--dim:#9b98a6;--neon:#ff3d6e;--neon2:#ff8fab;--cyan:#38d9e8;--or:#ffc24d;--ok:#5fd38d}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:radial-gradient(1300px 650px at 50% -15%,#2c1222,var(--fond));color:var(--txt);font:16px/1.4 "Segoe UI",system-ui,sans-serif}
+button{font:inherit;color:var(--txt);cursor:pointer;border:0;background:none}
+/* barre du haut */
+.haut{display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:1px solid var(--bord);background:#12131acc;position:sticky;top:0;z-index:5}
+.logo{font-weight:800;font-size:20px;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.modes{display:flex;gap:6px;background:var(--pan);padding:4px;border-radius:14px}
+.mode{padding:8px 18px;border-radius:11px;font-weight:700;color:var(--dim)}.mode.actif{background:var(--neon);color:#fff;box-shadow:0 4px 16px #ff3d6e55}
+.mesvoix{margin-left:auto;display:flex;align-items:center;gap:8px;min-width:0}
+.mesvoix .titre{color:var(--dim);font-size:13px;white-space:nowrap}
+.bande{display:flex;gap:6px;overflow-x:auto;max-width:46vw;padding:2px}
+.mini{flex:none;border-radius:50%;outline:2px solid transparent;transition:transform .12s}.mini:hover{transform:scale(1.08)}.mini.choisie{outline-color:var(--neon)}
+.mini.nouvelle{animation:luire 2.4s ease-out}@keyframes luire{0%{box-shadow:0 0 24px 6px var(--or)}100%{box-shadow:none}}
+/* écrans */
+.ecran{display:none;max-width:1180px;margin:0 auto;padding:26px 20px 60px}.ecran.actif{display:block}
+.grand{font-size:30px;font-weight:800;margin:0 0 18px;text-align:center}
+.rangee{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.gros{width:132px;padding:14px 8px;border-radius:18px;background:var(--pan);border:2px solid var(--bord);text-align:center;transition:transform .12s}
+.gros:hover{transform:translateY(-3px)}.gros.actif{border-color:var(--neon);background:#2a1520;box-shadow:0 0 0 1px var(--neon) inset}
+.gros .ic{font-size:40px;display:block}.gros .l{font-weight:700;margin-top:4px}
+.puces{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.puce{padding:8px 15px;border-radius:22px;background:var(--pan);border:1px solid var(--bord);font-size:15px}.puce.actif{background:var(--neon);border-color:var(--neon);color:#fff;font-weight:700}
+.etiq{text-align:center;color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:2px;margin:6px 0 8px}
+.libre{display:flex;justify-content:center;gap:10px;margin:6px 0 4px}
+.libre input{width:min(560px,90%);font:inherit;color:var(--txt);background:var(--pan);border:1px solid var(--bord);border-radius:12px;padding:10px 14px}
+.drapeaux{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.drapeau{line-height:0;padding:6px;border-radius:12px;border:2px solid transparent;opacity:.5}.drapeau.actif{border-color:var(--neon);opacity:1}
+.cta{display:block;margin:18px auto 0;padding:16px 46px;font-size:22px;font-weight:900;letter-spacing:1px;border-radius:18px;color:#fff;background:linear-gradient(180deg,#ff5a85,#e0244f);box-shadow:0 8px 28px #ff3d6e55}
+.cta:hover{filter:brightness(1.1)}.cta:disabled{opacity:.5;cursor:default}
+.auditions{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.audition{background:var(--pan);border:1px solid var(--bord);border-radius:20px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:250px;justify-content:center}
+.audition.prete{border-color:#3a3d4b}.audition .attente{color:var(--dim);font-size:14px;text-align:center}
+.tourne{width:36px;height:36px;border-radius:50%;border:4px solid #3a2a33;border-top-color:var(--neon);animation:tourne 1s linear infinite}@keyframes tourne{to{transform:rotate(360deg)}}
+.lecteur{width:54px;height:54px;border-radius:50%;background:var(--neon);color:#fff;font-size:20px;display:grid;place-items:center}.lecteur.joue{background:var(--cyan);color:#0b1b1d}
+.prendre{padding:9px 16px;border-radius:12px;background:var(--pan2);border:1px solid var(--bord);font-weight:700}.prendre:hover{border-color:var(--or);color:var(--or)}
+/* studio */
+.studio{display:grid;grid-template-columns:300px 1fr;gap:26px;align-items:start}
+.vedette{background:var(--pan);border:1px solid var(--bord);border-radius:24px;padding:22px;text-align:center}
+.vedette .n{font-size:22px;font-weight:800;margin-top:10px}.vedette .d{color:var(--dim);font-size:13px;margin-top:4px}
+.scene{display:flex;flex-direction:column;align-items:center}
+.micro{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff7a9c,#d81b4a 70%);box-shadow:0 12px 40px #ff3d6e66;display:grid;place-items:center;position:relative;touch-action:none;user-select:none}
+.micro svg{width:86px;height:86px;fill:#fff}
+.micro.enregistre{animation:onde 1s ease-out infinite}@keyframes onde{0%{box-shadow:0 0 0 0 #ff3d6eaa}100%{box-shadow:0 0 0 46px #ff3d6e00}}
+.micro.occupe{filter:grayscale(.6);opacity:.7}
+.sous{color:var(--dim);font-size:14px;margin-top:12px;min-height:20px;text-align:center}
+.ecrire{display:flex;gap:10px;width:min(640px,100%);margin-top:22px}
+.ecrire input{flex:1;font:inherit;color:var(--txt);background:var(--pan);border:1px solid var(--bord);border-radius:14px;padding:12px 14px}
+.ecrire button{padding:0 18px;border-radius:14px;background:var(--pan2);border:1px solid var(--bord);font-weight:700}
+.emotion{display:flex;align-items:center;gap:10px;width:min(640px,100%);margin-top:10px;color:var(--dim);font-size:22px}
+.emotion input{flex:1;accent-color:var(--neon)}
+.effets{display:flex;gap:10px;margin-top:20px}
+.effet{width:56px;height:56px;border-radius:50%;background:var(--pan);border:2px solid var(--bord);font-size:24px;display:grid;place-items:center}.effet.actif{border-color:var(--neon);background:#2a1520}
+.prises{width:min(640px,100%);margin-top:24px;display:flex;flex-direction:column;gap:8px}
+.prise{display:flex;align-items:center;gap:12px;background:var(--pan);border:1px solid var(--bord);border-radius:14px;padding:8px 12px}
+.prise .lecteur{width:42px;height:42px;font-size:15px}.prise .t{flex:1;color:var(--dim);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prise .etoile{font-size:22px;opacity:.35}.prise.gardee .etoile{opacity:1}.prise.gardee{border-color:var(--or)}
+.ranger{margin-top:22px;padding:13px 30px;border-radius:16px;font-weight:800;font-size:17px;color:#1d1505;background:linear-gradient(180deg,#ffd06b,#e9a520)}
+.ranger:disabled{opacity:.4;cursor:default}
+.vide{color:var(--dim);text-align:center;padding:50px 10px;font-size:18px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:9}.modal.vu{display:grid}
+.boite{background:var(--pan);border:1px solid var(--bord);border-radius:20px;padding:24px;width:min(440px,92vw)}
+.boite input{width:100%;font:inherit;font-size:20px;color:var(--txt);background:var(--pan2);border:1px solid var(--bord);border-radius:12px;padding:12px;margin:10px 0 16px}
+.boite .ok{width:100%;padding:12px;border-radius:12px;font-weight:800;color:#1d1505;background:linear-gradient(180deg,#ffd06b,#e9a520)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#262834;border:1px solid var(--bord);padding:10px 18px;border-radius:12px;display:none;z-index:10}
+/* voix des personnages */
+.persos{display:grid;grid-template-columns:250px 1fr;gap:22px;align-items:start}
+.liste{background:var(--pan);border:1px solid var(--bord);border-radius:20px;padding:10px;display:flex;flex-direction:column;gap:6px;max-height:78vh;overflow-y:auto}
+.perso{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;text-align:left;border:2px solid transparent}.perso:hover{background:var(--pan2)}
+.perso.actif{border-color:var(--neon);background:#2a1520}.perso .pn{font-weight:700}.perso .pv{font-size:12px;color:var(--dim)}.perso .pv.sans{color:var(--or)}
+.modeles .vide{grid-column:1/-1}
+.liste .vide{font-size:14px;padding:18px 8px;text-align:left;line-height:1.5;word-break:break-word}
+.ecrit{font-size:13px;color:var(--dim);width:min(640px,100%);text-align:center;line-height:1.5;word-break:break-word}.ecrit .non{color:var(--or)}
+.modeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.vm{background:var(--pan);border:2px solid var(--bord);border-radius:18px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;position:relative}
+.vm:hover{border-color:#4a4d5c}.vm.actif{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon) inset;background:#2a1520}
+.vm .vn{font-weight:800;font-size:15px;text-align:center}.vm .vd{font-size:12px;color:var(--dim);text-align:center}.vm .lecteur{width:40px;height:40px;font-size:14px}
+.vm .badge{position:absolute;top:8px;right:8px;font-size:11px;padding:2px 7px;border-radius:9px;background:#1f3a2a;color:var(--ok)}.vm .badge.essai{background:#3a2f1a;color:var(--or)}
+.reglage{background:var(--pan);border:1px solid var(--bord);border-radius:20px;padding:18px;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.reglage .titreR{font-size:20px;font-weight:800}
+.curseur{display:flex;align-items:center;gap:12px;width:min(640px,100%)}.curseur .ic{font-size:22px;width:30px;text-align:center}.curseur input{flex:1;accent-color:var(--neon)}
+.curseur .val{width:120px;white-space:nowrap;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.reglage .ecrire{margin-top:4px}.reglage .effets{margin-top:0}.reglage .ranger{margin-top:6px}
+.jeu{width:min(640px,100%);font:inherit;color:var(--txt);background:var(--pan2);border:1px solid var(--bord);border-radius:14px;padding:10px 14px;resize:vertical;min-height:46px}
+.note{font-size:13px;color:var(--dim);width:min(640px,100%)}
+.etatP{font-size:14px;color:var(--dim);min-height:20px}.etatP.modifie{color:var(--or)}.etatP.ok{color:var(--ok)}
+/* explorateur de voix */
+#voix.ecran{max-width:1600px}
+.expl{display:grid;grid-template-columns:270px minmax(0,1fr) 400px;gap:18px;align-items:start}
+.panneau{background:var(--pan);border:1px solid var(--bord);border-radius:18px;padding:12px}
+.champ{width:100%;font:inherit;font-size:14px;color:var(--txt);background:var(--pan2);border:1px solid var(--bord);border-radius:10px;padding:8px 10px}
+select.champ{cursor:pointer}
+.arbre{margin-top:10px;max-height:70vh;overflow:auto;font-size:14px}
+.arbre .n{display:flex;align-items:center;gap:4px;padding:3px 6px;border-radius:8px;cursor:pointer;white-space:nowrap}.arbre .n:hover{background:var(--pan2)}
+.arbre .n.sel{background:#2a1520;color:var(--neon2);font-weight:700}.arbre .fl{width:16px;text-align:center;color:var(--dim);flex:none}
+.arbre .enf{margin-left:14px}
+.barreV{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.barreV .champ{width:auto;flex:1;min-width:160px}.barreV select.champ{flex:none}
+.compte{color:var(--dim);font-size:13px;white-space:nowrap}
+.ici{color:var(--dim);font-size:12px;margin-bottom:8px;word-break:break-all}
+.tab{width:100%;border-collapse:collapse;font-size:14px}.tab th{text-align:left;color:var(--dim);font-weight:600;font-size:12px;padding:6px;border-bottom:1px solid var(--bord)}
+.tab td{padding:6px;border-bottom:1px solid #22242e;vertical-align:middle}.tab tr.v{cursor:pointer}.tab tr.v:hover td{background:#1c1d27}.tab tr.v.sel td{background:#2a1520}
+.tab .lecteur{width:32px;height:32px;font-size:12px}.tab .ch{color:var(--dim);font-size:12px;word-break:break-all}.tab .nm{font-weight:700}
+.pastille{font-size:11px;padding:2px 7px;border-radius:9px;background:var(--pan2);color:var(--dim);white-space:nowrap}.pastille.approuvee,.pastille.verrouillee{background:#1f3a2a;color:var(--ok)}.pastille.idee{background:#1a2f3a;color:var(--cyan)}
+.fichiers{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;margin:8px 0}
+.fic{display:flex;align-items:center;gap:8px;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid transparent}.fic .lecteur{width:28px;height:28px;font-size:11px;flex:none}
+.fic .t{flex:1;word-break:break-all}.fic .d{color:var(--dim);font-variant-numeric:tabular-nums}.fic.choisi{border-color:var(--or)}
+.fic .prendreF{font-size:12px;color:var(--dim)}.fic .prendreF:hover{color:var(--or)}
+.fiche{max-height:220px;overflow:auto;background:#101118;border:1px solid var(--bord);border-radius:10px;padding:8px;font:12px/1.4 Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:#cfcbd8}
+.titreS{font-weight:800;margin:12px 0 4px;font-size:15px}
+.levier{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0}.levier label{width:92px;color:var(--dim)}.levier input{flex:1;accent-color:var(--neon)}.levier .val{width:70px;text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+#xEffets .effet{width:42px;height:42px;font-size:18px}#xEffets{margin:6px 0;flex-wrap:wrap}
+.actionsX{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.actionsX button{padding:9px 14px;border-radius:12px;font-weight:700;background:var(--pan2);border:1px solid var(--bord)}
+.actionsX .or{color:#1d1505;background:linear-gradient(180deg,#ffd06b,#e9a520);border:0}.actionsX button:disabled{opacity:.45;cursor:default}
+.boite .champ{font-size:15px;margin:4px 0 10px}.boite .etiquette{font-size:13px;color:var(--dim)}.boite .rangee2{display:flex;gap:8px}.boite .rangee2 button{flex:1;padding:12px;border-radius:12px;font-weight:800;background:var(--pan2);border:1px solid var(--bord)}
+/* fabrique des voix modèles */
+#fabrique.ecran{max-width:1600px}
+.fab{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;gap:18px;align-items:start}
+.fv{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;cursor:pointer;font-size:14px}.fv:hover{background:var(--pan2)}.fv.sel{background:#2a1520}
+.fv .id{font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fv .pts{font:12px Consolas,monospace;color:var(--dim);letter-spacing:1px}
+.etapes{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.et{display:flex;align-items:center;gap:10px;background:var(--pan2);border:1px solid var(--bord);border-radius:12px;padding:8px 10px}
+.et .s{width:22px;text-align:center;font-size:16px}.et .n{flex:1}.et .ty{font-size:11px;color:var(--dim)}.et.faite{border-color:#2b5a3d}.et.tourne{border-color:var(--or)}
+.et button,.btnF{padding:6px 12px;border-radius:10px;font-weight:700;background:var(--pan);border:1px solid var(--bord);font-size:13px}.et button:hover,.btnF:hover{border-color:var(--or);color:var(--or)}
+.btnF.or{color:#1d1505;background:linear-gradient(180deg,#ffd06b,#e9a520);border:0}.btnF:disabled,.et button:disabled{opacity:.45;cursor:default}
+.cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.cand{background:var(--pan2);border:2px solid var(--bord);border-radius:12px;padding:8px;font-size:12px;display:flex;flex-direction:column;gap:4px}.cand.ret{border-color:var(--or)}
+.cand .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}.cand .lecteur{width:30px;height:30px;font-size:11px}.cand .rej{color:var(--neon2)}
+.prisesT td.p{text-align:center}.prisesT .lecteur{width:28px;height:28px;font-size:10px}.prisesT .k{display:inline-flex;align-items:center;gap:4px;padding:2px 4px;border-radius:8px;border:1px solid transparent}
+.prisesT .k.ch{border-color:var(--or)}.prisesT .k.rj{opacity:.55}
+.trav{font-size:13px;padding:7px 8px;border-radius:10px;background:var(--pan2);margin-bottom:6px;cursor:pointer}.trav .st{font-weight:700}.trav .st.fini{color:var(--ok)}.trav .st.echec,.trav .st.interrompu{color:var(--neon2)}.trav .st.encours{color:var(--or)}
+#fJournal{max-height:46vh}
+@media (max-width:1250px){.fab{grid-template-columns:260px minmax(0,1fr)}.fab>.panneau:last-child{grid-column:1/-1}}
+@media (max-width:1250px){.expl{grid-template-columns:240px minmax(0,1fr)}.expl>.panneau:last-child{grid-column:1/-1}}
+@media (max-width:980px){.auditions{grid-template-columns:repeat(2,1fr)}.studio,.persos,.expl{grid-template-columns:1fr}}
+/* moteurs et partenaires */
+.btnPart{padding:7px 12px;border-radius:11px;font-weight:700;background:var(--pan);border:1px solid var(--bord);white-space:nowrap}.btnPart:hover{border-color:var(--neon)}
+.motTete{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.motTete .grand{margin:0;text-align:left}
+.mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.mot{background:var(--pan);border:1px solid var(--bord);border-radius:18px;padding:14px}.mot.non{opacity:.72}
+.mot .mn{font-weight:800;font-size:17px}.mot .me{color:var(--dim);font-size:12px}.mot .ms{font-size:14px;margin:8px 0}
+.mot .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.mot .lic{font-size:12px;color:var(--dim);margin-top:6px}
+.pastille.oui{background:#1f3a2a;color:var(--ok)}.pastille.nonI{background:#3a1f25;color:var(--neon2)}.pastille.ligne{background:#1a2f3a;color:var(--cyan)}.pastille.paye{background:#3a2f1a;color:var(--or)}
+.verifs{margin-top:8px;font-size:12px;color:var(--dim)}.verifs summary{cursor:pointer}.verifs div{word-break:break-all;margin-top:3px}.verifs .ko{color:var(--neon2)}
+.parts{display:flex;flex-direction:column;gap:10px;margin:12px 0}.part{background:var(--pan2);border:1px solid var(--bord);border-radius:14px;padding:10px 12px}
+.part .pn{font-weight:800}.part a{color:var(--cyan)}.part .pd{font-size:13px;color:var(--dim);margin-top:3px}.avert{font-size:13px;color:var(--or);font-weight:700}
+.tab .mo{font-size:11px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="haut">
+  <div class="logo">🎙️ <span data-i18n="voiceforge.v2.nom">Voice Forge</span></div>
+  <div class="modes" id="modes">
+    <button class="mode actif" data-m="voix">🗂️ Voix</button>
+    <button class="mode" data-m="casting" data-i18n="voiceforge.v2.casting">🎭 Casting</button>
+    <button class="mode" data-m="studio" data-i18n="voiceforge.v2.studio">🎙️ Studio</button>
+    <button class="mode" data-m="persos" data-i18n="voiceforge.v2.p.onglet">🗣️ Character voices</button>
+    <button class="mode" data-m="fabrique" title="Fabriquer une voix modèle du Catalogue (standard v02), étape par étape">🧪 Fabrique</button>
+    <button class="mode" data-m="moteurs" title="Les moteurs de voix installés sur cette machine, et qui a fait chaque voix">⚙️ Moteurs</button>
+  </div>
+  <button class="btnPart" id="bPartenaires" title="Services payants où on pourrait acheter ou générer des voix (suggestions)">🤝 Partenaires</button>
+  <div class="mesvoix"><span class="titre" data-i18n="voiceforge.v2.mesVoix">My voices</span><div class="bande" id="bande"></div></div>
+</div>
+
+<!-- VOIX : l'explorateur (lecture seule) ; une voix ouverte se retouche et s'enregistre SOUS un nouveau nom (nouveau dossier) -->
+<section class="ecran actif" id="voix">
+  <div class="expl">
+    <div class="panneau">
+      <select class="champ" id="xRacine" title="Racine"></select>
+      <input class="champ" id="xChemin" style="margin-top:8px" placeholder="Chemin d'un dossier, puis Entrée" title="Chemin libre (absolu, ou relatif à Grok_Engine), puis Entrée">
+      <div class="arbre" id="xArbre"></div>
+    </div>
+    <div class="panneau">
+      <div class="barreV"><input class="champ" id="xQ" placeholder="🔎 Chercher (nom, id, chemin, description)"><select class="champ" id="xEtat"></select><select class="champ" id="xMoteur" title="Moteur qui a fait la voix (lu dans sa fiche)"></select><span class="compte" id="xCompte"></span></div>
+      <div class="ici" id="xIci"></div>
+      <div id="xListe"></div>
+    </div>
+    <div class="panneau" id="xVoix"><div class="vide" style="padding:30px 10px;font-size:15px">Clique une voix pour l'ouvrir : ses fichiers, sa fiche, les leviers.</div></div>
+  </div>
+</section>
+
+<!-- MOTEURS : les moteurs de voix, vérifiés sur la machine (moteurs.js) -->
+<section class="ecran" id="moteurs">
+  <div class="motTete"><h1 class="grand">⚙️ Moteurs de voix</h1><span class="compte" id="mCompte"></span><button class="btnPart" id="mRevoir">↻ Revérifier</button></div>
+  <div class="ici">Vérifié sur cette machine : environnement Python, paquet, poids du modèle. Pour voir qui a fait chaque voix : onglet 🗂️ Voix, filtre « moteur ».</div>
+  <div class="mots" id="mListe"></div>
+</section>
+
+<!-- CASTING : qui cherches-tu ? -->
+<section class="ecran" id="casting">
+  <h1 class="grand" data-i18n="voiceforge.v2.quiCherches">Who are you looking for?</h1>
+  <div class="rangee" id="cGenre">
+    <button class="gros actif" data-v="femme"><span class="ic">👩</span><span class="l" data-i18n="voiceforge.v2.femme">Woman</span></button>
+    <button class="gros" data-v="homme"><span class="ic">👨</span><span class="l" data-i18n="voiceforge.v2.homme">Man</span></button>
+  </div>
+  <div class="rangee" id="cAge">
+    <button class="gros" data-v="ado"><span class="ic">🧒</span><span class="l" data-i18n="voiceforge.v2.ado">Teen</span></button>
+    <button class="gros actif" data-v="jeune"><span class="ic">🧑</span><span class="l" data-i18n="voiceforge.v2.jeune">Young</span></button>
+    <button class="gros" data-v="adulte"><span class="ic">🧔</span><span class="l" data-i18n="voiceforge.v2.adulte">Adult</span></button>
+    <button class="gros" data-v="age"><span class="ic">👴</span><span class="l" data-i18n="voiceforge.v2.age">Old</span></button>
+  </div>
+  <div class="etiq" data-i18n="voiceforge.v2.saVoix">Her voice</div>
+  <div class="puces" id="cTimbre"></div>
+  <div class="etiq" data-i18n="voiceforge.v2.sonAttitude">Attitude</div>
+  <div class="puces" id="cAttitude"></div>
+  <div class="libre"><input type="text" id="cLibre" data-i18n-attr="placeholder:voiceforge.v2.autreChose" placeholder="Anything else? (e.g. British accent, smoker, Russian spy…)"></div>
+  <div class="drapeaux" id="cLangue">
+    <button class="drapeau actif" data-v="fr" data-i18n-attr="title:voiceforge.v2.francais" title="French"><svg width="44" height="30" viewBox="0 0 3 2"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg></button>
+    <button class="drapeau" data-v="en" data-i18n-attr="title:voiceforge.v2.anglais" title="English"><svg width="44" height="30" viewBox="0 0 60 30"><rect width="60" height="30" fill="#012169"/><path d="M0 0L60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0L60 30M60 0L0 30" stroke="#c8102e" stroke-width="3"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#c8102e" stroke-width="6"/></svg></button>
+  </div>
+  <button class="cta" id="bAuditionner" data-i18n="voiceforge.v2.auditionner">🎭 AUDITION</button>
+  <div class="auditions" id="auditions"></div>
+</section>
+
+<!-- STUDIO : la voix choisie, tu parles, elle répète -->
+<section class="ecran" id="studio">
+  <div class="studio">
+    <div class="vedette" id="vedette"></div>
+    <div class="scene">
+      <button class="micro" id="micro" data-i18n-attr="aria-label:voiceforge.v2.maintiens" aria-label="Hold to talk"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg></button>
+      <div class="sous" id="sous" data-i18n="voiceforge.v2.maintiens">Hold to talk: she repeats your sentence</div>
+      <div class="ecrire"><input type="text" id="texte" data-i18n-attr="placeholder:voiceforge.v2.ouEcris" placeholder="…or type a line"><button id="bDire" data-i18n="voiceforge.v2.dire">▶ Say</button></div>
+      <div class="emotion"><span>😌</span><input type="range" id="emo" min="0.25" max="2" step="0.05" value="0.6" data-i18n-attr="title:voiceforge.v2.emotion" title="Emotion"><span>🔥</span></div>
+      <div class="effets" id="effets"></div>
+      <div class="prises" id="prises"></div>
+      <button class="ranger" id="bRanger" disabled data-i18n="voiceforge.v2.ranger">⭐ Save to the Catalogue</button>
+    </div>
+  </div>
+</section>
+
+<!-- VOIX DES PERSONNAGES : choisir une voix modèle, la régler, l'écouter, l'enregistrer avec le personnage -->
+<section class="ecran" id="persos">
+  <div class="persos">
+    <div class="liste" id="pListe"></div>
+    <div>
+      <h1 class="grand" id="pTitre"></h1>
+      <div class="modeles" id="pModeles"></div>
+      <div class="reglage" id="pReglage" style="display:none">
+        <div class="titreR" id="pVoixChoisie"></div>
+        <div class="curseur"><span class="ic" data-i18n-attr="title:voiceforge.v2.p.hauteur" title="Pitch">🎚️</span><input type="range" id="pHauteur" min="-8" max="8" step="1" value="0"><span class="val" id="pHauteurV"></span></div>
+        <div class="curseur"><span class="ic" data-i18n-attr="title:voiceforge.v2.p.vitesse" title="Speed">⏩</span><input type="range" id="pVitesse" min="0.6" max="1.6" step="0.05" value="1"><span class="val" id="pVitesseV"></span></div>
+        <div class="effets" id="pEffets"></div>
+        <textarea class="jeu" id="pJeu" rows="2" maxlength="600" data-i18n-attr="placeholder:voiceforge.v2.p.jeuIndice" placeholder="How they act (e.g. calm, the voice drops under pressure)"></textarea>
+        <input type="text" class="jeu" id="pRaison" maxlength="300" data-i18n-attr="placeholder:voiceforge.v2.p.raisonIndice" placeholder="Why this voice (optional)">
+        <div class="note" data-i18n="voiceforge.v2.p.jeuNote">The acting note is saved with the character; the current engine does not play it yet.</div>
+        <div class="ecrire"><input type="text" id="pTexte" data-i18n-attr="placeholder:voiceforge.v2.p.phrase" placeholder="A line to hear"><button id="pEcouter" data-i18n="voiceforge.v2.p.ecouter">▶ Listen</button></div>
+        <div class="prises" id="pPrises"></div>
+        <button class="ranger" id="pEnregistrer" disabled data-i18n="voiceforge.v2.p.enregistrer">💾 Save with the character</button>
+        <div class="etatP" id="pEtat"></div>
+        <div class="ecrit" id="pEcrit"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal"><div class="boite">
+  <div style="font-weight:800;font-size:20px" data-i18n="voiceforge.v2.sonNom">Her name in the Catalogue</div>
+  <input type="text" id="nom">
+  <button class="ok" id="bOk" data-i18n="voiceforge.v2.ranger">⭐ Save to the Catalogue</button>
+</div></div>
+<!-- FABRIQUE : la recette des voix modèles (recette/, standard v02), un bouton par étape, travaux en arrière-plan -->
+<section class="ecran" id="fabrique">
+  <div class="fab">
+    <div class="panneau">
+      <div class="barreV"><input class="champ" id="fQ" placeholder="🔎 Chercher une voix"><span class="compte" id="fCompte"></span></div>
+      <div id="fListe" style="max-height:52vh;overflow:auto"></div>
+      <div class="titreS">＋ Nouvelle voix</div>
+      <input class="champ" id="fId" placeholder="ID, ex. VM-F30-DOUCE-01" style="margin-bottom:6px">
+      <textarea class="champ" id="fDesc" rows="3" placeholder="Description physique en anglais (âge, hauteur, texture, accent ; aucun rôle, aucune émotion, aucun débit)" style="margin-bottom:6px"></textarea>
+      <input class="champ" id="fDescFr" placeholder="Description en français" style="margin-bottom:6px">
+      <input class="champ" id="fCourt" placeholder="Nom court (ex. femme douce, vers 30 ans)" style="margin-bottom:6px">
+      <input class="champ" id="fSource" placeholder="ou : refaire depuis la graine d'une voix (ID source)" style="margin-bottom:6px">
+      <div class="actionsX"><button class="btnF or" id="fDefinir">Créer la voix</button></div>
+    </div>
+    <div class="panneau" id="fVoix"><div class="vide" style="padding:30px 10px;font-size:15px">Choisis une voix à gauche, ou crée-en une. Chaque étape a son bouton ; « Tout enchaîner » fait le reste tout seul, en arrière-plan.</div></div>
+    <div class="panneau">
+      <div class="titreS" style="margin-top:0">⚙️ Travaux</div>
+      <div id="fTravaux"></div>
+      <div class="titreS">Journal</div>
+      <div class="fiche" id="fJournal">Clique un travail pour lire son journal.</div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="xModal"><div class="boite" style="width:min(560px,94vw)">
+  <div style="font-weight:800;font-size:20px;margin-bottom:10px">💾 Enregistrer sous…</div>
+  <div class="etiquette">Dossier de destination (la nouvelle voix y sera créée dans son propre dossier)</div>
+  <input class="champ" id="xDest">
+  <div class="etiquette">Nom de la nouvelle voix (le nom de son dossier)</div>
+  <input class="champ" id="xNom" maxlength="80">
+  <div class="etiquette" id="xOu" style="word-break:break-all;margin-bottom:12px"></div>
+  <div class="rangee2"><button id="xAnnuler">Annuler</button><button class="ok" id="xOk" style="flex:2">💾 Créer la nouvelle voix</button></div>
+</div></div>
+<div class="modal" id="partModal"><div class="boite" style="width:min(520px,94vw)">
+  <div style="font-size:20px;font-weight:800">🤝 Partenaires</div>
+  <div class="avert" id="partAvert" style="margin-top:6px"></div>
+  <div class="parts" id="partListe"></div>
+  <button class="ok" id="partFermer">Fermer</button>
+</div></div>
+<div id="toast"></div>
+<script>
+// Voice Forge v2 (nuit du 10 déc. 2026) : deux écrans en images. CASTING : on choisit qui on cherche (genre, âge, timbre,
+// attitude, langue) et quatre voix NEUVES passent l'audition (moteur local Qwen3-TTS VoiceDesign). STUDIO : la voix choisie,
+// un gros micro (on parle, elle répète : conversion Chatterbox) ou une réplique écrite ; les effets en icônes ; ⭐ = au Catalogue.
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const T = (k, v) => Langue.t(k, v);
+const B = window.WORKSHOP_MODULE || '';
+const SON = c => B + '/fichier?chemin=' + encodeURIComponent(c);
+let tT = 0; function toast(t, ms) { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => e.style.display = 'none', ms || 3000); }
+async function api(u, corps) {
+  const r = await fetch(B + u, corps ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {});
+  let o = {}; try { o = await r.json(); } catch (e) { /* */ } if (!r.ok || o.ok === false) throw Object.assign(new Error(o.erreur || 'HTTP ' + r.status), { reponse: o }); return o;
+}
+
+// Ce que le moteur de casting comprend (anglais) pour chaque image cliquée.
+const GENRE = { femme: 'woman', homme: 'man' };
+const AGE = { ado: 'teenage', jeune: 'young, around 25 years old,', adulte: 'middle-aged, around 45 years old,', age: 'elderly, around 70 years old,' };
+const TIMBRES = [['douce', 'soft', 'voiceforge.v2.t.douce'], ['rauque', 'husky', 'voiceforge.v2.t.rauque'], ['grave', 'deep', 'voiceforge.v2.t.grave'], ['aigue', 'high-pitched', 'voiceforge.v2.t.aigue'],
+  ['cassee', 'raspy, gravelly', 'voiceforge.v2.t.cassee'], ['puissante', 'powerful, resonant', 'voiceforge.v2.t.puissante'], ['soufflee', 'breathy', 'voiceforge.v2.t.soufflee'], ['sensuelle', 'sultry, velvety', 'voiceforge.v2.t.sensuelle']];
+const ATTITUDES = [['assuree', 'confident', 'voiceforge.v2.a.assuree'], ['joueuse', 'playful, teasing', 'voiceforge.v2.a.joueuse'], ['timide', 'shy, hesitant', 'voiceforge.v2.a.timide'], ['froide', 'cold, distant', 'voiceforge.v2.a.froide'],
+  ['autoritaire', 'commanding, authoritative', 'voiceforge.v2.a.autoritaire'], ['fatiguee', 'tired, weary', 'voiceforge.v2.a.fatiguee'], ['menacante', 'menacing, dangerous', 'voiceforge.v2.a.menacante'], ['joyeuse', 'cheerful, warm', 'voiceforge.v2.a.joyeuse']];
+const AUDITION = { fr: "Salut, c'est moi. Tu m'entends bien ? Parfait. Bon, on peut commencer quand tu veux.", en: "Hi, it's me. Can you hear me okay? Perfect. Alright, we can start whenever you're ready." };
+const EFFETS = [['aucun', '🚫', 'voiceforge.v2.e.aucun'], ['radio', '📻', 'voiceforge.v2.e.radio'], ['robot', '🤖', 'voiceforge.v2.e.robot'], ['echo', '🏛️', 'voiceforge.v2.e.echo'], ['geant', '🗿', 'voiceforge.v2.e.geant'], ['ville', '🌆', 'voiceforge.v2.e.ville']];
+const choix = { genre: 'femme', age: 'jeune', timbres: new Set(), attitudes: new Set(), langue: 'fr' };
+let VOIX = [], auditions = [], courante = null, prises = [], gardee = null, effet = 'aucun', joueur = null;
+
+// ---- un visage pour chaque voix (dessiné, d'après son nom et son genre) ----
+function teinte(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
+function avatar(nom, genre, taille) {
+  const h = teinte(nom || '?'), f = genre === 'femme', id = 'g' + Math.random().toString(36).slice(2, 8);
+  const cheveux = f ? '<path d="M24 52c0-22 12-34 26-34s26 12 26 34c0 14-4 26-8 34H32c-4-8-8-20-8-34z" fill="hsl(' + ((h + 30) % 360) + ',45%,30%)"/>'
+    : '<path d="M30 42c0-14 9-22 20-22s20 8 20 22c-4-6-12-9-20-9s-16 3-20 9z" fill="hsl(' + ((h + 30) % 360) + ',35%,22%)"/>';
+  return '<svg width="' + taille + '" height="' + taille + '" viewBox="0 0 100 100"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(' + h + ',70%,55%)"/><stop offset="1" stop-color="hsl(' + ((h + 60) % 360) + ',70%,30%)"/></linearGradient></defs>' +
+    '<circle cx="50" cy="50" r="50" fill="url(#' + id + ')"/>' + (f ? cheveux : '') + '<ellipse cx="50" cy="96" rx="32" ry="22" fill="hsl(' + h + ',30%,18%)"/><circle cx="50" cy="48" r="18" fill="hsl(28,45%,78%)"/>' + (f ? '' : cheveux) + '</svg>';
+}
+
+// ---- lecture : un seul son à la fois ----
+// src (facultatif) : l'adresse du son ; par défaut /fichier (Catalogue et données) ; l'explorateur passe la sienne (n'importe quel dossier).
+function jouer(chemin, bouton, src) {
+  if (joueur) { joueur.pause(); document.querySelectorAll('.lecteur.joue').forEach(b => { b.classList.remove('joue'); b.textContent = '▶'; }); if (joueur.chemin === chemin) { joueur = null; return; } }
+  if (!chemin) return;
+  joueur = new Audio(src || SON(chemin)); joueur.chemin = chemin;
+  if (bouton) { bouton.classList.add('joue'); bouton.textContent = '■'; }
+  joueur.onended = () => { if (bouton) { bouton.classList.remove('joue'); bouton.textContent = '▶'; } joueur = null; };
+  joueur.play().catch(() => {});
+}
+
+// ---- modes ----
+function mode(m) { document.querySelectorAll('.ecran').forEach(e => e.classList.toggle('actif', e.id === m)); [...$('modes').children].forEach(b => b.classList.toggle('actif', b.dataset.m === m)); }
+$('modes').onclick = e => { const b = e.target.closest('.mode'); if (b) mode(b.dataset.m); };
+
+// ---- mes voix (le Catalogue), en petits visages ----
+async function chargerVoix(nouvelle) { try { VOIX = (await api('/api/studio/voix')).voix; } catch (e) { VOIX = []; } dessinerBande(nouvelle); }
+function dessinerBande(nouvelle) {
+  $('bande').innerHTML = VOIX.map(v => '<button class="mini' + (courante && courante.voix === v.chemin ? ' choisie' : '') + (v.chemin === nouvelle ? ' nouvelle' : '') + '" data-c="' + esc(v.chemin) + '" title="' + esc(v.nom) + '">' + avatar(v.nom, v.genre, 40) + '</button>').join('');
+}
+$('bande').onclick = e => {
+  const b = e.target.closest('.mini'); if (!b) return;
+  const v = VOIX.find(x => x.chemin === b.dataset.c); if (!v) return;
+  const ref = v.reference || v.demo; if (!ref) return toast(T('voiceforge.v2.sansSon'));
+  prendre({ nom: v.nom, genre: v.genre, age: v.age, langue: v.langue || choix.langue, reference: ref, description: v.description, tags: v.tags, voix: v.chemin, demo: v.demo });
+};
+
+// ---- casting ----
+function dessinerChoix() {
+  $('cTimbre').innerHTML = TIMBRES.map(([k, , cle]) => '<button class="puce' + (choix.timbres.has(k) ? ' actif' : '') + '" data-v="' + k + '">' + esc(T(cle)) + '</button>').join('');
+  $('cAttitude').innerHTML = ATTITUDES.map(([k, , cle]) => '<button class="puce' + (choix.attitudes.has(k) ? ' actif' : '') + '" data-v="' + k + '">' + esc(T(cle)) + '</button>').join('');
+  document.querySelector('[data-i18n="voiceforge.v2.saVoix"]').textContent = T(choix.genre === 'homme' ? 'voiceforge.v2.saVoixH' : 'voiceforge.v2.saVoix');
+}
+function unSeul(id, cle) { $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; choix[cle] = b.dataset.v; [...$(id).children].forEach(x => x.classList.toggle('actif', x === b)); dessinerChoix(); }; }
+unSeul('cGenre', 'genre'); unSeul('cAge', 'age'); unSeul('cLangue', 'langue');
+function plusieurs(id, cle) { $(id).onclick = e => { const b = e.target.closest('.puce'); if (!b) return; const s = choix[cle]; s.has(b.dataset.v) ? s.delete(b.dataset.v) : s.add(b.dataset.v); dessinerChoix(); }; }
+plusieurs('cTimbre', 'timbres'); plusieurs('cAttitude', 'attitudes');
+function description() {
+  const tim = TIMBRES.filter(t => choix.timbres.has(t[0])).map(t => t[1]), att = ATTITUDES.filter(a => choix.attitudes.has(a[0])).map(a => a[1]);
+  return 'A ' + AGE[choix.age] + ' ' + GENRE[choix.genre] + (tim.length ? ' with a ' + tim.join(', ') + ' voice' : '') + (att.length ? ', ' + att.join(', ') : '') + '. ' +
+    ($('cLibre').value.trim() ? $('cLibre').value.trim() + '. ' : '') + 'Natural, expressive delivery, clean close-mic studio recording.';
+}
+function etiquettes() { return [...choix.timbres, ...choix.attitudes].map(k => (TIMBRES.concat(ATTITUDES).find(x => x[0] === k) || [])[2]).filter(Boolean).map(c => T(c).toLowerCase()); }
+$('bAuditionner').onclick = async () => {
+  $('bAuditionner').disabled = true;
+  const desc = description(), langue = choix.langue, base = { genre: choix.genre, age: choix.age, langue, description: desc, tags: etiquettes() };
+  auditions = [0, 1, 2, 3].map(i => ({ i, etat: 'attente' }));
+  dessinerAuditions();
+  for (const a of auditions) {   // une à la fois (la carte graphique) ; chaque carte se remplit dès qu'elle est prête
+    a.etat = 'tourne'; dessinerAuditions();
+    try { const r = await api('/api/studio/auditionner', { description: desc, langue, texte: AUDITION[langue] || AUDITION.en });
+      Object.assign(a, base, { etat: 'prete', reference: r.fichier, nom: T('voiceforge.v2.candidate', { n: a.i + 1 }) });
+      dessinerAuditions();
+      if (a.i === 0) { const b = document.querySelector('.audition[data-i="0"] .lecteur'); if (b) jouer(a.reference, b); }
+    } catch (e) { a.etat = 'erreur'; a.erreur = e.message; dessinerAuditions(); }
+  }
+  $('bAuditionner').disabled = false;
+};
+function dessinerAuditions() {
+  $('auditions').innerHTML = auditions.map(a => '<div class="audition' + (a.etat === 'prete' ? ' prete' : '') + '" data-i="' + a.i + '">' +
+    (a.etat === 'prete' ? avatar('casting' + a.reference, a.genre, 110) + '<button class="lecteur" data-son="' + esc(a.reference) + '">▶</button><button class="prendre" data-prendre="' + a.i + '">' + esc(T('voiceforge.v2.jeLaPrends')) + '</button>'
+      : a.etat === 'tourne' ? '<div class="tourne"></div><div class="attente">' + esc(T('voiceforge.v2.enAudition')) + '</div>'
+      : a.etat === 'erreur' ? '<div class="attente">⚠️ ' + esc(a.erreur) + '</div>'
+      : '<div class="attente">' + esc(T('voiceforge.v2.attend')) + '</div>') + '</div>').join('');
+}
+$('auditions').onclick = e => {
+  const b = e.target.closest('.lecteur'); if (b) return jouer(b.dataset.son, b);
+  const p = e.target.closest('[data-prendre]'); if (!p) return;
+  const a = auditions[+p.dataset.prendre]; prendre(Object.assign({}, a, { demo: a.reference }));
+};
+
+// ---- studio ----
+function prendre(v) {
+  courante = v; prises = []; gardee = null;
+  dessinerVedette(); dessinerPrises(); dessinerBande(); mode('studio');
+  if (v.demo) { const b = $('vedette').querySelector('.lecteur'); if (b) jouer(v.demo, b); }
+}
+function dessinerVedette() {
+  const v = courante;
+  $('vedette').innerHTML = v ? avatar(v.voix || 'casting' + v.reference, v.genre, 180) + '<div class="n">' + esc(v.nom) + '</div><div class="d">' + esc((v.tags || []).join(' · ')) + '</div>' +
+    (v.demo ? '<button class="lecteur" style="margin:14px auto 0" data-son="' + esc(v.demo) + '">▶</button>' : '')
+    : '<div class="vide">' + esc(T('voiceforge.v2.choisisVoix')) + '</div>';
+}
+$('vedette').onclick = e => { const b = e.target.closest('.lecteur'); if (b) jouer(b.dataset.son, b); };
+function dessinerEffets() { $('effets').innerHTML = EFFETS.map(([k, ic, cle]) => '<button class="effet' + (k === effet ? ' actif' : '') + '" data-e="' + k + '" title="' + esc(T(cle)) + '">' + ic + '</button>').join(''); }
+$('effets').onclick = e => { const b = e.target.closest('.effet'); if (!b) return; effet = b.dataset.e; dessinerEffets(); };
+function dessinerPrises() {
+  $('prises').innerHTML = prises.map((p, i) => '<div class="prise' + (gardee === i ? ' gardee' : '') + '"><button class="lecteur" data-son="' + esc(p.fichier) + '">▶</button><div class="t">' +
+    esc((p.parle ? '🎙️ ' : '✍️ ') + (p.texte || T('voiceforge.v2.taPhrase'))) + '</div><button class="etoile" data-g="' + i + '" title="' + esc(T('voiceforge.v2.laDemo')) + '">⭐</button></div>').join('');
+  $('bRanger').disabled = !courante || !prises.length;
+}
+$('prises').onclick = e => { const b = e.target.closest('.lecteur'); if (b) return jouer(b.dataset.son, b); const g = e.target.closest('[data-g]'); if (g) { gardee = +g.dataset.g; dessinerPrises(); } };
+function nouvellePrise(p) { prises.unshift(p); if (gardee !== null) gardee++; dessinerPrises(); const b = $('prises').querySelector('.lecteur'); if (b) jouer(p.fichier, b); }
+function occupe(o, texte) { $('micro').classList.toggle('occupe', o); $('bDire').disabled = o; $('sous').textContent = texte || T('voiceforge.v2.maintiens'); }
+
+// Écrire : la voix dit la réplique
+$('bDire').onclick = async () => {
+  if (!courante) return toast(T('voiceforge.v2.choisisVoix'));
+  const texte = $('texte').value.trim(); if (!texte) return $('texte').focus();
+  occupe(true, T('voiceforge.v2.elleParle'));
+  try { const r = await api('/api/studio/dire', { texte, langue: courante.langue || choix.langue, reference: courante.reference, emotion: +$('emo').value, prises: 1, effet });
+    nouvellePrise(Object.assign({ texte }, r.prises[0])); }
+  catch (e) { toast('⚠️ ' + e.message, 6000); }
+  finally { occupe(false); }
+};
+$('texte').onkeydown = e => { if (e.key === 'Enter') $('bDire').click(); };
+
+// Parle-répète : maintenir le micro, parler, relâcher
+function versWav(audioBuf) {
+  const n = audioBuf.length, sr = audioBuf.sampleRate, ch = audioBuf.numberOfChannels, mono = new Float32Array(n);
+  for (let c = 0; c < ch; c++) { const d = audioBuf.getChannelData(c); for (let i = 0; i < n; i++) mono[i] += d[i] / ch; }
+  const b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, mono[i])) * 32767, true);
+  return b;
+}
+function enBase64(buf) { let s = ''; const u = new Uint8Array(buf); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+let enr = null;
+async function commencer() {
+  if (!courante) return toast(T('voiceforge.v2.choisisVoix'));
+  if (enr || $('micro').classList.contains('occupe')) return;
+  if (!navigator.mediaDevices || !window.MediaRecorder) return toast(T('voiceforge.v2.pasDeMicro'), 5000);
+  let flux; try { flux = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { return toast(T('voiceforge.v2.pasDeMicro'), 5000); }
+  const morceaux = [], mr = new MediaRecorder(flux);
+  enr = { mr, flux, debut: Date.now() };
+  mr.ondataavailable = e => { if (e.data.size) morceaux.push(e.data); };
+  mr.onstop = async () => {
+    flux.getTracks().forEach(t => t.stop()); $('micro').classList.remove('enregistre');
+    const duree = Date.now() - enr.debut; enr = null;
+    if (duree < 600) return occupe(false, T('voiceforge.v2.tropCourt'));
+    occupe(true, T('voiceforge.v2.elleRepete'));
+    try {
+      const ab = await new Blob(morceaux).arrayBuffer(), buf = await new AudioContext().decodeAudioData(ab);
+      const s = await api('/api/studio/reference', { nom: 'ta-phrase.wav', base64: enBase64(versWav(buf)) });
+      const r = await api('/api/studio/convertir', { source: s.fichier, cible: courante.reference, effet });
+      nouvellePrise(Object.assign({ parle: true }, r.prises[0]));
+    } catch (e) { toast('⚠️ ' + e.message, 6000); }
+    finally { occupe(false); }
+  };
+  mr.start(); $('micro').classList.add('enregistre'); $('sous').textContent = T('voiceforge.v2.parle');
+  setTimeout(() => { if (enr && enr.mr === mr) mr.stop(); }, 20000);
+}
+function arreter() { if (enr && enr.mr.state !== 'inactive') enr.mr.stop(); }
+$('micro').addEventListener('pointerdown', e => { e.preventDefault(); commencer(); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => $('micro').addEventListener(ev, arreter));
+
+// Ranger au Catalogue
+$('bRanger').onclick = () => {
+  if (gardee === null) gardee = 0;
+  dessinerPrises();
+  $('nom').value = courante.voix ? T('voiceforge.v2.nomVariante', { nom: courante.nom }) : '';
+  $('modal').classList.add('vu'); $('nom').focus();
+};
+$('modal').onclick = e => { if (e.target === $('modal')) $('modal').classList.remove('vu'); };
+$('nom').onkeydown = e => { if (e.key === 'Enter') $('bOk').click(); };
+$('bOk').onclick = async () => {
+  const p = prises[gardee], nom = $('nom').value.trim(); if (!nom) return $('nom').focus();
+  try {
+    const r = await api('/api/studio/garder', { nom, genre: courante.genre, age: courante.age, langue: courante.langue, description: courante.description, tags: courante.tags,
+      texte: p.texte || '', reference: courante.reference, prise: p.fichier, reglages: { emotion: +$('emo').value, effet }, parle: !!p.parle, voix: courante.voix || '' });
+    $('modal').classList.remove('vu');
+    VOIX = r.voix; const v = VOIX.find(x => x.chemin === r.chemin);
+    if (v) { courante = Object.assign({}, courante, { nom: v.nom, voix: v.chemin, demo: v.demo }); }
+    dessinerBande(r.chemin); dessinerVedette();
+    toast('⭐ ' + T('voiceforge.v2.rangee', { nom }), 4000);
+  } catch (e) { toast('⚠️ ' + e.message, 6000); }
+};
+
+// ---- voix des personnages ----
+// La voix d'un personnage vit dans sa composition (classeur.db) : le serveur l'écrit par noyau/composition.js, jamais ici.
+const approuvee = v => v.etat === 'approuvee' || v.etat === 'verrouillee';
+const pr = { persos: [], perso: null, modele: null, effet: 'aucun', prises: [], enregistre: null, charge: false, ecrit: null };
+// Un personnage prend une voix APPROUVÉE (les essais -01 restent au Catalogue) ; celle qu'il a déjà reste visible même si elle ne l'est plus.
+const MODELES = () => VOIX.filter(v => v.modele && (approuvee(v) || (pr.perso && pr.perso.modele === v.id)));
+const PHRASE = { fr: 'Tu es en retard. On avait dit minuit, pas une minute de plus.', en: "You're late. We said midnight, not a minute more." };
+function reglageCourant() { return { modele: pr.modele ? pr.modele.id : null, hauteur: +$('pHauteur').value, vitesse: +$('pVitesse').value, effet: pr.effet, jeu: $('pJeu').value.trim(), raison: $('pRaison').value.trim() }; }
+const memeReglage = (a, b) => !!a && !!b && a.modele === b.modele && a.hauteur === b.hauteur && Math.abs(a.vitesse - b.vitesse) < 1e-6 && a.effet === b.effet && (a.jeu || '') === (b.jeu || '') && (a.raison || '') === (b.raison || '');
+const sfVoice = new URLSearchParams(location.search);
+function lacher() {
+  if (!pr.perso || !pr.modele || memeReglage(reglageCourant(), pr.enregistre)) return true;
+  return confirm(document.documentElement.lang.startsWith('fr') ?
+    'Quitter sans enregistrer les réglages de voix ?' : 'Leave without saving the voice settings?');
+}
+async function chargerPersos() {
+  try { pr.persos = (await api('/api/studio/personnages' + (sfVoice.has('wannabe') ? '?wannabe=' + encodeURIComponent(sfVoice.get('wannabe')) : ''))).personnages; } catch (e) { pr.persos = []; toast('⚠️ ' + e.message, 6000); }
+  pr.charge = true;
+  if (sfVoice.has('wannabe')) {
+    pr.persos = pr.persos.filter(p => p.id === sfVoice.get('perso'));
+    if (pr.persos.length === 1) choisirPerso(pr.persos[0].id);
+  }
+  dessinerEcranPersos();
+}
+function dessinerPersos() {
+  $('pListe').innerHTML = !pr.charge ? '<div class="tourne" style="margin:20px auto"></div>' : !pr.persos.length ? '<div class="vide">' + esc(T('voiceforge.v2.p.aucunPerso')) + '</div>'
+    : pr.persos.map(p => '<button class="perso' + (pr.perso && pr.perso.id === p.id ? ' actif' : '') + '" data-p="' + esc(p.id) + '">' + avatar(p.nom, '', 38) +
+      '<span><div class="pn">' + esc(p.nom) + '</div><div class="pv' + (p.voix ? '' : ' sans') + '">' + esc(p.modele || (p.voix ? String(p.voix).split('/').pop() : T('voiceforge.v2.p.sansVoix'))) + '</div></span></button>').join('');
+}
+$('pListe').onclick = e => { const b = e.target.closest('.perso'); if (b) choisirPerso(b.dataset.p); };
+function choisirPerso(id) {
+  const p = pr.persos.find(x => x.id === id); if (!p) return;
+  pr.perso = p; pr.prises = []; pr.ecrit = null;
+  const r = p.reglages || {};
+  pr.modele = MODELES().find(v => v.id === p.modele) || null; pr.effet = r.effet || 'aucun';
+  $('pHauteur').value = r.hauteur || 0; $('pVitesse').value = r.vitesse || 1; $('pJeu').value = r.jeu || ''; $('pRaison').value = r.raison || '';
+  pr.enregistre = pr.modele ? reglageCourant() : null;
+  dessinerEcranPersos();
+}
+function dessinerModeles() {
+  const l = MODELES();
+  $('pModeles').innerHTML = !l.length ? '<div class="vide">' + esc(T('voiceforge.v2.p.aucunModele')) + '</div>' : l.map(v => '<div class="vm' + (pr.modele && pr.modele.id === v.id ? ' actif' : '') + '" data-vm="' + esc(v.id) + '">' +
+    '<span class="badge' + (approuvee(v) ? '' : ' essai') + '">' + esc(approuvee(v) ? '✔' : v.etat) + '</span>' +
+    avatar(v.id, v.genre, 64) + '<div class="vn">' + esc(v.id) + '</div><div class="vd">' + esc(v.nom_court) + '</div><div class="vd">' + esc([v.genre === 'homme' ? '♂' : v.genre === 'femme' ? '♀' : '', v.age, (v.langue || '').toUpperCase(), v.accent].filter(Boolean).join(' · ')) + '</div>' +
+    (v.demo ? '<button class="lecteur" data-son="' + esc(v.demo) + '">▶</button>' : '') + '</div>').join('');
+}
+$('pModeles').onclick = e => {
+  const b = e.target.closest('.lecteur'); if (b) return jouer(b.dataset.son, b);
+  const c = e.target.closest('.vm'); if (!c) return;
+  if (!pr.perso) return toast(T('voiceforge.v2.p.choisisPerso'));
+  const m = MODELES().find(v => v.id === c.dataset.vm) || null;
+  if (m && (!pr.modele || pr.modele.langue !== m.langue)) $('pTexte').value = '';   // la phrase d'essai suit la langue de la voix
+  pr.modele = m; pr.prises = [];
+  dessinerEcranPersos();
+};
+function dessinerReglage() {
+  const ok = !!(pr.perso && pr.modele);
+  $('pReglage').style.display = ok ? '' : 'none';
+  $('pTitre').textContent = pr.perso ? T('voiceforge.v2.p.voixDe', { nom: pr.perso.nom }) : T('voiceforge.v2.p.choisisPerso');
+  if (!ok) return;
+  $('pVoixChoisie').textContent = '🗣️ ' + pr.modele.id + (pr.modele.nom_court ? ' · ' + pr.modele.nom_court : '');
+  const h = +$('pHauteur').value; $('pHauteurV').textContent = (h > 0 ? '+' : '') + h + ' ' + T('voiceforge.v2.p.demiTons');
+  $('pVitesseV').textContent = '×' + (+$('pVitesse').value).toFixed(2);
+  $('pEffets').innerHTML = EFFETS.map(([k, ic, cle]) => '<button class="effet' + (k === pr.effet ? ' actif' : '') + '" data-e="' + k + '" title="' + esc(T(cle)) + '">' + ic + '</button>').join('');
+  if (!$('pTexte').value) $('pTexte').value = PHRASE[pr.modele.langue] || PHRASE.en;
+  $('pPrises').innerHTML = pr.prises.map(p => '<div class="prise"><button class="lecteur" data-son="' + esc(p.fichier) + '">▶</button><div class="t">' + esc(p.etiquette) + '</div></div>').join('');
+  const modifie = !memeReglage(reglageCourant(), pr.enregistre);
+  $('pEnregistrer').disabled = !modifie;
+  $('pEtat').className = 'etatP ' + (modifie ? 'modifie' : 'ok');
+  $('pEtat').textContent = modifie ? T('voiceforge.v2.p.nonEnregistre') : T('voiceforge.v2.p.enregistree', { nom: pr.perso.nom });
+  dessinerEcrit();
+}
+// Après « Enregistrer » : ce que le serveur a écrit (classeur.db) et si la fiche.json de l'article a suivi.
+function dessinerEcrit() {
+  const e = pr.ecrit; if (!e || !pr.perso || e.id !== pr.perso.id) { $('pEcrit').innerHTML = ''; return; }
+  const rv = e.ecrit.reglages_voix || {}, x = e.export || {}, ef = EFFETS.find(k => k[0] === rv.effet);
+  $('pEcrit').innerHTML = esc(T('voiceforge.v2.p.ecritVoix', { voix: e.ecrit.voix })) + '<br>' +
+    esc(T('voiceforge.v2.p.ecritReglages', { hauteur: (rv.hauteur_demi_tons > 0 ? '+' : '') + rv.hauteur_demi_tons, vitesse: Number(rv.vitesse).toFixed(2), effet: ef ? ef[1] + ' ' + T(ef[2]) : rv.effet, depuis: rv.depuis })) +
+    (rv.raison ? ' · « ' + esc(rv.raison) + ' »' : '') + '<br>' +
+    (x.exporte ? '📄 ' + esc(T('voiceforge.v2.p.ficheOui', { fiche: x.fiche })) : '<span class="non">' + esc(x.fiche ? T('voiceforge.v2.p.ficheEchec', { fiche: x.fiche }) : T('voiceforge.v2.p.ficheNon')) + '</span>');
+}
+function dessinerEcranPersos() { dessinerPersos(); dessinerModeles(); dessinerReglage(); }
+['pHauteur', 'pVitesse', 'pJeu', 'pRaison'].forEach(id => $(id).addEventListener('input', dessinerReglage));
+$('pEffets').onclick = e => { const b = e.target.closest('.effet'); if (!b) return; pr.effet = b.dataset.e; dessinerReglage(); };
+$('pPrises').onclick = e => { const b = e.target.closest('.lecteur'); if (b) jouer(b.dataset.son, b); };
+$('pTexte').onkeydown = e => { if (e.key === 'Enter') $('pEcouter').click(); };
+$('pEcouter').onclick = async () => {
+  if (!pr.perso || !pr.modele) return;
+  const texte = $('pTexte').value.trim(); if (!texte) return $('pTexte').focus();
+  const r0 = reglageCourant(), b = $('pEcouter');
+  b.disabled = true; $('pEtat').className = 'etatP'; $('pEtat').textContent = T('voiceforge.v2.p.ellePrepare');
+  try {
+    const r = await api('/api/studio/dire-modele', { modele: r0.modele, texte, hauteur: r0.hauteur, vitesse: r0.vitesse, effet: r0.effet, jeu: r0.jeu });
+    const p = r.prises[0], h = r0.hauteur, ef = EFFETS.find(x => x[0] === r0.effet);
+    pr.prises.unshift({ fichier: p.fichier, etiquette: texte + '  ·  ' + (h > 0 ? '+' : '') + h + ' · ×' + r0.vitesse.toFixed(2) + (ef && r0.effet !== 'aucun' ? ' · ' + ef[1] : '') + (r.appareil === 'cpu' ? ' · CPU' : '') });
+    pr.prises = pr.prises.slice(0, 6);
+    dessinerReglage();
+    const l = $('pPrises').querySelector('.lecteur'); if (l) jouer(p.fichier, l);
+  } catch (e) { toast('⚠️ ' + e.message, 7000); dessinerReglage(); }
+  finally { b.disabled = false; }
+};
+$('pEnregistrer').onclick = async () => {
+  if (!pr.perso || !pr.modele) return;
+  const r0 = reglageCourant();
+  $('pEnregistrer').disabled = true;
+  const corps = { wannabe: sfVoice.get('wannabe'), personnage: pr.perso.id, modele: r0.modele, hauteur: r0.hauteur, vitesse: r0.vitesse, effet: r0.effet, jeu: r0.jeu, raison: r0.raison };
+  try {
+    let r;
+    try { r = await api('/api/studio/voix-personnage', corps); }
+    catch (e) { // une voix qui n'est pas approuvée (ex. celle qu'il avait déjà) : on demande, puis on confirme
+      if (!(e.reponse && e.reponse.cle === 'nonApprouvee')) throw e;
+      if (!confirm(T('voiceforge.v2.p.confirmerNonApprouvee', { id: pr.modele.id, etat: pr.modele.etat || '?', nom: pr.perso.nom }))) { dessinerReglage(); return; }
+      r = await api('/api/studio/voix-personnage', Object.assign(corps, { confirmer: true }));
+    }
+    const i = pr.persos.findIndex(x => x.id === r.personnage.id); if (i >= 0) pr.persos[i] = r.personnage;
+    const prises = pr.prises; choisirPerso(r.personnage.id); pr.prises = prises;   // recharge l'écran depuis ce que le serveur a écrit (les prises restent)
+    pr.ecrit = { id: r.personnage.id, ecrit: r.ecrit, export: r.export };
+    dessinerEcranPersos();
+    toast('💾 ' + T('voiceforge.v2.p.enregistree', { nom: pr.perso.nom }), 4000);
+  } catch (e) { toast('⚠️ ' + e.message, 7000); dessinerReglage(); }
+};
+let persosVus = false;
+$('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.dataset.m !== 'persos') return;
+  if (!persosVus) { persosVus = true; chargerPersos(); api('/api/studio/allumer', { service: 'modele' }).catch(() => {}); } dessinerEcranPersos(); });
+
+// ---- 🗂️ Voix : l'explorateur (lecture seule). Racine + chemin libre, arbre de dossiers ; un dossier cliqué = toutes les voix en dessous.
+// Une voix ouverte : ses audios, sa fiche, les leviers (ceux du studio + filtres) ; « Enregistrer sous » crée une NOUVELLE voix (serveur : explorateur.js).
+const enc = encodeURIComponent, SONX = c => B + '/api/explorateur/son?chemin=' + enc(c);
+const REG0 = { hauteur: 0, vitesse: 1, effet: 'aucun', gain_db: 0, passe_haut_hz: 0, passe_bas_hz: 0, graves_db: 0, mediums_db: 0, aigus_db: 0 };
+const xs = { racines: [], racine: '', dossier: '', liste: null, voix: null, fichier: '', reg: Object.assign({}, REG0), apercus: [] };
+const duree = s => { if (s == null) return ''; const t = Math.round(s); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+const baseNom = c => String(c).replace(/[\\/]+$/, '').split(/[\\/]/).pop() || c;
+async function xChargerRacines() {
+  try { xs.racines = (await api('/api/explorateur/racines')).racines; } catch (e) { xs.racines = []; toast('⚠️ ' + e.message, 6000); }
+  $('xRacine').innerHTML = xs.racines.map(r => '<option value="' + esc(r.chemin) + '">' + esc(r.nom + (r.existe ? '' : ' (absent)')) + '</option>').join('') + '<option value="">— chemin libre —</option>';
+  const d = xs.racines.find(r => r.existe); if (d) xAllerA(d.chemin);
+}
+$('xRacine').onchange = () => { if ($('xRacine').value) xAllerA($('xRacine').value); else $('xChemin').focus(); };
+$('xChemin').onkeydown = e => { if (e.key === 'Enter') xAllerA($('xChemin').value.trim()); };
+async function xAllerA(c) {
+  if (!c) return;
+  let d; try { d = await api('/api/explorateur/dossiers?chemin=' + enc(c)); } catch (e) { return toast('⚠️ ' + e.message, 6000); }
+  xs.racine = d.chemin; $('xChemin').value = d.chemin;
+  $('xRacine').value = xs.racines.some(r => r.chemin === d.chemin) ? d.chemin : '';
+  $('xArbre').innerHTML = ''; $('xArbre').appendChild(xNoeud({ nom: baseNom(d.chemin), chemin: d.chemin, enfants: d.dossiers.length > 0 }, d));
+  xChoisirDossier(d.chemin);
+}
+// Un nœud de l'arbre : ses sous-dossiers sont lus à la première ouverture.
+function xNoeud(n, deja) {
+  const w = document.createElement('div'), l = document.createElement('div'), enf = document.createElement('div');
+  l.className = 'n'; l.dataset.p = n.chemin; l.title = n.chemin;
+  l.innerHTML = '<span class="fl">' + (n.enfants ? '▸' : '') + '</span>📁 <span>' + esc(n.nom) + '</span>';
+  enf.className = 'enf'; enf.style.display = 'none'; w.append(l, enf);
+  let charge = false;
+  const ouvrir = async d => {
+    if (!charge) { d = d || await api('/api/explorateur/dossiers?chemin=' + enc(n.chemin)); d.dossiers.forEach(x => enf.appendChild(xNoeud(x))); charge = true; }
+    enf.style.display = ''; l.firstChild.textContent = n.enfants ? '▾' : '';
+  };
+  const fermer = () => { enf.style.display = 'none'; l.firstChild.textContent = n.enfants ? '▸' : ''; };
+  l.onclick = e => {
+    const ouvert = enf.style.display !== 'none';
+    if (e.target.classList.contains('fl')) { if (n.enfants) (ouvert ? fermer() : ouvrir().catch(x => toast('⚠️ ' + x.message))); return; }
+    xChoisirDossier(n.chemin); if (n.enfants && !ouvert) ouvrir().catch(x => toast('⚠️ ' + x.message));
+  };
+  if (deja) ouvrir(deja);
+  return w;
+}
+async function xChoisirDossier(c) {
+  xs.dossier = c; xs.liste = null;
+  document.querySelectorAll('#xArbre .n').forEach(e => e.classList.toggle('sel', e.dataset.p === c));
+  $('xIci').textContent = c; $('xListe').innerHTML = '<div class="tourne" style="margin:30px auto"></div>'; $('xCompte').textContent = '';
+  try { const r = await api('/api/explorateur/voix?chemin=' + enc(c)); if (xs.dossier !== c) return; xs.liste = r; }
+  catch (e) { if (xs.dossier === c) $('xListe').innerHTML = '<div class="vide">⚠️ ' + esc(e.message) + '</div>'; return; }
+  const avant = $('xEtat').value;
+  $('xEtat').innerHTML = '<option value="">Tous les états</option>' + xs.liste.etats.map(s => '<option value="' + esc(s || 'sans') + '">' + esc(s ? (s.length > 40 ? s.slice(0, 40) + '…' : s) : '(sans état)') + '</option>').join('');
+  if ([...$('xEtat').options].some(o => o.value === avant)) $('xEtat').value = avant;
+  const avantM = $('xMoteur').value;
+  $('xMoteur').innerHTML = '<option value="">Tous les moteurs</option>' + (xs.liste.moteurs || []).map(m => '<option value="' + esc(m.id) + '">' + esc(m.nom + ' (' + m.n + ')') + '</option>').join('');
+  if ([...$('xMoteur').options].some(o => o.value === avantM)) $('xMoteur').value = avantM;
+  xDessinerListe();
+}
+function xDessinerListe() {
+  if (!xs.liste) return;
+  const q = $('xQ').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), et = $('xEtat').value, mo = $('xMoteur').value;
+  const l = xs.liste.voix.filter(v => (!et || (et === 'sans' ? !v.etat : v.etat === et)) && (!mo || (mo === 'inconnu' ? !(v.moteurs || []).length : (v.moteurs || []).includes(mo))) &&
+    (!q || [v.nom, v.id, v.rel, v.description, v.genre, v.etat, v.langue, (v.moteurs || []).join(' ')].join(' ').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)));
+  $('xCompte').textContent = l.length + ' / ' + xs.liste.total + ' voix' + (xs.liste.tronque ? ' (liste coupée : dossier trop grand)' : '');
+  $('xListe').innerHTML = !l.length ? '<div class="vide">Aucune voix ici.</div>' : '<table class="tab"><tr><th></th><th>Voix</th><th>État</th><th>Genre · âge</th><th>Moteur</th><th>Durée</th><th>Chemin</th></tr>' +
+    l.map(v => '<tr class="v' + (xs.voix && xs.voix.voix.chemin === v.chemin ? ' sel' : '') + '" data-c="' + esc(v.chemin) + '">' +
+      '<td>' + (v.principal ? '<button class="lecteur" data-son="' + esc(v.principal.chemin) + '" title="' + esc(v.principal.role + ' : ' + v.principal.rel) + '">▶</button>' : '') + '</td>' +
+      '<td><div class="nm">' + esc(v.nom) + '</div>' + (v.description ? '<div class="ch">' + esc(v.description.slice(0, 90)) + '</div>' : '') + '</td>' +
+      '<td>' + (v.etat ? '<span class="pastille ' + esc(v.etat) + '" title="' + esc(v.etat) + '">' + esc(v.etat.length > 18 ? v.etat.slice(0, 18) + '…' : v.etat) + '</span>' : '') + '</td>' +
+      '<td>' + esc([v.genre === 'homme' ? '♂' : v.genre === 'femme' ? '♀' : v.genre, v.age].filter(Boolean).join(' ')) + '</td>' +
+      '<td class="mo">' + esc(nomsMoteurs(v.moteurs)) + '</td>' +
+      '<td>' + esc(duree(v.duree)) + '</td><td class="ch">' + esc(v.rel) + '</td></tr>').join('') + '</table>';
+}
+$('xQ').oninput = xDessinerListe; $('xEtat').onchange = xDessinerListe; $('xMoteur').onchange = xDessinerListe;
+// Nom lisible d'un moteur : celui du panneau ⚙️ Moteurs, sinon celui de la liste, sinon l'identifiant.
+function nomsMoteurs(ids) {
+  if (!ids || !ids.length) return '—';
+  const n = id => { const a = (ms.liste || []).find(m => m.id === id) || ((xs.liste && xs.liste.moteurs) || []).find(m => m.id === id); return a ? a.nom : id; };
+  return ids.map(n).join(' + ');
+}
+$('xListe').onclick = e => {
+  const b = e.target.closest('.lecteur'); if (b) return jouer(b.dataset.son, b, SONX(b.dataset.son));
+  const r = e.target.closest('tr.v'); if (r) xOuvrir(r.dataset.c);
+};
+async function xOuvrir(c) {
+  try { xs.voix = await api('/api/explorateur/detail?chemin=' + enc(c)); } catch (e) { return toast('⚠️ ' + e.message, 6000); }
+  xs.fichier = xs.voix.voix.principal ? xs.voix.voix.principal.chemin : ''; xs.apercus = [];
+  document.querySelectorAll('#xListe tr.v').forEach(r => r.classList.toggle('sel', r.dataset.c === c));
+  xDessinerVoix();
+}
+// Les leviers : [clé, libellé, min, max, pas, format]. Passe-bas : tout à droite = coupé (0 pour le serveur).
+const LEVIERS = [['hauteur', '🎚️ Hauteur', -8, 8, 1, v => (v > 0 ? '+' : '') + v + ' ½t'], ['vitesse', '⏩ Vitesse', 0.6, 1.6, 0.05, v => '×' + v.toFixed(2)],
+  ['gain_db', '🔊 Gain', -20, 20, 0.5, v => (v > 0 ? '+' : '') + v + ' dB'], ['passe_haut_hz', 'Passe-haut', 0, 2000, 10, v => v ? v + ' Hz' : 'coupé'],
+  ['passe_bas_hz', 'Passe-bas', 500, 20000, 100, v => v >= 20000 ? 'coupé' : v + ' Hz'], ['graves_db', 'Graves', -12, 12, 1, v => (v > 0 ? '+' : '') + v + ' dB'],
+  ['mediums_db', 'Médiums', -12, 12, 1, v => (v > 0 ? '+' : '') + v + ' dB'], ['aigus_db', 'Aigus', -12, 12, 1, v => (v > 0 ? '+' : '') + v + ' dB']];
+const xVal = (k, v) => k === 'passe_bas_hz' ? (v ? v : 20000) : v;
+function xReglages() { const r = Object.assign({}, xs.reg); if (r.passe_bas_hz >= 20000) r.passe_bas_hz = 0; return r; }
+function xDessinerVoix() {
+  const d = xs.voix; if (!d) return;
+  const v = d.voix, fiche = d.fiche ? JSON.stringify(d.fiche, null, 1) : (d.fiche_brute || '(pas de fiche : fichier audio seul)');
+  $('xVoix').innerHTML = '<div style="font-size:20px;font-weight:800;word-break:break-word">' + esc(v.nom) + '</div>' +
+    '<div style="margin:4px 0;display:flex;gap:6px;flex-wrap:wrap;align-items:center">' + (v.etat ? '<span class="pastille ' + esc(v.etat) + '">' + esc(v.etat) + '</span>' : '') +
+    '<span class="compte">' + esc([v.genre, v.age, (v.langue || '').toUpperCase()].filter(Boolean).join(' · ')) + '</span></div>' +
+    '<div class="compte">⚙️ ' + esc(nomsMoteurs(v.moteurs)) + '</div>' +
+    '<div class="ici">' + esc(v.engine) + '</div>' +
+    '<div class="titreS">Fichiers audio (' + d.fichiers.length + ')</div><div class="fichiers" id="xFichiers">' +
+    d.fichiers.map(f => '<div class="fic' + (f.chemin === xs.fichier ? ' choisi' : '') + '"><button class="lecteur" data-son="' + esc(f.chemin) + '">▶</button><span class="t">' + esc(f.rel) +
+      (v.principal && v.principal.chemin === f.chemin ? ' <span class="pastille">' + esc(v.principal.role) + '</span>' : '') + '</span><span class="d">' + esc(duree(f.duree)) + '</span>' +
+      '<button class="prendreF" data-f="' + esc(f.chemin) + '" title="Retoucher ce fichier">' + (f.chemin === xs.fichier ? '✔ retouché' : 'retoucher') + '</button></div>').join('') + '</div>' +
+    '<div class="titreS">Fiche (lecture seule)</div><div class="fiche">' + esc(fiche) + '</div>' +
+    '<div class="titreS">Leviers</div>' + LEVIERS.map(([k, lib, a, b, pas, fmt]) => '<div class="levier"><label>' + esc(lib) + '</label><input type="range" data-k="' + k + '" min="' + a + '" max="' + b + '" step="' + pas + '" value="' + xVal(k, xs.reg[k]) + '"><span class="val" id="xv-' + k + '">' + esc(fmt(xVal(k, xs.reg[k]))) + '</span></div>').join('') +
+    '<div class="effets" id="xEffets">' + EFFETS.map(([k, ic, cle]) => '<button class="effet' + (k === xs.reg.effet ? ' actif' : '') + '" data-e="' + k + '" title="' + esc(T(cle)) + '">' + ic + '</button>').join('') + '</div>' +
+    '<div class="actionsX"><button id="xEcouter">▶ Écouter</button><button id="xZero">↺ Remettre à zéro</button><button class="or" id="xSous">💾 Enregistrer sous…</button></div>' +
+    '<div class="prises" id="xApercus" style="width:100%;margin-top:10px">' + xs.apercus.map(p => '<div class="prise"><button class="lecteur" data-son="' + esc(p.fichier) + '">▶</button><div class="t">' + esc(p.etiquette) + '</div></div>').join('') + '</div>';
+}
+$('xVoix').addEventListener('input', e => {
+  const i = e.target.closest('input[type=range]'); if (!i) return;
+  const k = i.dataset.k, v = +i.value, l = LEVIERS.find(x => x[0] === k);
+  xs.reg[k] = v; $('xv-' + k).textContent = l[5](v);
+});
+$('xVoix').addEventListener('click', async e => {
+  const b = e.target.closest('.lecteur'); if (b) return jouer(b.dataset.son, b, SONX(b.dataset.son));
+  const f = e.target.closest('.prendreF'); if (f) { xs.fichier = f.dataset.f; return xDessinerVoix(); }
+  const ef = e.target.closest('#xEffets .effet'); if (ef) { xs.reg.effet = ef.dataset.e; return xDessinerVoix(); }
+  if (e.target.id === 'xZero') { xs.reg = Object.assign({}, REG0); return xDessinerVoix(); }
+  if (e.target.id === 'xSous') return xOuvrirSous();
+  if (e.target.id === 'xEcouter') {
+    const bt = e.target; bt.disabled = true; bt.textContent = '⏳ Préparation…';
+    try {
+      const r = await api('/api/explorateur/apercu', { source: xs.voix.voix.chemin, fichier: xs.fichier, reglages: xReglages() });
+      const g = r.reglages, ef2 = EFFETS.find(x => x[0] === g.effet);
+      xs.apercus.unshift({ fichier: r.fichier, etiquette: baseNom(xs.fichier) + ' · ' + (g.hauteur > 0 ? '+' : '') + g.hauteur + ' · ×' + g.vitesse.toFixed(2) + (g.effet !== 'aucun' && ef2 ? ' · ' + ef2[1] : '') +
+        (g.gain_db ? ' · ' + g.gain_db + ' dB' : '') + (g.passe_haut_hz ? ' · PH ' + g.passe_haut_hz : '') + (g.passe_bas_hz ? ' · PB ' + g.passe_bas_hz : '') +
+        (g.graves_db || g.mediums_db || g.aigus_db ? ' · EQ ' + [g.graves_db, g.mediums_db, g.aigus_db].join('/') : '') + ' · ' + duree(r.duree) });
+      xs.apercus = xs.apercus.slice(0, 6);
+      xDessinerVoix();
+      const l = $('xApercus').querySelector('.lecteur'); if (l) jouer(xs.apercus[0].fichier, l, SONX(xs.apercus[0].fichier));
+    } catch (x) { toast('⚠️ ' + x.message, 7000); xDessinerVoix(); }
+  }
+});
+// Enregistrer sous : destination = le dossier ouvert dans l'explorateur (modifiable), un nom neuf ; le serveur refuse un dossier qui existe.
+function xOuvrirSous() {
+  if (!xs.voix) return;
+  $('xDest').value = xs.dossier || ''; $('xNom').value = xs.voix.voix.id + '-retouche';
+  xMajOu(); $('xModal').classList.add('vu'); $('xNom').focus(); $('xNom').select();
+}
+function xMajOu() { const d = $('xDest').value.trim().replace(/[\\/]+$/, ''); $('xOu').textContent = '→ ' + d + (d.includes('/') && !d.includes('\\') ? '/' : '\\') + $('xNom').value.trim() + '  (maitre.wav + fiche.json)'; }
+$('xDest').oninput = xMajOu; $('xNom').oninput = xMajOu;
+$('xNom').onkeydown = e => { if (e.key === 'Enter') $('xOk').click(); };
+$('xAnnuler').onclick = () => $('xModal').classList.remove('vu');
+$('xModal').onclick = e => { if (e.target === $('xModal')) $('xModal').classList.remove('vu'); };
+$('xOk').onclick = async () => {
+  const nom = $('xNom').value.trim(), destination = $('xDest').value.trim(); if (!nom) return $('xNom').focus();
+  $('xOk').disabled = true;
+  try {
+    const r = await api('/api/explorateur/enregistrer-sous', { source: xs.voix.voix.chemin, fichier: xs.fichier, reglages: xReglages(), destination, nom });
+    $('xModal').classList.remove('vu');
+    toast('💾 Nouvelle voix créée : ' + r.engine, 5000);
+    if (xs.dossier) await xChoisirDossier(xs.dossier);
+    xOuvrir(r.chemin);
+  } catch (e) { toast('⚠️ ' + e.message, 7000); }
+  finally { $('xOk').disabled = false; }
+};
+
+// ---- 🧪 Fabrique : la recette des voix modèles (serveur : recette.js ; la recette elle-même : recette/ en Python).
+const fs_ = { liste: [], id: '', detail: null, travaux: [], journal: '', minuterie: 0, vu: false };
+const SYM = { faite: '✅', afaire: '·' };
+async function fCharger() {
+  try { fs_.liste = (await api('/api/recette/voix')).liste || []; } catch (e) { fs_.liste = []; toast('⚠️ ' + e.message, 6000); }
+  fListe();
+}
+function fListe() {
+  const q = $('fQ').value.trim().toLowerCase(), l = fs_.liste.filter(v => !q || (v.id + ' ' + (v.nom_court || '')).toLowerCase().includes(q));
+  $('fCompte').textContent = l.length + ' voix';
+  $('fListe').innerHTML = l.map(v => '<div class="fv' + (v.id === fs_.id ? ' sel' : '') + '" data-id="' + esc(v.id) + '" title="' + esc(v.nom_court || '') + '"><span class="id">' + esc(v.id) +
+    '</span>' + (v.etat_catalogue ? '<span class="pastille ' + esc(v.etat_catalogue) + '">' + esc(v.etat_catalogue) + '</span>' : '') +
+    '<span class="pts">' + (v.definie ? v.etapes.map(e => e.faite ? '●' : '○').join('') : 'non définie') + '</span></div>').join('') || '<div class="vide">Aucune voix.</div>';
+}
+$('fQ').oninput = fListe;
+$('fListe').onclick = e => { const d = e.target.closest('.fv'); if (d) fOuvrir(d.dataset.id); };
+async function fOuvrir(id) {
+  fs_.id = id; fListe();
+  try { fs_.detail = await api('/api/recette/detail?id=' + enc(id)); } catch (e) { fs_.detail = null; $('fVoix').innerHTML = '<div class="vide">⚠️ ' + esc(e.message) + '</div>'; return; }
+  fVoix();
+}
+const tourne = (id, etape) => fs_.travaux.some(t => t.voix === id && (t.etape === etape || t.etape === 'nouvelle_voix') && (t.statut === 'en cours' || t.statut === 'en attente'));
+const n2 = (x, n) => x == null ? '—' : Number(x).toFixed(n == null ? 2 : n).replace('.', ',');
+function fVoix() {
+  const d = fs_.detail; if (!d) return;
+  const def = d.definition || {}, bloque = d.intouchable;
+  let h = '<div style="font-size:20px;font-weight:800">' + esc(d.id) + ' ' + (d.etat_catalogue ? '<span class="pastille ' + esc(d.etat_catalogue) + '">' + esc(d.etat_catalogue) + '</span>' : '') + '</div>' +
+    '<div class="ici">' + esc(def.nom_court || '') + (def.source ? ' · refaite depuis ' + esc(def.source) : '') + (d.plage_f0 ? ' · hauteur visée ' + d.plage_f0.join('–') + ' Hz' : '') + '</div>' +
+    '<div class="ici">' + esc(def.description || '') + '</div>';
+  if (!d.definie) h += '<div class="vide" style="font-size:15px">Voix du Catalogue sans définition de recette (essai ancien) : rien à fabriquer ici.</div>';
+  else if (bloque) h += '<div class="ici" style="color:var(--or)">Voix « ' + esc(d.etat_catalogue) + ' » : la recette ne touche plus à ses fichiers (faire une nouvelle voix, nouvel ID).</div>';
+  if (d.definie) {
+    h += '<div class="actionsX"><button class="btnF or" data-lancer="nouvelle_voix"' + (bloque || tourne(d.id, 'nouvelle_voix') ? ' disabled' : '') + '>⏩ Tout enchaîner</button>' +
+      '<button class="btnF" data-essai="nouvelle_voix">🔎 Essai (sans GPU)</button></div><div class="etapes">' +
+      d.etapes.map(e => '<div class="et' + (e.faite ? ' faite' : '') + (tourne(d.id, e.etape) ? ' tourne' : '') + '"><span class="s">' + (tourne(d.id, e.etape) ? '⏳' : e.faite ? SYM.faite : SYM.afaire) + '</span>' +
+        '<span class="n">' + esc(e.nom) + ' <span class="ty">' + (e.type === 'gpu' ? 'carte graphique' : 'mesures') + '</span></span>' +
+        '<button data-essai="' + e.etape + '" title="Vérifie les entrées, dit ce qui serait produit">Essai</button>' +
+        '<button data-lancer="' + e.etape + '"' + (bloque || tourne(d.id, e.etape) ? ' disabled' : '') + '>' + (e.faite ? 'Refaire' : 'Lancer') + '</button></div>').join('') + '</div>';
+  }
+  if (d.candidates && d.candidates.length) {
+    h += '<div class="titreS">Graines candidates' + (d.choix_graine ? ' <span class="ty">(choix ' + esc(d.choix_graine) + ')</span>' : '') + '</div><div class="cands">' +
+      d.candidates.map(c => '<div class="cand' + (c.retenue ? ' ret' : '') + '"><div class="h">' + (c.fichier ? '<button class="lecteur" data-son="' + esc(c.fichier) + '">▶</button>' : '') + 'seed ' + c.seed + (c.retenue ? ' ⭐' : '') + '</div>' +
+        '<div>' + n2(c.duree_s, 1) + ' s · ' + n2(c.f0, 0) + ' Hz · ' + n2(c.syll_s) + ' syll/s</div><div>erreur de mots ' + n2(c.wer) + ' · proche du catalogue ' + n2(c.sim_max, 3) + '</div>' +
+        (c.rejets && c.rejets.length ? '<div class="rej">' + esc(c.rejets.join(' ; ')) + '</div>' : '') +
+        (!c.retenue && c.fichier && !bloque ? '<button class="btnF" data-graine="' + c.seed + '">Prendre celle-ci</button>' : '') + '</div>').join('') + '</div>';
+  }
+  if (d.prises && d.prises.length) {
+    h += '<div class="titreS">Prises des paragraphes <span class="ty">(cadre doré = choisie)</span></div><table class="tab prisesT"><tr><th>§</th>' + [1, 2, 3, 4].map(k => '<th>prise ' + k + '</th>').join('') + '</tr>' +
+      [1, 2, 3, 4, 5, 6].map(n => '<tr><td>' + n + '</td>' + [1, 2, 3, 4].map(k => { const p = d.prises.find(x => x.n === n && x.k === k); if (!p) return '<td></td>';
+        return '<td class="p"><span class="k' + (p.choisie ? ' ch' : '') + (p.rejets && p.rejets.length ? ' rj' : '') + '" title="' + esc('erreur de mots ' + p.wer + ', similarité ' + p.sim_graine + (p.rejets && p.rejets.length ? '\n' + p.rejets.join('\n') : '')) + '">' +
+          '<button class="lecteur" data-son="' + esc(p.fichier) + '">▶</button>' + (p.choisie || bloque ? '' : '<button class="btnF" data-prise="' + n + '=' + k + '">✓</button>') + '</span></td>'; }).join('') + '</tr>').join('') + '</table>';
+  }
+  if (d.sondage && d.sondage.length) {
+    h += '<div class="titreS">Invite (segment du maître)</div><table class="tab"><tr><th>Seg.</th><th></th><th>Erreur de mots moy.</th><th>Similarité moy.</th><th></th></tr>' +
+      d.sondage.map(r => '<tr><td>' + r.seg + (r.seg === d.choix_invite ? ' ⭐' : '') + '</td><td>' + (d.invites[r.seg - 1] ? '<button class="lecteur" data-son="' + esc(d.invites[r.seg - 1]) + '">▶</button>' : '') + '</td><td>' + n2(r.wer_moy, 3) + '</td><td>' + n2(r.sim_graine_moy, 3) + '</td><td>' +
+        (r.seg === d.choix_invite || bloque ? '' : '<button class="btnF" data-invite="' + r.seg + '">Prendre</button>') + '</td></tr>').join('') + '</table>';
+  }
+  const ec = [['Graine', d.graine], ['Maître', d.maitre], ['Écoute (maître + test)', d.ecoute]].filter(x => x[1]);
+  if (ec.length) h += '<div class="titreS">Écouter</div><div class="fichiers">' + ec.map(([n, f]) => '<div class="fic"><button class="lecteur" data-son="' + esc(f) + '">▶</button><span class="t">' + n + '</span></div>').join('') + '</div>';
+  if (d.comparer) h += '<div class="ici">Plus proche au catalogue : ' + esc(d.comparer.plus_proche || '—') + ' (' + n2(d.comparer.similarite, 3) + ')' + (d.comparer.trop_proches.length ? ' · <span style="color:var(--or)">au-dessus de 0,75 : ' + esc(d.comparer.trop_proches.join(', ')) + '</span>' : '') + '</div>';
+  $('fVoix').innerHTML = h;
+}
+$('fVoix').onclick = async e => {
+  const b = e.target.closest('button'); if (!b || !fs_.detail) return;
+  const id = fs_.detail.id;
+  if (b.dataset.son) return jouer(b.dataset.son, b, SONX(b.dataset.son));
+  try {
+    if (b.dataset.lancer) { b.disabled = true; await api('/api/recette/lancer', { etape: b.dataset.lancer, id }); toast('⚙️ Travail lancé en arrière-plan : ' + b.dataset.lancer); await fTravaux(); fVoix(); return; }
+    if (b.dataset.essai) {
+      const r = await api('/api/recette/essai', { etape: b.dataset.essai, id });
+      const t = r.etapes ? r.etapes.map(x => x.etape + ' : ' + x.statut + (x.manque && x.manque.length ? '\n   attend : ' + x.manque.slice(0, 2).join('\n   ') : '')).join('\n')
+        : (r.deja_faite ? 'déjà faite' : 'à faire') + ' · ' + (r.pret ? 'prête' : 'PAS PRÊTE') + '\n' + (r.plan.sautee || '') + (r.plan.manque || []).map(m => '\nmanque : ' + m).join('') +
+          '\nproduirait ' + (r.plan.sorties || []).length + ' fichier(s), dont ' + (r.plan.sorties || []).filter(s => s.existe).length + ' déjà là\n' + r.commande;
+      $('fJournal').textContent = '🔎 Essai ' + b.dataset.essai + ' (' + id + ')\n' + t; return;
+    }
+    let corps = null;
+    if (b.dataset.graine) corps = { id, etape: 'choisir_graine', seed: +b.dataset.graine };
+    if (b.dataset.prise) { const [n, k] = b.dataset.prise.split('='); corps = { id, etape: 'choisir_segments', prises: { [n]: +k } }; }
+    if (b.dataset.invite) corps = { id, etape: 'choisir_invite', segment: +b.dataset.invite };
+    if (corps) { await api('/api/recette/choisir', corps); toast('✓ Choix changé : les étapes qui en dépendent sont à refaire'); await fOuvrir(id); fCharger(); }
+  } catch (x) { toast('⚠️ ' + x.message, 8000); b.disabled = false; }
+};
+$('fDefinir').onclick = async () => {
+  const c = { id: $('fId').value.trim().toUpperCase(), description: $('fDesc').value.trim(), description_fr: $('fDescFr').value.trim(), nom_court: $('fCourt').value.trim(), source: $('fSource').value.trim().toUpperCase() || undefined };
+  try { await api('/api/recette/definir', c); toast('✓ ' + c.id + ' créée : lance ses étapes'); ['fId', 'fDesc', 'fDescFr', 'fCourt', 'fSource'].forEach(i => $(i).value = ''); await fCharger(); fOuvrir(c.id); }
+  catch (x) { toast('⚠️ ' + x.message, 8000); }
+};
+async function fTravaux() {
+  const avant = fs_.travaux.filter(t => t.statut === 'en cours' || t.statut === 'en attente').map(t => t.id).join();
+  try { fs_.travaux = (await api('/api/recette/travaux')).travaux || []; } catch (e) { return; }
+  $('fTravaux').innerHTML = fs_.travaux.slice(0, 30).map(t => '<div class="trav" data-t="' + esc(t.id) + '"><span class="st ' + esc(t.statut.replace(' ', '')) + '">' + esc(t.statut) + '</span> · ' + esc(t.etape) + ' · ' + esc(t.voix) +
+    (t.statut === 'en cours' || t.statut === 'en attente' ? ' <button class="btnF" data-arret="' + esc(t.id) + '">Arrêter</button>' : '') + (t.erreur ? '<div class="ici">' + esc(t.erreur) + '</div>' : '') + '</div>').join('') || '<div class="ici">Aucun travail.</div>';
+  const apres = fs_.travaux.filter(t => t.statut === 'en cours' || t.statut === 'en attente').map(t => t.id).join();
+  if (avant !== apres) { fCharger(); if (fs_.id) fOuvrir(fs_.id); }
+  if (fs_.journal) fJournal(fs_.journal);
+  clearTimeout(fs_.minuterie);
+  if (apres && $('fabrique').classList.contains('actif')) fs_.minuterie = setTimeout(fTravaux, 3000);
+}
+async function fJournal(idT) {
+  fs_.journal = idT;
+  try { const r = await api('/api/recette/journal?id=' + enc(idT)); const j = $('fJournal'); const bas = j.scrollTop + j.clientHeight >= j.scrollHeight - 20;
+    j.textContent = r.travail.etape + ' · ' + r.travail.voix + ' · ' + r.travail.statut + '\n' + (r.texte || '(rien encore)'); if (bas) j.scrollTop = j.scrollHeight; } catch (e) { /* travail effacé */ }
+}
+$('fTravaux').onclick = async e => {
+  const a = e.target.closest('[data-arret]');
+  if (a) { try { await api('/api/recette/arreter', { id: a.dataset.arret }); toast('■ Travail arrêté'); } catch (x) { toast('⚠️ ' + x.message, 6000); } return fTravaux(); }
+  const t = e.target.closest('.trav'); if (t) fJournal(t.dataset.t);
+};
+$('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.dataset.m !== 'fabrique') return;
+  if (!fs_.vu) { fs_.vu = true; fCharger(); } fTravaux(); });
+
+// ---- ⚙️ Moteurs : la liste vérifiée sur la machine (GET /api/moteurs) ; 🤝 Partenaires : suggestions (GET /api/partenaires, partenaires.json).
+const ms = { liste: null, vu: false };
+async function mCharger() {
+  $('mListe').innerHTML = '<div class="tourne" style="margin:30px auto"></div>';
+  try { ms.liste = (await api('/api/moteurs')).moteurs; } catch (e) { $('mListe').innerHTML = '<div class="vide">⚠️ ' + esc(e.message) + '</div>'; return; }
+  const inst = ms.liste.filter(m => m.installe === true).length;
+  $('mCompte').textContent = inst + ' installé' + (inst > 1 ? 's' : '') + ' sur ' + ms.liste.length;
+  $('mListe').innerHTML = ms.liste.map(m => '<div class="mot' + (m.installe === false ? ' non' : '') + '"><div class="mn">' + esc(m.nom) + '</div><div class="me">' + esc([m.editeur, m.id].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="tags">' + (m.installe === true ? '<span class="pastille oui">✔ installé</span>' : m.installe === false ? '<span class="pastille nonI">✖ pas installé</span>' : '<span class="pastille">? ' + esc(m.note || 'non vérifiable') + '</span>') +
+    '<span class="pastille ' + (m.lieu === 'local' ? '' : 'ligne') + '">' + (m.lieu === 'local' ? '💻 local' : '🌐 en ligne') + '</span>' +
+    '<span class="pastille ' + (m.gratuit ? 'oui' : m.gratuit === false ? 'paye' : '') + '">' + esc(m.cout) + '</span></div>' +
+    '<div class="ms">' + esc(m.sert) + '</div><div class="lic">Licence : ' + esc(m.licence) + '</div>' +
+    (m.verifications.length ? '<details class="verifs"><summary>Vérifications (' + m.verifications.filter(x => x.ok).length + ' / ' + m.verifications.length + ')</summary>' +
+      m.verifications.map(x => '<div class="' + (x.ok ? '' : 'ko') + '">' + (x.ok ? '✔ ' : '✖ ') + esc(x.quoi) + (x.requis ? '' : ' (facultatif)') + (x.chemin ? ' — ' + esc(x.chemin) : '') + '</div>').join('') + '</details>' : '') + '</div>').join('');
+}
+$('mRevoir').onclick = mCharger;
+$('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.dataset.m !== 'moteurs') return; if (!ms.vu) { ms.vu = true; mCharger(); } });
+$('bPartenaires').onclick = async () => {
+  $('partModal').classList.add('vu'); $('partListe').innerHTML = '<div class="tourne" style="margin:20px auto"></div>'; $('partAvert').textContent = '';
+  let r; try { r = await api('/api/partenaires'); } catch (e) { $('partListe').innerHTML = '<div class="ici">⚠️ ' + esc(e.message) + '</div>'; return; }
+  $('partAvert').textContent = r.avertissement;
+  $('partListe').innerHTML = r.partenaires.map(p => '<div class="part"><div class="pn">' + (p.lien ? '<a href="' + esc(p.lien) + '" target="_blank" rel="noopener noreferrer">' + esc(p.nom) + ' ↗</a>' : esc(p.nom)) + '</div>' +
+    (p.description ? '<div class="pd">' + esc(p.description) + '</div>' : '') + '</div>').join('') || '<div class="ici">Aucune suggestion.</div>';
+};
+$('partFermer').onclick = () => $('partModal').classList.remove('vu');
+$('partModal').onclick = e => { if (e.target === $('partModal')) $('partModal').classList.remove('vu'); };
+
+let castingVu = false;
+$('modes').addEventListener('click', e => { const b = e.target.closest('.mode'); if (!b || b.dataset.m !== 'casting' || castingVu) return;
+  castingVu = true; api('/api/studio/allumer', { service: 'casting' }).catch(() => {}); });   // le casting se réveille quand on ouvre son onglet
+
+(async () => {
+  dessinerChoix(); dessinerEffets(); dessinerVedette(); dessinerPrises();
+  xChargerRacines();
+  await chargerVoix();
+  if (sfVoice.has('wannabe')) {
+    persosVus = true;
+    document.querySelector('[data-m="persos"]').click();
+    await chargerPersos();
+  }
+  Langue.surChangement(() => { dessinerChoix(); dessinerEffets(); dessinerAuditions(); dessinerVedette(); dessinerPrises(); if (persosVus) dessinerEcranPersos(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+{
+  "recipe": "assembly",
+  "designer": "archi",
+  "title": "Casier refrigere",
+  "catalog": {
+    "name": "Casier refrigere",
+    "category": "Urban"
+  },
+  "target_cm": [66, 63, 105],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Porte",
+      "pivot_cm": [31.2, -30.15, 60],
+      "axis": "Z",
+      "angle": 105
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Cap",
+      "shape": "box",
+      "bounds": [-33, 33, -31.5, 31.5, 100.25, 105],
+      "finish": "enamel",
+      "bevel": 0.36
+    },
+    {
+      "name": "WallL",
+      "shape": "box",
+      "bounds": [-33, -29.05, -26.15, 31.5, 14.5, 100.6],
+      "finish": "enamel",
+      "bevel": 0.16
+    },
+    {
+      "name": "WallR",
+      "shape": "box",
+      "bounds": [29.05, 33, -26.15, 31.5, 14.5, 100.6],
+      "finish": "enamel",
+      "bevel": 0.16
+    },
+    {
+      "name": "Back",
+      "shape": "box",
+      "bounds": [-32.65, 32.65, 27.85, 31.5, 14.5, 100.6],
+      "finish": "enamel",
+      "bevel": 0.12
+    },
+    {
+      "name": "Floor",
+      "shape": "box",
+      "bounds": [-32.55, 32.55, -26.35, 28.1, 14.55, 19.7],
+      "finish": "enamel"
+    },
+    {
+      "name": "Ceiling",
+      "shape": "box",
+      "bounds": [-32.55, 32.55, -26.35, 28.1, 96.2, 100.7],
+      "finish": "enamel"
+    },
+    {
+      "name": "Sill",
+      "shape": "box",
+      "bounds": [-33, 33, -31.5, -25.95, 14.55, 20.7],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "JambL",
+      "shape": "box",
+      "bounds": [-33, -29.45, -31.5, -26.05, 20.35, 100.5],
+      "finish": "steel"
+    },
+    {
+      "name": "JambR",
+      "shape": "box",
+      "bounds": [32.15, 33, -29.15, -25.9, 20.35, 100.5],
+      "finish": "steel"
+    },
+    {
+      "name": "Plinth",
+      "shape": "box",
+      "bounds": [-30.4, 30.4, -26.7, 28.6, 2.65, 15.05],
+      "finish": "graphite",
+      "bevel": 0.24
+    },
+    {
+      "name": "FootFL",
+      "shape": "box",
+      "bounds": [-31.3, -20.2, -30.4, -16.2, 0, 3.45],
+      "finish": "rubber",
+      "bevel": 0.18
+    },
+    {
+      "name": "FootFR",
+      "shape": "box",
+      "bounds": [20.2, 31.3, -30.4, -16.2, 0, 3.45],
+      "finish": "rubber",
+      "bevel": 0.18
+    },
+    {
+      "name": "FootBL",
+      "shape": "box",
+      "bounds": [-31.3, -20.2, 15.5, 29.2, 0, 3.45],
+      "finish": "rubber",
+      "bevel": 0.18
+    },
+    {
+      "name": "FootBR",
+      "shape": "box",
+      "bounds": [20.2, 31.3, 15.5, 29.2, 0, 3.45],
+      "finish": "rubber",
+      "bevel": 0.18
+    },
+    {
+      "name": "CheekL",
+      "shape": "box",
+      "bounds": [-33, -23.2, -31.5, -26.25, 3.1, 15.2],
+      "finish": "enamel",
+      "bevel": 0.1
+    },
+    {
+      "name": "CheekR",
+      "shape": "box",
+      "bounds": [23.2, 33, -31.5, -26.25, 3.1, 15.2],
+      "finish": "enamel",
+      "bevel": 0.1
+    },
+    {
+      "name": "VentBack",
+      "shape": "box",
+      "bounds": [-24.4, 24.4, -30.15, -26.35, 4.1, 13.6],
+      "finish": "graphite"
+    },
+    {
+      "name": "VentTop",
+      "shape": "box",
+      "bounds": [-24.8, 24.8, -31.5, -29.7, 12.8, 14.95],
+      "finish": "steel"
+    },
+    {
+      "name": "VentBot",
+      "shape": "box",
+      "bounds": [-24.8, 24.8, -31.5, -29.7, 3.3, 5.05],
+      "finish": "steel"
+    },
+    {
+      "name": "VentLeft",
+      "shape": "box",
+      "bounds": [-24.8, -22.45, -31.5, -29.7, 4.65, 13.2],
+      "finish": "steel"
+    },
+    {
+      "name": "VentRight",
+      "shape": "box",
+      "bounds": [22.45, 24.8, -31.5, -29.7, 4.65, 13.2],
+      "finish": "steel"
+    },
+    {
+      "name": "Bar1",
+      "shape": "box",
+      "bounds": [-22.15, 22.15, -31.42, -29.9, 5.45, 6.25],
+      "finish": "steel"
+    },
+    {
+      "name": "Bar2",
+      "shape": "box",
+      "bounds": [-22.15, 22.15, -31.42, -29.9, 7.1, 7.9],
+      "finish": "steel"
+    },
+    {
+      "name": "Bar3",
+      "shape": "box",
+      "bounds": [-22.15, 22.15, -31.42, -29.9, 8.75, 9.55],
+      "finish": "steel"
+    },
+    {
+      "name": "Bar4",
+      "shape": "box",
+      "bounds": [-22.15, 22.15, -31.42, -29.9, 10.4, 11.2],
+      "finish": "steel"
+    },
+    {
+      "name": "Bar5",
+      "shape": "box",
+      "bounds": [-22.15, 22.15, -31.42, -29.9, 12.05, 12.8],
+      "finish": "steel"
+    },
+    {
+      "name": "Liner",
+      "shape": "box",
+      "bounds": [-29.25, 29.25, -25.7, 28.15, 19.35, 96.55],
+      "finish": "ivory",
+      "pockets": [[-27.9, 27.9, -40, 26.25, 21.05, 94.95]]
+    },
+    {
+      "name": "Shelf",
+      "shape": "box",
+      "bounds": [-28.1, 28.1, -19.2, 25.1, 54.35, 56.05],
+      "finish": "steel",
+      "bevel": 0.08
+    },
+    {
+      "name": "ShelfLip",
+      "shape": "box",
+      "bounds": [-27.5, 27.5, -21.5, -18.85, 54.1, 56.3],
+      "finish": "steel"
+    },
+    {
+      "name": "CleatL",
+      "shape": "box",
+      "bounds": [-28.25, -26.15, -16.5, 22.5, 52.15, 54.55],
+      "finish": "graphite"
+    },
+    {
+      "name": "CleatR",
+      "shape": "box",
+      "bounds": [26.15, 28.25, -16.5, 22.5, 52.15, 54.55],
+      "finish": "graphite"
+    },
+    {
+      "name": "Lamp",
+      "shape": "box",
+      "bounds": [-16.8, -10.2, -31.5, -30.7, 101.65, 103.25],
+      "finish": "signal"
+    },
+    {
+      "name": "Barrel0",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 28.15],
+      "axis": "Z",
+      "r": 1.26,
+      "length": 8.7,
+      "finish": "steel"
+    },
+    {
+      "name": "Barrel1",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 50.05],
+      "axis": "Z",
+      "r": 1.26,
+      "length": 15.1,
+      "finish": "steel"
+    },
+    {
+      "name": "Barrel2",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 75.55],
+      "axis": "Z",
+      "r": 1.26,
+      "length": 14.1,
+      "finish": "steel"
+    },
+    {
+      "name": "Barrel3",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 95.6],
+      "axis": "Z",
+      "r": 1.26,
+      "length": 6.4,
+      "finish": "steel"
+    },
+    {
+      "name": "Strap0",
+      "shape": "box",
+      "bounds": [30.25, 32.55, -31.28, -25.9, 24.2, 32.15],
+      "finish": "steel"
+    },
+    {
+      "name": "Strap1",
+      "shape": "box",
+      "bounds": [30.25, 32.55, -31.28, -25.9, 42.85, 57.25],
+      "finish": "steel"
+    },
+    {
+      "name": "Strap2",
+      "shape": "box",
+      "bounds": [30.25, 32.55, -31.28, -25.9, 68.85, 82.25],
+      "finish": "steel"
+    },
+    {
+      "name": "Strap3",
+      "shape": "box",
+      "bounds": [30.25, 32.55, -31.28, -25.9, 92.7, 98.5],
+      "finish": "steel"
+    },
+    {
+      "name": "Door",
+      "shape": "box",
+      "bounds": [-28.7, 29.35, -30.25, -26.55, 22, 99.4],
+      "finish": "enamel",
+      "bevel": 0.2,
+      "joint": "Porte"
+    },
+    {
+      "name": "DoorInner",
+      "shape": "box",
+      "bounds": [-27.35, 28.25, -26.85, -26.22, 24.1, 97.15],
+      "finish": "ivory",
+      "joint": "Porte"
+    },
+    {
+      "name": "SealL",
+      "shape": "box",
+      "bounds": [-29.7, -28.4, -31.42, -29.95, 21.4, 99.9],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "SealR",
+      "shape": "box",
+      "bounds": [29.0, 30.1, -31.42, -29.95, 21.4, 99.9],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "SealT",
+      "shape": "box",
+      "bounds": [-28.55, 29.15, -31.42, -29.95, 98.75, 100.05],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "SealB",
+      "shape": "box",
+      "bounds": [-28.55, 29.15, -31.42, -29.95, 21.2, 22.65],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "BeadL",
+      "shape": "box",
+      "bounds": [-28.3, -26.85, -27.05, -26.02, 23.7, 97.5],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "BeadR",
+      "shape": "box",
+      "bounds": [26.95, 29.22, -27.05, -26.02, 23.7, 97.5],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "BeadT",
+      "shape": "box",
+      "bounds": [-28.3, 29.22, -27.05, -26.02, 95.7, 97.6],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "BeadB",
+      "shape": "box",
+      "bounds": [-28.3, 29.22, -27.05, -26.02, 23.5, 25.5],
+      "finish": "rubber",
+      "joint": "Porte"
+    },
+    {
+      "name": "Handle",
+      "shape": "box",
+      "bounds": [-23.9, -21.15, -31.5, -30.82, 47.2, 74.8],
+      "finish": "graphite",
+      "bevel": 0.16,
+      "joint": "Porte"
+    },
+    {
+      "name": "GripA",
+      "shape": "box",
+      "bounds": [-23.6, -21.45, -31.32, -30.05, 49.1, 52.3],
+      "finish": "graphite",
+      "joint": "Porte"
+    },
+    {
+      "name": "GripB",
+      "shape": "box",
+      "bounds": [-23.6, -21.45, -31.32, -30.05, 69.7, 72.9],
+      "finish": "graphite",
+      "joint": "Porte"
+    },
+    {
+      "name": "Knuckle0",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 37.5],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 12.5,
+      "finish": "steel",
+      "joint": "Porte"
+    },
+    {
+      "name": "Knuckle1",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 63],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 13.5,
+      "finish": "steel",
+      "joint": "Porte"
+    },
+    {
+      "name": "Knuckle2",
+      "shape": "cylinder",
+      "center": [31.2, -30.15, 87.5],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 12,
+      "finish": "steel",
+      "joint": "Porte"
+    },
+    {
+      "name": "Leaf0",
+      "shape": "box",
+      "bounds": [28.5, 31.2, -30.72, -29.38, 32.55, 42.35],
+      "finish": "steel",
+      "joint": "Porte"
+    },
+    {
+      "name": "Leaf1",
+      "shape": "box",
+      "bounds": [28.5, 31.2, -30.72, -29.38, 57.55, 68.35],
+      "finish": "steel",
+      "joint": "Porte"
+    },
+    {
+      "name": "Leaf2",
+      "shape": "box",
+      "bounds": [28.5, 31.2, -30.72, -29.38, 82.65, 92.25],
+      "finish": "steel",
+      "joint": "Porte"
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [84, 46, 94],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "LowerTray",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-36, 36, -23, 23, 15, 21],
+      "bevel": 1.22,
+      "pockets": [
+        [-34.4, 34.4, -21.4, 21.4, 16.45, 22]
+      ]
+    },
+    {
+      "name": "LowerLiner",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-34.05, 34.05, -21.1, 21.1, 16.25, 17.1],
+      "bevel": 0.28
+    },
+    {
+      "name": "MiddleTray",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-36, 36, -23, 23, 47, 52],
+      "bevel": 1.22,
+      "pockets": [
+        [-34.4, 34.4, -21.4, 21.4, 48.45, 53]
+      ]
+    },
+    {
+      "name": "MiddleLiner",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-34.05, 34.05, -21.1, 21.1, 48.25, 49.1],
+      "bevel": 0.28
+    },
+    {
+      "name": "UpperTray",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-36, 36, -23, 23, 79, 87],
+      "bevel": 1.22,
+      "pockets": [
+        [-34.4, 34.4, -21.4, 21.4, 80.45, 88]
+      ]
+    },
+    {
+      "name": "UpperLiner",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-34.05, 34.05, -21.1, 21.1, 80.25, 81.1],
+      "bevel": 0.28
+    },
+    {
+      "name": "PortFrontStanchion",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-34.9, -30.7, -22, -17.6, 16, 80],
+      "bevel": 0.9
+    },
+    {
+      "name": "PortFrontSwivel",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-29, -15, 13.8],
+      "r": 3,
+      "length": 3,
+      "bevel": 0.24
+    },
+    {
+      "name": "PortFrontCrown",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-32.2, -25.8, -18.7, -11.3, 11.7, 13.4],
+      "bevel": 0.42
+    },
+    {
+      "name": "PortFrontFrontFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-31.25, -26.75, -18.42, -17.28, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "PortFrontBackFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-31.25, -26.75, -12.72, -11.58, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "PortFrontTire",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [-29, -15, 5.5],
+      "r": 5.5,
+      "length": 4.3,
+      "bevel": 0.63
+    },
+    {
+      "name": "PortFrontCore",
+      "shape": "cylinder",
+      "finish": "ivory",
+      "axis": "Y",
+      "center": [-29, -15, 5.5],
+      "r": 3.6,
+      "length": 4.79,
+      "bevel": 0.22
+    },
+    {
+      "name": "PortFrontPin",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-29, -15, 5.5],
+      "r": 1.29,
+      "length": 7.66,
+      "bevel": 0.24
+    },
+    {
+      "name": "PortFrontNut",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-29, -18.87, 5.5],
+      "r": 0.81,
+      "length": 0.58,
+      "bevel": 0.13
+    },
+    {
+      "name": "PortRearStanchion",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-34.9, -30.7, 17.6, 22, 16, 80],
+      "bevel": 0.9
+    },
+    {
+      "name": "PortRearSwivel",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-29, 15, 13.8],
+      "r": 3,
+      "length": 3,
+      "bevel": 0.24
+    },
+    {
+      "name": "PortRearCrown",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-32.2, -25.8, 11.3, 18.7, 11.7, 13.4],
+      "bevel": 0.42
+    },
+    {
+      "name": "PortRearFrontFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-31.25, -26.75, 11.58, 12.72, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "PortRearBackFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-31.25, -26.75, 17.28, 18.42, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "PortRearTire",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [-29, 15, 5.5],
+      "r": 5.5,
+      "length": 4.3,
+      "bevel": 0.63
+    },
+    {
+      "name": "PortRearCore",
+      "shape": "cylinder",
+      "finish": "ivory",
+      "axis": "Y",
+      "center": [-29, 15, 5.5],
+      "r": 3.6,
+      "length": 4.79,
+      "bevel": 0.22
+    },
+    {
+      "name": "PortRearPin",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-29, 15, 5.5],
+      "r": 1.29,
+      "length": 7.66,
+      "bevel": 0.24
+    },
+    {
+      "name": "PortRearNut",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-29, 18.87, 5.5],
+      "r": 0.81,
+      "length": 0.58,
+      "bevel": 0.13
+    },
+    {
+      "name": "StarboardFrontStanchion",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [30.7, 34.9, -22, -17.6, 16, 80],
+      "bevel": 0.9
+    },
+    {
+      "name": "StarboardFrontSwivel",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [29, -15, 13.8],
+      "r": 3,
+      "length": 3,
+      "bevel": 0.24
+    },
+    {
+      "name": "StarboardFrontCrown",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [25.8, 32.2, -18.7, -11.3, 11.7, 13.4],
+      "bevel": 0.42
+    },
+    {
+      "name": "StarboardFrontFrontFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [26.75, 31.25, -18.42, -17.28, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "StarboardFrontBackFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [26.75, 31.25, -12.72, -11.58, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "StarboardFrontTire",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [29, -15, 5.5],
+      "r": 5.5,
+      "length": 4.3,
+      "bevel": 0.63
+    },
+    {
+      "name": "StarboardFrontCore",
+      "shape": "cylinder",
+      "finish": "ivory",
+      "axis": "Y",
+      "center": [29, -15, 5.5],
+      "r": 3.6,
+      "length": 4.79,
+      "bevel": 0.22
+    },
+    {
+      "name": "StarboardFrontPin",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [29, -15, 5.5],
+      "r": 1.29,
+      "length": 7.66,
+      "bevel": 0.24
+    },
+    {
+      "name": "StarboardFrontNut",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [29, -18.87, 5.5],
+      "r": 0.81,
+      "length": 0.58,
+      "bevel": 0.13
+    },
+    {
+      "name": "StarboardRearStanchion",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [30.7, 34.9, 17.6, 22, 16, 80],
+      "bevel": 0.9
+    },
+    {
+      "name": "StarboardRearSwivel",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [29, 15, 13.8],
+      "r": 3,
+      "length": 3,
+      "bevel": 0.24
+    },
+    {
+      "name": "StarboardRearCrown",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [25.8, 32.2, 11.3, 18.7, 11.7, 13.4],
+      "bevel": 0.42
+    },
+    {
+      "name": "StarboardRearFrontFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [26.75, 31.25, 11.58, 12.72, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "StarboardRearBackFork",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [26.75, 31.25, 17.28, 18.42, 4.4, 12.2],
+      "bevel": 0.41
+    },
+    {
+      "name": "StarboardRearTire",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [29, 15, 5.5],
+      "r": 5.5,
+      "length": 4.3,
+      "bevel": 0.63
+    },
+    {
+      "name": "StarboardRearCore",
+      "shape": "cylinder",
+      "finish": "ivory",
+      "axis": "Y",
+      "center": [29, 15, 5.5],
+      "r": 3.6,
+      "length": 4.79,
+      "bevel": 0.22
+    },
+    {
+      "name": "StarboardRearPin",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [29, 15, 5.5],
+      "r": 1.29,
+      "length": 7.66,
+      "bevel": 0.24
+    },
+    {
+      "name": "StarboardRearNut",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [29, 18.87, 5.5],
+      "r": 0.81,
+      "length": 0.58,
+      "bevel": 0.13
+    },
+    {
+      "name": "FrontGripSeat",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-37.55, -35.65, -18.65, -13.35, 80.6, 85.8],
+      "bevel": 0.72
+    },
+    {
+      "name": "FrontArm",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-36.8, -16, 83.2],
+        [-40.7, -16, 83.2],
+        [-42.2, -16, 83.65],
+        [-43.3, -16, 84.65],
+        [-45.75, -16, 89.65],
+        [-46.25, -16, 90.75],
+        [-46.25, -16, 92.25]
+      ],
+      "r": 1.22
+    },
+    {
+      "name": "FrontElbow",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-46.25, -16, 92.25],
+      "r": 1.62,
+      "length": 4.45,
+      "bevel": 0.35
+    },
+    {
+      "name": "RearGripSeat",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-37.55, -35.65, 13.35, 18.65, 80.6, 85.8],
+      "bevel": 0.72
+    },
+    {
+      "name": "RearArm",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-36.8, 16, 83.2],
+        [-40.7, 16, 83.2],
+        [-42.2, 16, 83.65],
+        [-43.3, 16, 84.65],
+        [-45.75, 16, 89.65],
+        [-46.25, 16, 90.75],
+        [-46.25, 16, 92.25]
+      ],
+      "r": 1.22
+    },
+    {
+      "name": "RearElbow",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-46.25, 16, 92.25],
+      "r": 1.62,
+      "length": 4.45,
+      "bevel": 0.35
+    },
+    {
+      "name": "PushBar",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [-46.25, 0, 92.25],
+      "r": 1.59,
+      "length": 28.5,
+      "bevel": 0.27
+    },
+    {
+      "name": "NearFerrule",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Y",
+      "center": [-46.25, -13, 92.25],
+      "r": 1.75,
+      "length": 1.1,
+      "bevel": 0.18
+    },
+    {
+      "name": "FarFerrule",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Y",
+      "center": [-46.25, 13, 92.25],
+      "r": 1.75,
+      "length": 1.1,
+      "bevel": 0.18
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task": "T-000827",
+  "id": "cf6585ca-08a1-49fb-be4b-b8ca5750be06",
+  "sha256": "b348f4b43f3f8d91017ad063d98e9508e03b97129716ee65ec80c39954638ea1",
+  "recipe": {
+    "name": "Le salut de Nelly en 2040",
+    "task": "T-000827",
+    "body": "Femme-base",
+    "wannabe": "Nelly",
+    "style": "neutral",
+    "expression": "neutral",
+    "cape": false,
+    "upper": "greet_04",
+    "actions": [
+      {
+        "name": "walk",
+        "speed": 1,
+        "seconds": 5
+      },
+      {
+        "name": "idle",
+        "speed": 1,
+        "seconds": 1.2
+      },
+      {
+        "name": "bow",
+        "speed": 1,
+        "seconds": 5
+      }
+    ]
+  }
+}

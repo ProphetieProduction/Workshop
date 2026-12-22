@@ -1,0 +1,352 @@
+{
+  "recipe": "assembly",
+  "designer": "mobilier",
+  "target_cm": [220, 176, 76],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Plank_1",
+      "shape": "box",
+      "bounds": [-110, 110, -41.55, -30.45, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "Plank_2",
+      "shape": "box",
+      "bounds": [-110, 110, -29.55, -18.45, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "Plank_3",
+      "shape": "box",
+      "bounds": [-110, 110, -17.55, -6.45, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "Plank_4",
+      "shape": "box",
+      "bounds": [-110, 110, -5.55, 5.55, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2,
+      "pockets": [
+        [-3.25, 3.25, -3.25, 3.25, 70, 78]
+      ]
+    },
+    {
+      "name": "Plank_5",
+      "shape": "box",
+      "bounds": [-110, 110, 6.45, 17.55, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "Plank_6",
+      "shape": "box",
+      "bounds": [-110, 110, 18.45, 29.55, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "Plank_7",
+      "shape": "box",
+      "bounds": [-110, 110, 30.45, 41.55, 71.2, 76],
+      "finish": "ivory",
+      "bevel": 1.2
+    },
+    {
+      "name": "ParasolCollar",
+      "shape": "box",
+      "bounds": [-5, 5, -4.75, 4.75, 70.75, 75.9],
+      "finish": "graphite",
+      "bevel": 0.65,
+      "pockets": [
+        [-2.75, 2.75, -2.75, 2.75, 69, 78]
+      ]
+    },
+    {
+      "name": "TopCrossmember_L",
+      "shape": "box",
+      "bounds": [-78, -70, -39, 39, 64, 71.5],
+      "finish": "graphite",
+      "bevel": 1.45
+    },
+    {
+      "name": "SeatCrossmember_L",
+      "shape": "box",
+      "bounds": [-78, -70, -85, 85, 32, 40.6],
+      "finish": "graphite",
+      "bevel": 1.75
+    },
+    {
+      "name": "Pad_LF",
+      "shape": "box",
+      "bounds": [-80, -68, -80, -62, 0, 4.25],
+      "finish": "rubber",
+      "bevel": 1.55
+    },
+    {
+      "name": "Leg_LF",
+      "shape": "tube",
+      "points": [
+        [-74, -71, 3],
+        [-74, -71, 6],
+        [-74, -70.4, 8.25],
+        [-74, -68.8, 10.6],
+        [-74, -21.5, 61],
+        [-74, -20, 63.6],
+        [-74, -20, 66]
+      ],
+      "r": 3.8,
+      "finish": "steel"
+    },
+    {
+      "name": "Fastener_LF",
+      "shape": "cylinder",
+      "center": [-78, -44.8, 36.3],
+      "r": 2.35,
+      "length": 1.7,
+      "axis": "X",
+      "finish": "steel",
+      "bevel": 0.34
+    },
+    {
+      "name": "Socket_LF",
+      "shape": "cylinder",
+      "center": [-78.85, -44.8, 36.3],
+      "r": 1.09,
+      "length": 0.6,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Pad_LB",
+      "shape": "box",
+      "bounds": [-80, -68, 62, 80, 0, 4.25],
+      "finish": "rubber",
+      "bevel": 1.55
+    },
+    {
+      "name": "Leg_LB",
+      "shape": "tube",
+      "points": [
+        [-74, 71, 3],
+        [-74, 71, 6],
+        [-74, 70.4, 8.25],
+        [-74, 68.8, 10.6],
+        [-74, 21.5, 61],
+        [-74, 20, 63.6],
+        [-74, 20, 66]
+      ],
+      "r": 3.8,
+      "finish": "steel"
+    },
+    {
+      "name": "Fastener_LB",
+      "shape": "cylinder",
+      "center": [-78, 44.8, 36.3],
+      "r": 2.35,
+      "length": 1.7,
+      "axis": "X",
+      "finish": "steel",
+      "bevel": 0.34
+    },
+    {
+      "name": "Socket_LB",
+      "shape": "cylinder",
+      "center": [-78.85, 44.8, 36.3],
+      "r": 1.09,
+      "length": 0.6,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Seat_L0",
+      "shape": "box",
+      "bounds": [-110, 110, -70.4, -54, 40.3, 45.5],
+      "finish": "enamel",
+      "bevel": 1.8
+    },
+    {
+      "name": "Seat_L1",
+      "shape": "box",
+      "bounds": [-110, 110, -88, -71.6, 40.3, 45.5],
+      "finish": "enamel",
+      "bevel": 1.8
+    },
+    {
+      "name": "Stringer_L",
+      "shape": "box",
+      "bounds": [-75, 75, -28.4, -23.6, 65.75, 71.45],
+      "finish": "graphite",
+      "bevel": 1.2
+    },
+    {
+      "name": "Kicker_L",
+      "shape": "tube",
+      "points": [
+        [-74, 0, 36],
+        [-68, 0, 36],
+        [-64, 0, 37],
+        [-60, 0, 39.5],
+        [-28, 0, 66.8],
+        [-25, 0, 68],
+        [-21, 0, 68]
+      ],
+      "r": 2.8,
+      "finish": "steel"
+    },
+    {
+      "name": "TopCrossmember_R",
+      "shape": "box",
+      "bounds": [70, 78, -39, 39, 64, 71.5],
+      "finish": "graphite",
+      "bevel": 1.45
+    },
+    {
+      "name": "SeatCrossmember_R",
+      "shape": "box",
+      "bounds": [70, 78, -85, 85, 32, 40.6],
+      "finish": "graphite",
+      "bevel": 1.75
+    },
+    {
+      "name": "Pad_RF",
+      "shape": "box",
+      "bounds": [68, 80, -80, -62, 0, 4.25],
+      "finish": "rubber",
+      "bevel": 1.55
+    },
+    {
+      "name": "Leg_RF",
+      "shape": "tube",
+      "points": [
+        [74, -71, 3],
+        [74, -71, 6],
+        [74, -70.4, 8.25],
+        [74, -68.8, 10.6],
+        [74, -21.5, 61],
+        [74, -20, 63.6],
+        [74, -20, 66]
+      ],
+      "r": 3.8,
+      "finish": "steel"
+    },
+    {
+      "name": "Fastener_RF",
+      "shape": "cylinder",
+      "center": [78, -44.8, 36.3],
+      "r": 2.35,
+      "length": 1.7,
+      "axis": "X",
+      "finish": "steel",
+      "bevel": 0.34
+    },
+    {
+      "name": "Socket_RF",
+      "shape": "cylinder",
+      "center": [78.85, -44.8, 36.3],
+      "r": 1.09,
+      "length": 0.6,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Pad_RB",
+      "shape": "box",
+      "bounds": [68, 80, 62, 80, 0, 4.25],
+      "finish": "rubber",
+      "bevel": 1.55
+    },
+    {
+      "name": "Leg_RB",
+      "shape": "tube",
+      "points": [
+        [74, 71, 3],
+        [74, 71, 6],
+        [74, 70.4, 8.25],
+        [74, 68.8, 10.6],
+        [74, 21.5, 61],
+        [74, 20, 63.6],
+        [74, 20, 66]
+      ],
+      "r": 3.8,
+      "finish": "steel"
+    },
+    {
+      "name": "Fastener_RB",
+      "shape": "cylinder",
+      "center": [78, 44.8, 36.3],
+      "r": 2.35,
+      "length": 1.7,
+      "axis": "X",
+      "finish": "steel",
+      "bevel": 0.34
+    },
+    {
+      "name": "Socket_RB",
+      "shape": "cylinder",
+      "center": [78.85, 44.8, 36.3],
+      "r": 1.09,
+      "length": 0.6,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0.12
+    },
+    {
+      "name": "Seat_R0",
+      "shape": "box",
+      "bounds": [-110, 110, 54, 70.4, 40.3, 45.5],
+      "finish": "enamel",
+      "bevel": 1.8
+    },
+    {
+      "name": "Seat_R1",
+      "shape": "box",
+      "bounds": [-110, 110, 71.6, 88, 40.3, 45.5],
+      "finish": "enamel",
+      "bevel": 1.8
+    },
+    {
+      "name": "Stringer_R",
+      "shape": "box",
+      "bounds": [-75, 75, 23.6, 28.4, 65.75, 71.45],
+      "finish": "graphite",
+      "bevel": 1.2
+    },
+    {
+      "name": "Kicker_R",
+      "shape": "tube",
+      "points": [
+        [74, 0, 36],
+        [68, 0, 36],
+        [64, 0, 37],
+        [60, 0, 39.5],
+        [28, 0, 66.8],
+        [25, 0, 68],
+        [21, 0, 68]
+      ],
+      "r": 2.8,
+      "finish": "steel"
+    },
+    {
+      "name": "Spine",
+      "shape": "box",
+      "bounds": [-76, 76, -5.25, 5.25, 65, 71.5],
+      "finish": "graphite",
+      "bevel": 1.8,
+      "pockets": [
+        [-3.45, 3.45, -3.45, 3.45, 63, 73]
+      ]
+    }
+  ]
+}

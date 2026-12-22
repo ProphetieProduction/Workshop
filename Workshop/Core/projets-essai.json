@@ -1,0 +1,44 @@
+{
+  "_lisez_moi": "Projets d'essai : semence que noyau/lancer-tests.js donne aux tests (GROK_PROJETS). Pas une installation.",
+  "format": 1,
+  "projets": [
+    {
+      "cle": "grok-engine",
+      "nom": "Moteur",
+      "dossier": ".",
+      "depot_git": ".",
+      "alias": [
+        "atelier"
+      ]
+    },
+    {
+      "cle": "utl",
+      "nom": "Jeu U",
+      "dossier": "Jeux/Underground-Trash-Life",
+      "depot_git": "Jeux/Underground-Trash-Life",
+      "alias": [
+        "underground-trash-life"
+      ],
+      "port": 4173,
+      "jalons": "Docs/paliers.json"
+    },
+    {
+      "cle": "space-junker",
+      "nom": "Jeu S",
+      "dossier": "Jeux/Space Junker",
+      "depot_git": ".",
+      "alias": [
+        "spacejunker"
+      ]
+    },
+    {
+      "cle": "mars-lfg",
+      "nom": "Jeu M",
+      "dossier": "Jeux/Mars LFG",
+      "depot_git": "Jeux/Mars LFG",
+      "alias": [
+        "megajam2026"
+      ]
+    }
+  ]
+}

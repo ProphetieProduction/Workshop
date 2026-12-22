@@ -1,0 +1,275 @@
+{
+  "recipe": "assembly",
+  "designer": "piste",
+  "title": "Reversible turn board",
+  "target_cm": [120, 60, 190],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Board",
+      "pivot_cm": [0, 1, 152],
+      "axis": "Y",
+      "angle": 180
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Foot",
+      "shape": "box",
+      "bounds": [-32, 32, -30, 30, 0, 7],
+      "finish": "rubber",
+      "bevel": 2.3
+    },
+    {
+      "name": "Ballast",
+      "shape": "box",
+      "bounds": [-28, 28, -25, 25, 6, 19],
+      "finish": "graphite",
+      "bevel": 4
+    },
+    {
+      "name": "Crossband",
+      "shape": "box",
+      "bounds": [-18, 18, -26.6, -24, 10, 15.7],
+      "finish": "ivory",
+      "bevel": 1
+    },
+    {
+      "name": "Collar",
+      "shape": "cylinder",
+      "center": [0, 11, 24],
+      "axis": "Z",
+      "r": 10.5,
+      "length": 14,
+      "finish": "enamel",
+      "bevel": 1.1
+    },
+    {
+      "name": "Stanchion",
+      "shape": "cylinder",
+      "center": [0, 11, 90],
+      "axis": "Z",
+      "r": 4.8,
+      "length": 122,
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "LockRing",
+      "shape": "cylinder",
+      "center": [0, 11, 65],
+      "axis": "Z",
+      "r": 6.6,
+      "length": 7,
+      "finish": "graphite",
+      "bevel": 0.55
+    },
+    {
+      "name": "ClampScrew",
+      "shape": "cylinder",
+      "center": [7.6, 11, 65],
+      "axis": "X",
+      "r": 1.9,
+      "length": 5,
+      "finish": "steel",
+      "bevel": 0.3
+    },
+    {
+      "name": "ThumbNut",
+      "shape": "box",
+      "bounds": [9.4, 12.7, 9.2, 12.8, 59, 71],
+      "finish": "signal",
+      "bevel": 0.8
+    },
+    {
+      "name": "Mount",
+      "shape": "box",
+      "bounds": [-9, 9, 5, 17, 140, 162],
+      "finish": "graphite",
+      "bevel": 3
+    },
+    {
+      "name": "Bearing",
+      "shape": "cylinder",
+      "center": [0, 11, 152],
+      "axis": "Y",
+      "r": 7.5,
+      "length": 16,
+      "finish": "steel",
+      "bevel": 0.7
+    },
+    {
+      "name": "Retainer",
+      "shape": "cylinder",
+      "center": [0, 20, 152],
+      "axis": "Y",
+      "r": 5.5,
+      "length": 3.6,
+      "finish": "rubber",
+      "bevel": 0.4
+    },
+    {
+      "name": "Pivot",
+      "shape": "cylinder",
+      "center": [0, 2.5, 152],
+      "axis": "Y",
+      "r": 4,
+      "length": 4,
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "EnamelFrame",
+      "shape": "box",
+      "bounds": [-60, 60, -6, 1.8, 114, 190],
+      "finish": "enamel",
+      "bevel": 3.2,
+      "joint": "Board"
+    },
+    {
+      "name": "Piping",
+      "shape": "box",
+      "bounds": [-57, 57, -7.4, -5, 117, 187],
+      "finish": "ivory",
+      "bevel": 0.85,
+      "joint": "Board"
+    },
+    {
+      "name": "Face",
+      "shape": "box",
+      "bounds": [-55, 55, -9, -6.8, 119, 185],
+      "finish": "graphite",
+      "bevel": 0.87,
+      "joint": "Board"
+    },
+    {
+      "name": "Chevron0L",
+      "shape": "tube",
+      "points": [
+        [-41, -8, 128],
+        [-10, -8, 152.4]
+      ],
+      "r": 6.8,
+      "finish": "ivory",
+      "joint": "Board"
+    },
+    {
+      "name": "Chevron0R",
+      "shape": "tube",
+      "points": [
+        [-41, -8, 176],
+        [-10, -8, 151.6]
+      ],
+      "r": 6.8,
+      "finish": "ivory",
+      "joint": "Board"
+    },
+    {
+      "name": "Nose0",
+      "shape": "cylinder",
+      "center": [-11, -11.1, 152],
+      "axis": "Y",
+      "r": 5.3,
+      "length": 7.5,
+      "finish": "ivory",
+      "bevel": 0.7,
+      "joint": "Board"
+    },
+    {
+      "name": "Chevron1L",
+      "shape": "tube",
+      "points": [
+        [9, -8, 128],
+        [40, -8, 152.4]
+      ],
+      "r": 6.8,
+      "finish": "ivory",
+      "joint": "Board"
+    },
+    {
+      "name": "Chevron1R",
+      "shape": "tube",
+      "points": [
+        [9, -8, 176],
+        [40, -8, 151.6]
+      ],
+      "r": 6.8,
+      "finish": "ivory",
+      "joint": "Board"
+    },
+    {
+      "name": "Nose1",
+      "shape": "cylinder",
+      "center": [39, -11.1, 152],
+      "axis": "Y",
+      "r": 5.3,
+      "length": 7.5,
+      "finish": "ivory",
+      "bevel": 0.7,
+      "joint": "Board"
+    },
+    {
+      "name": "LRib",
+      "shape": "box",
+      "bounds": [-36.5, -27.5, 0.7, 4.4, 124, 180],
+      "finish": "graphite",
+      "bevel": 1.6,
+      "joint": "Board"
+    },
+    {
+      "name": "LRivet130",
+      "shape": "cylinder",
+      "center": [-32, 4.6, 130],
+      "axis": "Y",
+      "r": 2.3,
+      "length": 2.3,
+      "finish": "steel",
+      "bevel": 0.3,
+      "joint": "Board"
+    },
+    {
+      "name": "LRivet174",
+      "shape": "cylinder",
+      "center": [-32, 4.6, 174],
+      "axis": "Y",
+      "r": 2.3,
+      "length": 2.3,
+      "finish": "steel",
+      "bevel": 0.3,
+      "joint": "Board"
+    },
+    {
+      "name": "RRib",
+      "shape": "box",
+      "bounds": [27.5, 36.5, 0.7, 4.4, 124, 180],
+      "finish": "graphite",
+      "bevel": 1.6,
+      "joint": "Board"
+    },
+    {
+      "name": "RRivet130",
+      "shape": "cylinder",
+      "center": [32, 4.6, 130],
+      "axis": "Y",
+      "r": 2.3,
+      "length": 2.3,
+      "finish": "steel",
+      "bevel": 0.3,
+      "joint": "Board"
+    },
+    {
+      "name": "RRivet174",
+      "shape": "cylinder",
+      "center": [32, 4.6, 174],
+      "axis": "Y",
+      "r": 2.3,
+      "length": 2.3,
+      "finish": "steel",
+      "bevel": 0.3,
+      "joint": "Board"
+    }
+  ]
+}

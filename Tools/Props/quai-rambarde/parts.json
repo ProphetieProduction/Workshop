@@ -1,0 +1,344 @@
+{
+  "recipe": "assembly",
+  "designer": "quai",
+  "title": "Quay rail module",
+  "target_cm": [155, 34, 105],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "PlateL",
+      "shape": "box",
+      "bounds": [-77, -49, -17, 17, 0, 2.4],
+      "finish": "steel",
+      "bevel": 0.4
+    },
+    {
+      "name": "PlateR",
+      "shape": "box",
+      "bounds": [49, 77, -17, 17, 0, 2.4],
+      "finish": "steel",
+      "bevel": 0.4
+    },
+    {
+      "name": "PostL",
+      "shape": "box",
+      "bounds": [-68.4, -57.6, -10.5, 10.5, 1.6, 99.05],
+      "finish": "enamel",
+      "bevel": 0.55
+    },
+    {
+      "name": "PostR",
+      "shape": "box",
+      "bounds": [57.6, 68.4, -10.5, 10.5, 1.6, 99.05],
+      "finish": "enamel",
+      "bevel": 0.55
+    },
+    {
+      "name": "CollarL",
+      "shape": "box",
+      "bounds": [-70, -56, -12.1, 12.1, 2.05, 9.2],
+      "finish": "graphite",
+      "bevel": 0.35
+    },
+    {
+      "name": "CollarR",
+      "shape": "box",
+      "bounds": [56, 70, -12.1, 12.1, 2.05, 9.2],
+      "finish": "graphite",
+      "bevel": 0.35
+    },
+    {
+      "name": "Handrail",
+      "shape": "cylinder",
+      "center": [0, 0, 101.55],
+      "axis": "X",
+      "r": 3.45,
+      "length": 155,
+      "finish": "graphite",
+      "bevel": 0.28
+    },
+    {
+      "name": "Traverse",
+      "shape": "box",
+      "bounds": [-58.5, 58.5, -2.5, 2.5, 50.5, 58],
+      "finish": "steel",
+      "bevel": 0.32
+    },
+    {
+      "name": "SpliceLF",
+      "shape": "box",
+      "bounds": [-61, -55.2, -3.35, -1.7, 49.6, 58.9],
+      "finish": "steel",
+      "bevel": 0.18
+    },
+    {
+      "name": "SpliceLB",
+      "shape": "box",
+      "bounds": [-61, -55.2, 1.7, 3.35, 49.6, 58.9],
+      "finish": "steel",
+      "bevel": 0.18
+    },
+    {
+      "name": "SpliceRF",
+      "shape": "box",
+      "bounds": [55.2, 61, -3.35, -1.7, 49.6, 58.9],
+      "finish": "steel",
+      "bevel": 0.18
+    },
+    {
+      "name": "SpliceRB",
+      "shape": "box",
+      "bounds": [55.2, 61, 1.7, 3.35, 49.6, 58.9],
+      "finish": "steel",
+      "bevel": 0.18
+    },
+    {
+      "name": "WasherLA",
+      "shape": "cylinder",
+      "center": [-73.6, -14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherLB",
+      "shape": "cylinder",
+      "center": [-73.6, 14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherLC",
+      "shape": "cylinder",
+      "center": [-52.4, -14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherLD",
+      "shape": "cylinder",
+      "center": [-52.4, 14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherRA",
+      "shape": "cylinder",
+      "center": [73.6, -14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherRB",
+      "shape": "cylinder",
+      "center": [73.6, 14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherRC",
+      "shape": "cylinder",
+      "center": [52.4, -14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "WasherRD",
+      "shape": "cylinder",
+      "center": [52.4, 14.35, 2.4],
+      "axis": "Z",
+      "r": 1.7,
+      "length": 0.7,
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "BoltLA",
+      "shape": "cylinder",
+      "center": [-73.6, -14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltLB",
+      "shape": "cylinder",
+      "center": [-73.6, 14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltLC",
+      "shape": "cylinder",
+      "center": [-52.4, -14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltLD",
+      "shape": "cylinder",
+      "center": [-52.4, 14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltRA",
+      "shape": "cylinder",
+      "center": [73.6, -14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltRB",
+      "shape": "cylinder",
+      "center": [73.6, 14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltRC",
+      "shape": "cylinder",
+      "center": [52.4, -14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BoltRD",
+      "shape": "cylinder",
+      "center": [52.4, 14.35, 3.125],
+      "axis": "Z",
+      "r": 1.12,
+      "length": 1.15,
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "BandL",
+      "shape": "box",
+      "bounds": [-69.15, -67.85, -9.7, 9.7, 61.6, 93.4],
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "BandR",
+      "shape": "box",
+      "bounds": [67.85, 69.15, -9.7, 9.7, 61.6, 93.4],
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "StripeL0",
+      "shape": "box",
+      "bounds": [-69.75, -68.7, -8.5, 8.5, 63.6, 68.5],
+      "finish": "signal",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeL1",
+      "shape": "box",
+      "bounds": [-69.75, -68.7, -8.5, 8.5, 69.25, 74.15],
+      "finish": "ivory",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeL2",
+      "shape": "box",
+      "bounds": [-69.75, -68.7, -8.5, 8.5, 74.9, 79.8],
+      "finish": "signal",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeL3",
+      "shape": "box",
+      "bounds": [-69.75, -68.7, -8.5, 8.5, 80.55, 85.45],
+      "finish": "ivory",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeL4",
+      "shape": "box",
+      "bounds": [-69.75, -68.7, -8.5, 8.5, 86.2, 91.1],
+      "finish": "signal",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeR0",
+      "shape": "box",
+      "bounds": [68.7, 69.75, -8.5, 8.5, 63.6, 68.5],
+      "finish": "signal",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeR1",
+      "shape": "box",
+      "bounds": [68.7, 69.75, -8.5, 8.5, 69.25, 74.15],
+      "finish": "ivory",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeR2",
+      "shape": "box",
+      "bounds": [68.7, 69.75, -8.5, 8.5, 74.9, 79.8],
+      "finish": "signal",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeR3",
+      "shape": "box",
+      "bounds": [68.7, 69.75, -8.5, 8.5, 80.55, 85.45],
+      "finish": "ivory",
+      "bevel": 0.12
+    },
+    {
+      "name": "StripeR4",
+      "shape": "box",
+      "bounds": [68.7, 69.75, -8.5, 8.5, 86.2, 91.1],
+      "finish": "signal",
+      "bevel": 0.12
+    }
+  ]
+}

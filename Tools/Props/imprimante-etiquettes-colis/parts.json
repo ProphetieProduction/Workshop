@@ -1,0 +1,419 @@
+{
+  "recipe": "assembly",
+  "designer": "sony",
+  "title": "Imprimante d'etiquettes de colis",
+  "catalog": {
+    "name": "Imprimante d'etiquettes de colis",
+    "category": "Tech"
+  },
+  "target_cm": [
+    28,
+    34,
+    23
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Capot",
+      "pivot_cm": [
+        0,
+        15.5,
+        20.7
+      ],
+      "axis": "X",
+      "angle": -90
+    }
+  ],
+  "pieces": [
+    {
+      "name": "FootFL",
+      "shape": "box",
+      "bounds": [
+        -12.6,
+        -8.2,
+        -15.2,
+        -10.6,
+        0,
+        1.5
+      ],
+      "finish": "rubber",
+      "bevel": 0.2
+    },
+    {
+      "name": "FootFR",
+      "shape": "box",
+      "bounds": [
+        8.2,
+        12.6,
+        -15.2,
+        -10.6,
+        0,
+        1.5
+      ],
+      "finish": "rubber",
+      "bevel": 0.2
+    },
+    {
+      "name": "FootBL",
+      "shape": "box",
+      "bounds": [
+        -12.6,
+        -8.2,
+        10.6,
+        15.2,
+        0,
+        1.5
+      ],
+      "finish": "rubber",
+      "bevel": 0.2
+    },
+    {
+      "name": "FootBR",
+      "shape": "box",
+      "bounds": [
+        8.2,
+        12.6,
+        10.6,
+        15.2,
+        0,
+        1.5
+      ],
+      "finish": "rubber",
+      "bevel": 0.2
+    },
+    {
+      "name": "Plinth",
+      "shape": "box",
+      "bounds": [
+        -13.4,
+        13.4,
+        -16.4,
+        16.4,
+        1.2,
+        3.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "Base",
+      "shape": "box",
+      "bounds": [
+        -14,
+        14,
+        -17,
+        17,
+        3.3,
+        12.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.45,
+      "pockets": [
+        [
+          -8.6,
+          8.6,
+          -17.6,
+          -13.2,
+          8.6,
+          10.9
+        ]
+      ]
+    },
+    {
+      "name": "BayFloor",
+      "shape": "box",
+      "bounds": [
+        -12.2,
+        12.2,
+        -15.2,
+        15.2,
+        12.3,
+        13.3
+      ],
+      "finish": "graphite"
+    },
+    {
+      "name": "WallL",
+      "shape": "box",
+      "bounds": [
+        -14,
+        -12.1,
+        -16.6,
+        16.6,
+        12.3,
+        20.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "WallR",
+      "shape": "box",
+      "bounds": [
+        12.1,
+        14,
+        -16.6,
+        16.6,
+        12.3,
+        20.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "WallBack",
+      "shape": "box",
+      "bounds": [
+        -12.3,
+        12.3,
+        15,
+        17,
+        12.3,
+        20.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "FrontUpper",
+      "shape": "box",
+      "bounds": [
+        -12.3,
+        12.3,
+        -17,
+        -15.2,
+        12.3,
+        20.6
+      ],
+      "finish": "enamel",
+      "bevel": 0.25
+    },
+    {
+      "name": "OutputTray",
+      "shape": "box",
+      "bounds": [
+        -9.4,
+        9.4,
+        -17,
+        -13.2,
+        8.55,
+        8.85
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Label",
+      "shape": "box",
+      "bounds": [
+        -7.8,
+        7.8,
+        -16.9,
+        -12.6,
+        8.8,
+        9.05
+      ],
+      "finish": "ivory"
+    },
+    {
+      "name": "SlotBrow",
+      "shape": "box",
+      "bounds": [
+        -9.6,
+        9.6,
+        -17,
+        -16.5,
+        10.85,
+        11.6
+      ],
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Display",
+      "shape": "box",
+      "bounds": [
+        -5.2,
+        2.2,
+        -17,
+        -16.6,
+        15.4,
+        18.6
+      ],
+      "finish": "ivory",
+      "bevel": 0.08
+    },
+    {
+      "name": "ButtonGo",
+      "shape": "cylinder",
+      "center": [
+        5.2,
+        -16.6,
+        17
+      ],
+      "axis": "Y",
+      "r": 1.1,
+      "length": 0.8,
+      "finish": "signal",
+      "bevel": 0.08
+    },
+    {
+      "name": "ButtonFeed",
+      "shape": "cylinder",
+      "center": [
+        8.2,
+        -16.6,
+        17
+      ],
+      "axis": "Y",
+      "r": 0.8,
+      "length": 0.8,
+      "finish": "graphite",
+      "bevel": 0.06
+    },
+    {
+      "name": "Spindle",
+      "shape": "cylinder",
+      "center": [
+        0,
+        3.2,
+        16.2
+      ],
+      "axis": "X",
+      "r": 0.7,
+      "length": 22.4,
+      "finish": "steel"
+    },
+    {
+      "name": "Roll",
+      "shape": "cylinder",
+      "center": [
+        0,
+        3.2,
+        16.2
+      ],
+      "axis": "X",
+      "r": 3.8,
+      "length": 16.5,
+      "finish": "ivory",
+      "bevel": 0.1
+    },
+    {
+      "name": "BracketL",
+      "shape": "box",
+      "bounds": [
+        -12.3,
+        -10.6,
+        2.2,
+        4.2,
+        13.1,
+        16.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "BracketR",
+      "shape": "box",
+      "bounds": [
+        10.6,
+        12.3,
+        2.2,
+        4.2,
+        13.1,
+        16.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "HingePin",
+      "shape": "cylinder",
+      "center": [
+        0,
+        15.5,
+        20.7
+      ],
+      "axis": "X",
+      "r": 0.55,
+      "length": 20.4,
+      "finish": "steel"
+    },
+    {
+      "name": "HingeBarrelL",
+      "shape": "cylinder",
+      "center": [
+        -8.2,
+        15.5,
+        20.7
+      ],
+      "axis": "X",
+      "r": 1.05,
+      "length": 3.2,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "HingeBarrelR",
+      "shape": "cylinder",
+      "center": [
+        8.2,
+        15.5,
+        20.7
+      ],
+      "axis": "X",
+      "r": 1.05,
+      "length": 3.2,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "Lid",
+      "shape": "box",
+      "bounds": [
+        -14,
+        14,
+        -17,
+        15.2,
+        20.35,
+        23
+      ],
+      "finish": "enamel",
+      "bevel": 0.4,
+      "joint": "Capot"
+    },
+    {
+      "name": "LidKnuckle",
+      "shape": "cylinder",
+      "center": [
+        0,
+        15.5,
+        20.7
+      ],
+      "axis": "X",
+      "r": 1,
+      "length": 4,
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Capot"
+    },
+    {
+      "name": "LidGrip",
+      "shape": "box",
+      "bounds": [
+        -4.5,
+        4.5,
+        -17,
+        -16.55,
+        21.2,
+        22.2
+      ],
+      "finish": "graphite",
+      "bevel": 0.08,
+      "joint": "Capot"
+    }
+  ]
+}

@@ -1,0 +1,719 @@
+{
+  "recipe": "assembly",
+  "designer": "archi",
+  "title": "Station de retour des bacs",
+  "target_cm": [
+    82,
+    67,
+    124
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Volet",
+      "pivot_cm": [
+        0,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "angle": 65
+    }
+  ],
+  "pieces": [
+    {
+      "name": "ShoeFL",
+      "shape": "box",
+      "bounds": [
+        -41,
+        -34.2,
+        -33.5,
+        -27.2,
+        0,
+        15.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.32
+    },
+    {
+      "name": "ShoeFR",
+      "shape": "box",
+      "bounds": [
+        34.2,
+        41,
+        -33.5,
+        -27.2,
+        0,
+        15.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.32
+    },
+    {
+      "name": "ShoeBL",
+      "shape": "box",
+      "bounds": [
+        -41,
+        -34.2,
+        27.2,
+        33.5,
+        0,
+        15.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.32
+    },
+    {
+      "name": "ShoeBR",
+      "shape": "box",
+      "bounds": [
+        34.2,
+        41,
+        27.2,
+        33.5,
+        0,
+        15.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.32
+    },
+    {
+      "name": "Plinth",
+      "shape": "box",
+      "bounds": [
+        -39.6,
+        39.6,
+        -32,
+        32,
+        0,
+        8.4
+      ],
+      "finish": "rubber",
+      "bevel": 0.36
+    },
+    {
+      "name": "Kick",
+      "shape": "box",
+      "bounds": [
+        -33.5,
+        33.5,
+        -32.55,
+        31.7,
+        6.3,
+        17.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.2
+    },
+    {
+      "name": "Shell",
+      "shape": "box",
+      "bounds": [
+        -38.8,
+        38.8,
+        -31.55,
+        33.3,
+        5.4,
+        116.9
+      ],
+      "finish": "enamel",
+      "bevel": 0.12,
+      "pockets": [
+        [
+          -35.6,
+          35.6,
+          -29.1,
+          32.75,
+          20.2,
+          110.85
+        ],
+        [
+          -26.5,
+          26.5,
+          -33.9,
+          -26.1,
+          41.92,
+          111.32
+        ]
+      ]
+    },
+    {
+      "name": "Crown",
+      "shape": "box",
+      "bounds": [
+        -41,
+        41,
+        -33.5,
+        33.5,
+        115.15,
+        124
+      ],
+      "finish": "enamel",
+      "bevel": 0.38
+    },
+    {
+      "name": "JambL",
+      "shape": "box",
+      "bounds": [
+        -36.4,
+        -30.05,
+        -33.38,
+        -30.85,
+        34.8,
+        115.7
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "JambR",
+      "shape": "box",
+      "bounds": [
+        30.05,
+        36.4,
+        -33.38,
+        -30.85,
+        34.8,
+        115.7
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Lintel",
+      "shape": "box",
+      "bounds": [
+        -30.2,
+        30.2,
+        -33.38,
+        -31.15,
+        114.2,
+        116.85
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Sill",
+      "shape": "box",
+      "bounds": [
+        -28.6,
+        28.6,
+        -33.32,
+        -30.9,
+        35.2,
+        41.68
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Floor",
+      "shape": "box",
+      "bounds": [
+        -36.4,
+        36.4,
+        -30,
+        32.7,
+        16.8,
+        23.4
+      ],
+      "finish": "graphite",
+      "bevel": 0.1
+    },
+    {
+      "name": "Liner",
+      "shape": "box",
+      "bounds": [
+        -23,
+        23,
+        31.35,
+        33.1,
+        44,
+        76
+      ],
+      "finish": "graphite",
+      "bevel": 0.08
+    },
+    {
+      "name": "Service",
+      "shape": "box",
+      "bounds": [
+        -17,
+        17,
+        32.95,
+        33.5,
+        30,
+        108
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "Pin",
+      "shape": "cylinder",
+      "center": [
+        0,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 0.82,
+      "length": 64,
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "KnuckleF0",
+      "shape": "cylinder",
+      "center": [
+        -24.2,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.2,
+      "finish": "graphite",
+      "bevel": 0.06
+    },
+    {
+      "name": "StrapF0",
+      "shape": "box",
+      "bounds": [
+        -26.55,
+        -21.85,
+        -33.32,
+        -31.4,
+        111.55,
+        116.05
+      ],
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "KnuckleF1",
+      "shape": "cylinder",
+      "center": [
+        -8.1,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.2,
+      "finish": "graphite",
+      "bevel": 0.06
+    },
+    {
+      "name": "StrapF1",
+      "shape": "box",
+      "bounds": [
+        -10.45,
+        -5.75,
+        -33.32,
+        -31.4,
+        111.55,
+        116.05
+      ],
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "KnuckleF2",
+      "shape": "cylinder",
+      "center": [
+        8.1,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.2,
+      "finish": "graphite",
+      "bevel": 0.06
+    },
+    {
+      "name": "StrapF2",
+      "shape": "box",
+      "bounds": [
+        5.75,
+        10.45,
+        -33.32,
+        -31.4,
+        111.55,
+        116.05
+      ],
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "KnuckleF3",
+      "shape": "cylinder",
+      "center": [
+        24.2,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.2,
+      "finish": "graphite",
+      "bevel": 0.06
+    },
+    {
+      "name": "StrapF3",
+      "shape": "box",
+      "bounds": [
+        21.85,
+        26.55,
+        -33.32,
+        -31.4,
+        111.55,
+        116.05
+      ],
+      "finish": "steel",
+      "bevel": 0.06
+    },
+    {
+      "name": "KnuckleM0",
+      "shape": "cylinder",
+      "center": [
+        -16.15,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.6,
+      "finish": "graphite",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "StrapM0",
+      "shape": "box",
+      "bounds": [
+        -18.65,
+        -13.65,
+        -33.32,
+        -31.5,
+        98.4,
+        112.6
+      ],
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "KnuckleM1",
+      "shape": "cylinder",
+      "center": [
+        0,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.6,
+      "finish": "graphite",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "StrapM1",
+      "shape": "box",
+      "bounds": [
+        -2.5,
+        2.5,
+        -33.32,
+        -31.5,
+        98.4,
+        112.6
+      ],
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "KnuckleM2",
+      "shape": "cylinder",
+      "center": [
+        16.15,
+        -32.25,
+        112.6
+      ],
+      "axis": "X",
+      "r": 1.25,
+      "length": 5.6,
+      "finish": "graphite",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "StrapM2",
+      "shape": "box",
+      "bounds": [
+        13.65,
+        18.65,
+        -33.32,
+        -31.5,
+        98.4,
+        112.6
+      ],
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "Bolt0",
+      "shape": "cylinder",
+      "center": [
+        -37.6,
+        -30.3,
+        15.15
+      ],
+      "axis": "Z",
+      "r": 1.15,
+      "length": 1.7,
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Bolt1",
+      "shape": "cylinder",
+      "center": [
+        37.6,
+        -30.3,
+        15.15
+      ],
+      "axis": "Z",
+      "r": 1.15,
+      "length": 1.7,
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Bolt2",
+      "shape": "cylinder",
+      "center": [
+        -37.6,
+        30.3,
+        15.15
+      ],
+      "axis": "Z",
+      "r": 1.15,
+      "length": 1.7,
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Bolt3",
+      "shape": "cylinder",
+      "center": [
+        37.6,
+        30.3,
+        15.15
+      ],
+      "axis": "Z",
+      "r": 1.15,
+      "length": 1.7,
+      "finish": "steel",
+      "bevel": 0.05
+    },
+    {
+      "name": "Door",
+      "shape": "box",
+      "bounds": [
+        -29,
+        29,
+        -32.25,
+        -31.4,
+        41.55,
+        112.6
+      ],
+      "finish": "graphite",
+      "bevel": 0.12,
+      "joint": "Volet"
+    },
+    {
+      "name": "Handle",
+      "shape": "box",
+      "bounds": [
+        -18,
+        18,
+        -33.35,
+        -31.55,
+        48.2,
+        54.8
+      ],
+      "finish": "steel",
+      "bevel": 0.12,
+      "joint": "Volet"
+    },
+    {
+      "name": "Grip",
+      "shape": "box",
+      "bounds": [
+        -6.8,
+        6.8,
+        -33.5,
+        -32.45,
+        49,
+        54
+      ],
+      "finish": "rubber",
+      "bevel": 0.08,
+      "joint": "Volet"
+    },
+    {
+      "name": "BinL",
+      "shape": "box",
+      "bounds": [
+        -11.2,
+        -7.8,
+        -33.22,
+        -31.6,
+        66.5,
+        97.5
+      ],
+      "finish": "ivory",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "BinR",
+      "shape": "box",
+      "bounds": [
+        7.8,
+        11.2,
+        -33.22,
+        -31.6,
+        66.5,
+        97.5
+      ],
+      "finish": "ivory",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "BinT",
+      "shape": "box",
+      "bounds": [
+        -11.2,
+        11.2,
+        -33.22,
+        -31.6,
+        93.8,
+        98.2
+      ],
+      "finish": "ivory",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "BinB",
+      "shape": "box",
+      "bounds": [
+        -11.2,
+        11.2,
+        -33.22,
+        -31.6,
+        66,
+        70.8
+      ],
+      "finish": "ivory",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "LipL",
+      "shape": "box",
+      "bounds": [
+        -12,
+        -9.4,
+        -33.5,
+        -32.7,
+        68.2,
+        96.2
+      ],
+      "finish": "signal",
+      "joint": "Volet"
+    },
+    {
+      "name": "LipR",
+      "shape": "box",
+      "bounds": [
+        9.4,
+        12,
+        -33.5,
+        -32.7,
+        68.2,
+        96.2
+      ],
+      "finish": "signal",
+      "joint": "Volet"
+    },
+    {
+      "name": "LipT",
+      "shape": "box",
+      "bounds": [
+        -12,
+        12,
+        -33.5,
+        -32.7,
+        94.6,
+        99
+      ],
+      "finish": "signal",
+      "joint": "Volet"
+    },
+    {
+      "name": "LipB",
+      "shape": "box",
+      "bounds": [
+        -12,
+        12,
+        -33.5,
+        -32.7,
+        64.8,
+        69.4
+      ],
+      "finish": "signal",
+      "joint": "Volet"
+    },
+    {
+      "name": "LugL",
+      "shape": "box",
+      "bounds": [
+        -13.2,
+        -10.5,
+        -33.32,
+        -32.25,
+        78.2,
+        84.8
+      ],
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Volet"
+    },
+    {
+      "name": "LugR",
+      "shape": "box",
+      "bounds": [
+        10.5,
+        13.2,
+        -33.32,
+        -32.25,
+        78.2,
+        84.8
+      ],
+      "finish": "steel",
+      "bevel": 0.06,
+      "joint": "Volet"
+    }
+  ]
+}

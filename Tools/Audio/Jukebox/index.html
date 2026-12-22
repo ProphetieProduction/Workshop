@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="/langue/langue.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jukebox</title>
+<link rel="stylesheet" href="/workshop.css">
+<style>
+nav.on{display:flex;gap:6px;padding:10px 16px 0}
+nav.on button.act{background:var(--bleu);border-color:var(--bleu);color:#fff}
+section{display:none;padding:12px 16px 110px}section.vis{display:block}
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.filtres>*{width:auto;margin:0}.filtres input[type=text]{flex:1;min-width:180px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.carte{background:var(--pan);border-radius:12px;padding:12px;border:2px solid transparent}.carte.joue{border-color:var(--bleu)}
+.carte h3{margin:0 0 4px;color:var(--txt);font-size:16px}
+.st{font-size:12px;border-radius:999px;padding:1px 8px;background:var(--pan2)}
+.st.retenu{background:var(--vert)}.st.a-corriger{background:var(--or)}.st.elimine{background:var(--rouge)}.st.a-generer{background:#6a4fb0}
+.carte .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.carte .act button{padding:4px 9px;font-size:13px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;max-width:900px}.deux .plein{grid-column:1/-1}
+.deux input[type=number],.gen input[type=number]{width:100%!important;max-width:none!important;box-sizing:border-box}.deux,.gen{align-items:start}
+@media(max-width:700px){.deux{grid-template-columns:1fr}}
+#depot{border:2px dashed #3a3f48;border-radius:12px;padding:22px;text-align:center;color:var(--dim);margin-bottom:10px;cursor:pointer}
+#depot.sur{border-color:var(--bleu);color:var(--txt)}
+#lecteur{position:fixed;left:0;right:0;bottom:0;background:var(--pan);border-top:1px solid #000;padding:8px 16px;display:flex;gap:10px;align-items:center;z-index:5}
+#lecteur button{padding:6px 12px}#lecteur input[type=range]{margin:0}
+#titreLu{width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#barre{flex:1}
+.mini{max-width:900px}.fourn{opacity:.55}.fourn.on{opacity:1}
+.inter{width:44px;height:24px;border-radius:999px;background:#444;position:relative;padding:0;border:0;display:inline-block;vertical-align:middle}
+.inter::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.inter.on{background:var(--vert)}.inter.on::after{left:23px}
+.alerte{color:#f0b84a}.simu{color:var(--or);font-size:12px}
+.sous{background:var(--pan2);border-radius:8px;padding:6px 8px;margin:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sous .nom{flex:1;min-width:120px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.gen .plein{grid-column:1/-1}
+.statsl{display:grid;grid-template-columns:1fr 90px 28px;gap:6px;align-items:center;margin-bottom:4px}.statsl input{margin:0}
+.chk{display:flex;gap:8px;align-items:center;margin:8px 0}.chk input{width:auto;margin:0}
+.vit h3{margin:0}.vit .carte{max-width:none}
+dialog{background:var(--pan);color:var(--txt);border:1px solid #3a3f48;border-radius:12px;max-width:520px;width:92vw}
+dialog::backdrop{background:#0008}
+</style></head><body>
+<nav class="on" id="onglets">
+  <button data-s="biblio" class="act" data-i18n="jukebox.bibliotheque">Library</button>
+  <button data-s="importer" data-i18n="jukebox.importer">Import</button>
+  <button data-s="prompts" data-i18n="jukebox.prompts">Prompts</button>
+  <button data-s="gen" data-i18n="jukebox.generer">Generate</button>
+  <button data-s="fourn" data-i18n="jukebox.fournisseurs">Providers</button>
+  <button data-s="vitrine" data-i18n="jukebox.vitrine">Showcase</button>
+  <span style="flex:1"></span><button id="bAnnuler" title="Z" data-i18n="jukebox.annulerDernierGeste">Undo last action</button>
+</nav>
+
+<section id="biblio" class="vis">
+  <div class="filtres">
+    <input type="text" id="fQ" placeholder="Search (title, tags, prompt…)" data-i18n-attr="placeholder:jukebox.rechercherTitreTags">
+    <select id="fHum"><option value="" data-i18n="jukebox.toutesHumeurs">All moods</option></select>
+    <select id="fUsage"><option value="" data-i18n="jukebox.tousUsages">All uses</option></select>
+    <select id="fStat"><option value="" data-i18n="jukebox.activesSansEcartees">Active (without rejected)</option><option value="a-valider" data-i18n="jukebox.valider">To review</option><option value="retenu" data-i18n="jukebox.retenues">Kept</option><option value="a-corriger" data-i18n="jukebox.corriger">Needs fixing</option><option value="elimine" data-i18n="jukebox.ecartees">Rejected</option></select>
+  </div>
+  <div class="dim petit" id="compte"></div>
+  <div class="grille" id="grille"></div>
+</section>
+
+<section id="importer">
+  <div class="mini">
+    <h2 data-i18n="jukebox.importerMorceau">Import a track</h2>
+    <div id="depot"><span data-i18n="jukebox.glissezIciWav">Drop a .wav, .mp3, .ogg, .m4a or .flac here (or click)</span><br><b id="nomChoisi"></b></div>
+    <input type="file" id="fichier" accept=".wav,.mp3,.ogg,.m4a,.flac,audio/*" style="display:none">
+    <div class="deux">
+      <div><label data-i18n="jukebox.titre">Title</label><input type="text" id="iNom"></div>
+      <div><label data-i18n="jukebox.fournisseurOrigine">Original provider</label><input type="text" id="iFourn" list="lFourn" placeholder="Suno, Udio, other…" data-i18n-attr="placeholder:jukebox.sunoUdioAutre"></div>
+      <div><label data-i18n="jukebox.humeur">Mood</label><input type="text" id="iHum" list="lHum" placeholder="dark, epic, cheerful…" data-i18n-attr="placeholder:jukebox.sombreEpiqueJoyeux"></div>
+      <div><label data-i18n="jukebox.usage">Use</label><input type="text" id="iUsage" list="lUsage" placeholder="menu, combat, city, mars, bar, credits…" data-i18n-attr="placeholder:jukebox.menuCombatVille"></div>
+      <div><label data-i18n="jukebox.tempoBpm">Tempo (BPM)</label><input type="number" id="iBpm" min="0" max="400"></div>
+      <div><label data-i18n="jukebox.dureeCalculee">Duration (computed)</label><input type="text" id="iDuree" readonly></div>
+      <div class="plein"><label data-i18n="jukebox.tagsSeparesVirgules">Tags (comma-separated)</label><input type="text" id="iTags"></div>
+      <div class="plein"><label data-i18n="jukebox.promptQuiProduit">Prompt that produced it</label><textarea id="iPrompt"></textarea></div>
+      <div class="plein"><label data-i18n="jukebox.lierFichePrompt">Link to a prompt card (“to generate”)</label><select id="iLien"><option value="" data-i18n="jukebox.aucune">None</option></select></div>
+    </div>
+    <button class="pri" id="bImporter" data-i18n="jukebox.importer2">Import</button>
+    <datalist id="lFourn"></datalist><datalist id="lHum"></datalist><datalist id="lUsage"></datalist>
+  </div>
+</section>
+
+<section id="prompts">
+  <div class="mini pan" style="margin-bottom:14px">
+    <h2 data-i18n="jukebox.nouveauPromptMusical">New music prompt</h2>
+    <div class="deux">
+      <div class="plein"><label data-i18n="jukebox.nomFiche">Card name</label><input type="text" id="pNom"></div>
+      <div class="plein"><label data-i18n="jukebox.promptTexteLibre">Prompt (free text)</label><textarea id="pTexte" placeholder="E.g.: slow brass fanfare, Martian colony vibe at sunrise…" data-i18n-attr="placeholder:jukebox.fanfareLenteCuivres"></textarea></div>
+      <div><label data-i18n="jukebox.style">Style</label><input type="text" id="pStyle" placeholder="synthwave, orchestral…" data-i18n-attr="placeholder:jukebox.synthwaveOrchestral"></div>
+      <div><label data-i18n="jukebox.instruments">Instruments</label><input type="text" id="pInstr" placeholder="brass, bass, pad…" data-i18n-attr="placeholder:jukebox.cuivresBassePad"></div>
+      <div><label data-i18n="jukebox.tempoBpm2">Tempo (BPM)</label><input type="number" id="pBpm" min="0" max="400"></div>
+      <div><label data-i18n="jukebox.dureeVoulueSecondes">Target duration (seconds)</label><input type="number" id="pDuree" min="0"></div>
+      <div><label data-i18n="jukebox.humeur2">Mood</label><input type="text" id="pHum" list="lHum"></div>
+      <div><label data-i18n="jukebox.usagePrevu">Intended use</label><input type="text" id="pUsage" list="lUsage"></div>
+    </div>
+    <button class="pri" id="bPrompt" data-i18n="jukebox.sauvegarderFiche">Save the card</button>
+  </div>
+  <h2 data-i18n="jukebox.generer2">To generate</h2><div class="dim petit" data-i18n="jukebox.fichesPromptsSans">Prompt cards without audio. Copy the prompt to a provider, then import the track and link it to the card.</div>
+  <div class="grille" id="grillePrompts" style="margin-top:10px"></div>
+  <h2 style="margin-top:20px" data-i18n="jukebox.fichesDejaLiees">Cards already linked</h2>
+  <div class="grille" id="grilleLiees" style="margin-top:10px"></div>
+</section>
+
+<section id="gen">
+  <div class="mini pan">
+    <h2 data-i18n="jukebox.genererMorceau">Generate a track</h2>
+    <p class="dim petit" id="genAide"></p>
+    <div class="gen">
+      <div class="plein"><label data-i18n="jukebox.fournisseurMusiqueActif">Music provider (active)</label><select id="gFourn"></select></div>
+      <div class="plein"><label data-i18n="jukebox.partirFichePrompt">From a prompt card (optional)</label><select id="gFiche"><option value="" data-i18n="jukebox.aucuneEcrireDessous">None: write below</option></select></div>
+      <div class="plein"><label data-i18n="jukebox.prompt">Prompt</label><textarea id="gPrompt" placeholder="E.g.: slow brass fanfare, Martian colony at sunrise…" data-i18n-attr="placeholder:jukebox.fanfareLenteCuivres2"></textarea></div>
+      <div><label data-i18n="jukebox.dureeVoulueSecondes2">Target duration (seconds)</label><input type="number" id="gDuree" min="1" max="600" value="4"></div>
+      <div><label data-i18n="jukebox.tempoBpm3">Tempo (BPM)</label><input type="number" id="gBpm" min="0" max="400"></div>
+      <div><label data-i18n="jukebox.variantes">Variants (0 to 4)</label><input type="number" id="gVar" min="0" max="4" value="0"></div>
+      <div class="chk"><input type="checkbox" id="gStems"><label for="gStems" style="margin:0" data-i18n="jukebox.separerStems">Split into stems</label></div>
+    </div>
+    <div id="gEst" class="petit" style="margin:8px 0;min-height:20px"></div>
+    <div class="ligne"><button id="bEstimer" data-i18n="jukebox.estimerCout">Estimate the cost</button><button class="pri" id="bGenerer" data-i18n="jukebox.generer3">Generate</button><span id="gEtat" class="dim petit"></span></div>
+  </div>
+</section>
+
+<section id="fourn">
+  <div class="mini">
+    <h2 data-i18n="jukebox.fournisseurs2">Providers</h2>
+    <p class="dim" data-i18n="jukebox.tousSontDesactives">All are disabled by default: stage 1 works without an account or token. The “Simulated” provider lets you try the whole chain without network or credits. Keys are never stored here (environment variable or local file outside the repo).</p>
+    <table id="tFourn"></table>
+  </div>
+</section>
+
+<section id="vitrine">
+  <div class="mini vit">
+    <h2 data-i18n="jukebox.vitrineQuiEte">Showcase: what was made with the credits</h2>
+    <p class="dim petit" data-i18n="jukebox.fournisseurMorceauxDuree">Per provider: the tracks, the duration, the credits spent. To show partners, with Steve's approval. Simulated tries are marked.</p>
+    <div id="vitC"></div>
+  </div>
+</section>
+
+<div id="lecteur">
+  <button id="bPrec" title="Previous track" data-i18n-attr="title:jukebox.piecePrecedente">⏮</button><button id="bPlay" title="Space" data-i18n-attr="title:jukebox.espace">▶</button><button id="bSuiv" title="N: next track" data-i18n-attr="title:jukebox.pieceSuivante">⏭</button>
+  <div id="titreLu" class="dim" data-i18n="jukebox.aucunePiece">No track</div>
+  <span class="petit dim" id="tpsA">0:00</span><input type="range" id="barre" min="0" max="1000" value="0"><span class="petit dim" id="tpsB">0:00</span>
+  <button id="bBoucle" title="L" data-i18n="jukebox.boucle">Loop</button>
+  <span title="Volume (up/down)" data-i18n-attr="title:jukebox.volumeHautBas">🔊</span><input type="range" id="vol" min="0" max="100" value="80" style="width:90px">
+</div>
+<audio id="aud" preload="metadata"></audio>
+<dialog id="dlg" style="max-width:640px"><h2 id="dlgT"></h2><div id="dlgC"></div><div class="ligne" style="margin-top:10px;justify-content:flex-end"><button id="dlgNon" data-i18n="jukebox.fermer">Close</button><button class="pri" id="dlgOui" data-i18n="jukebox.enregistrer">Save</button></div></dialog>
+
+<script src="/workshop.js"></script>
+<script src="/validation-barre.js"></script><!-- lien profond #element/<cible>&validation=<id> (noyau/public/validation-barre.js) -->
+<script>
+const tj = (k, v) => Langue.t('jukebox.' + k, v); // langue de l'interface (noyau/langue)
+const NOMS_ST_CLES = { 'a-valider': 'aValider', retenu: 'retenu', 'a-corriger': 'aCorriger', elimine: 'elimine', 'a-generer': 'aGenerer' };
+const NOMS_ST = new Proxy({}, { get: (o, k) => (NOMS_ST_CLES[k] ? tj('st.' + NOMS_ST_CLES[k]) : undefined) });
+// Suggestions (pastilles) : dans la langue de l'interface ; les valeurs déjà saisies restent telles quelles.
+const SUG = { fr: { ctx: ['menu', 'combat', 'ville', 'mars', 'bar', 'générique', 'exploration', 'poursuite', 'dialogue', 'crédits'], stats: ['energie', 'intensite', 'tension', 'calme'] },
+  en: { ctx: ['menu', 'combat', 'city', 'mars', 'bar', 'generic', 'exploration', 'chase', 'dialogue', 'credits'], stats: ['energy', 'intensity', 'tension', 'calm'] } };
+const sugL = () => SUG[Langue.code] || SUG.en;
+let pieces = [], prompts = [], file = null, dureeFichier = null, courant = -1, liste = [], boucle = false, fournis = [];
+const aud = $('aud');
+
+function fmt(s) { if (s === null || s === undefined || !isFinite(s)) return '–'; s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function tagsDe(a) { return (a.tags || []).map(t => '<span class="etiq">' + esc(t) + '</span>').join(''); }
+// Mémoire des choix (kit du noyau : memLire / memEcrire)
+const M = { lire: (k, d) => memLire('jukebox_' + k, d), ecrire: (k, v) => memEcrire('jukebox_' + k, v) };
+
+async function charger() {
+  const r = await api('/api/pieces'); pieces = r.pieces; prompts = r.prompts;
+  $('bAnnuler').disabled = !r.annulable; $('bAnnuler').textContent = r.annulable ? tj('annulerGesteN', { n: r.annulable }) : tj('annulerGeste');
+  remplirListes(); dessiner(); dessinerPrompts(); remplirLiens(); remplirFiches();
+}
+function valeurs(champ) { return [...new Set(pieces.concat(prompts).map(a => (a[champ] || '').toLowerCase()).filter(Boolean))].sort(); }
+function remplirListes() {
+  const garde = (id, vals, tout) => { const s = $(id), v = s.value || M.lire('f_' + id, ''); s.innerHTML = '<option value="">' + tout + '</option>' + vals.map(x => '<option>' + esc(x) + '</option>').join(''); s.value = v; if (s.value !== v) s.value = ''; };
+  garde('fHum', valeurs('humeur'), esc(tj('toutesHumeursOpt'))); garde('fUsage', valeurs('usage'), esc(tj('tousUsagesOpt')));
+  $('lHum').innerHTML = valeurs('humeur').map(x => '<option value="' + esc(x) + '">').join('');
+  $('lUsage').innerHTML = sugL().ctx.slice(0, 6).concat(valeurs('usage')).map(x => '<option value="' + esc(x) + '">').join('');
+  $('lFourn').innerHTML = [...new Set(['Suno', 'Udio', 'ElevenLabs Music', 'Stable Audio'].concat(pieces.map(a => a.fournisseur).filter(Boolean)))].map(x => '<option value="' + esc(x) + '">').join('');
+}
+function remplirLiens() {
+  const s = $('iLien'), v = s.value;
+  s.innerHTML = '<option value="">' + esc(tj('aucuneOpt')) + '</option>' + prompts.filter(p => p.statut === 'a-generer').map(p => '<option value="' + esc(p.chemin) + '">' + esc(p.nom) + '</option>').join('');
+  s.value = v;
+}
+function remplirFiches() {
+  const s = $('gFiche'), v = s.value;
+  s.innerHTML = '<option value="">' + esc(tj('aucuneEcrire')) + '</option>' + prompts.filter(p => p.statut === 'a-generer').map(p => '<option value="' + esc(p.chemin) + '">' + esc(p.nom) + '</option>').join('');
+  s.value = v;
+}
+
+function filtrer() {
+  const q = $('fQ').value.toLowerCase().trim(), h = $('fHum').value, u = $('fUsage').value, s = $('fStat').value;
+  return pieces.filter(a => {
+    if (s ? a.statut !== s : a.statut === 'elimine') return false;
+    if (h && (a.humeur || '').toLowerCase() !== h) return false;
+    if (u && (a.usage || '').toLowerCase() !== u) return false;
+    if (q && !(a.nom + ' ' + (a.tags || []).join(' ') + ' ' + (a.contextes || []).join(' ') + ' ' + (a.prompt || '') + ' ' + (a.humeur || '') + ' ' + (a.usage || '') + ' ' + (a.fournisseur || '')).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function dessiner() {
+  liste = filtrer();
+  $('compte').textContent = tj('compte', { n: liste.length, t: pieces.length });
+  $('grille').innerHTML = liste.length ? liste.map((a, i) => {
+    const lu = courant >= 0 && liste[courant] && liste[courant].chemin === a.chemin;
+    const nv = (a.variantes || []).length, ns = (a.stems || []).length;
+    const bad = [a.boucle ? tj('badge.boucle') : '', nv ? tj('badge.variantes', { n: nv }) : '', ns ? tj('badge.stems', { n: ns }) : '', a.generation && a.generation.simule ? tj('badge.simule') : ''].filter(Boolean);
+    const stats = Object.keys(a.stats || {}).map(k => esc(k) + ' ' + esc(a.stats[k])).join(' · ');
+    return '<div class="carte' + (lu ? ' joue' : '') + '" data-i="' + i + '"><h3>' + esc(a.nom) + ' <span class="st ' + esc(a.statut) + '">' + esc(NOMS_ST[a.statut] || a.statut) + '</span></h3>' +
+      '<div class="petit dim">' + [a.humeur, a.bpm ? a.bpm + ' BPM' : '', a.usage, a.fournisseur].filter(Boolean).map(esc).concat('<span data-d="' + i + '">' + fmt(a.duree) + '</span>').join(' · ') + '</div>' +
+      (bad.length ? '<div class="petit coche">' + bad.map(esc).join(' · ') + '</div>' : '') +
+      '<div>' + tagsDe(a) + '</div>' +
+      ((a.contextes || []).length ? '<div class="petit dim">' + esc(tj('vaAvec', { x: a.contextes.join(', ') })) + '</div>' : '') +
+      ((a.contextes_interdits || []).length ? '<div class="petit dim">' + esc(tj('pasPour', { x: a.contextes_interdits.join(', ') })) + '</div>' : '') +
+      (stats ? '<div class="petit dim">' + stats + '</div>' : '') +
+      (a.note && a.statut === 'a-corriger' ? '<div class="petit manque">' + esc(tj('noteX', { x: a.note })) + '</div>' : '') +
+      '<div class="act"><button class="ok" data-a="play">' + esc(tj('b.ecouter')) + '</button><button data-a="modif">' + esc(tj('b.modifTags')) + '</button><button data-a="sous">' + esc(tj('b.sous')) + '</button>' +
+      (a.statut !== 'retenu' ? '<button data-a="retenir">' + esc(tj('b.retenir')) + '</button>' : '') +
+      (a.lien_prompt ? '<button data-a="delier">' + esc(tj('b.delier')) + '</button>' : '') +
+      (a.statut === 'elimine' ? '<button data-a="rouvrir">' + esc(tj('b.rouvrir')) + '</button>' : '<button data-a="corriger">' + esc(tj('b.corriger')) + '</button><button class="mal" data-a="ecarter" title="' + esc(tj('b.maintenir2')) + '">' + esc(tj('b.ecarter')) + '</button>') +
+      (a.prompt ? '<button data-a="copier">' + esc(tj('b.copier')) + '</button>' : '') + '</div></div>';
+  }).join('') : '<p class="dim">' + esc(tj('rienAfficher')) + '</p>';
+  // Éliminer = maintenir 2 s (kit : maintenir)
+  document.querySelectorAll('#grille button[data-a=ecarter]').forEach(b => {
+    const a = liste[+b.closest('.carte').dataset.i];
+    maintenir(b, () => geste(a.chemin, 'ecarter', 'Musique'), { aide: tj('aideEcarter') });
+  });
+  // durées manquantes : calculées, puis ENREGISTRÉES dans la fiche
+  liste.forEach((a, i) => { if (a.duree === null || a.duree === undefined) dureeDe(a).then(d => {
+    const e = document.querySelector('[data-d="' + i + '"]'); if (e) e.textContent = fmt(d);
+    if (d !== null && isFinite(d)) { a.duree = Math.round(d * 100) / 100; api('/api/duree', { chemin: a.chemin, duree: d }).catch(() => {}); }
+  }); });
+}
+function dureeDe(a) { return dureeUrl(a.fichier_abs); }
+function dureeUrl(abs) {
+  return new Promise(ok => { if (!abs) return ok(null); const t = new Audio(); t.preload = 'metadata'; t.onloadedmetadata = () => ok(t.duration); t.onerror = () => ok(null); t.src = urlFichier(abs); });
+}
+function dureeFichierLocal(f) {
+  return new Promise(ok => { const t = new Audio(), u = URL.createObjectURL(f); t.preload = 'metadata'; t.onloadedmetadata = () => { URL.revokeObjectURL(u); ok(t.duration); }; t.onerror = () => { URL.revokeObjectURL(u); ok(null); }; t.src = u; });
+}
+
+// ---- Lecteur ----
+function jouerFichier(abs, titre) {
+  if (!abs) return toast(tj('aucunAudio'));
+  aud.src = urlFichier(abs); aud.play().catch(() => {}); $('titreLu').textContent = titre; $('titreLu').classList.remove('dim');
+}
+function jouer(i) {
+  const a = liste[i]; if (!a || !a.fichier_abs) return toast(tj('aucunAudioPiece'));
+  courant = i; jouerFichier(a.fichier_abs, a.nom);
+  document.querySelectorAll('.carte').forEach(c => c.classList.toggle('joue', c.dataset.i == i));
+}
+function suivante(sens) { if (!liste.length) return; jouer(((courant < 0 ? (sens > 0 ? -1 : 0) : courant) + (sens || 1) + liste.length) % liste.length); }
+$('bPlay').onclick = () => { if (!aud.src) return suivante(1); aud.paused ? aud.play() : aud.pause(); };
+$('bSuiv').onclick = () => suivante(1); $('bPrec').onclick = () => suivante(-1);
+function poserBoucle(v) { boucle = v; aud.loop = boucle; $('bBoucle').classList.toggle('pri', boucle); M.ecrire('boucle', boucle); }
+$('bBoucle').onclick = () => poserBoucle(!boucle);
+$('vol').oninput = () => { aud.volume = $('vol').value / 100; M.ecrire('vol', +$('vol').value); };
+aud.onplay = () => $('bPlay').textContent = '⏸'; aud.onpause = () => $('bPlay').textContent = '▶';
+aud.onended = () => { if (!boucle) suivante(1); };
+aud.ontimeupdate = () => { if (aud.duration) { $('barre').value = aud.currentTime / aud.duration * 1000; $('tpsA').textContent = fmt(aud.currentTime); $('tpsB').textContent = fmt(aud.duration); } };
+$('barre').oninput = () => { if (aud.duration) aud.currentTime = $('barre').value / 1000 * aud.duration; };
+document.addEventListener('keydown', e => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || $('dlg').open || document.querySelector('.at-modale')) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ') { e.preventDefault(); $('bPlay').click(); }
+  else if (k === 'n') suivante(1); else if (k === 'p') suivante(-1); else if (k === 'l') $('bBoucle').click(); else if (k === 'z') annuler();
+  else if (e.key === 'ArrowRight') aud.currentTime += 5; else if (e.key === 'ArrowLeft') aud.currentTime -= 5;
+  else if (e.key === 'ArrowUp') { e.preventDefault(); $('vol').value = Math.min(100, +$('vol').value + 5); $('vol').oninput(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); $('vol').value = Math.max(0, +$('vol').value - 5); $('vol').oninput(); }
+});
+
+// ---- Gestes sur la bibliothèque ----
+async function geste(chemin, g, rayon, note) {
+  try {
+    const r = await api('/api/statut', { chemin, geste: g, rayon, note });
+    // une pièce écartée qui joue encore : on arrête la lecture (le morceau n'est plus dans la liste)
+    if (g === 'ecarter' && courant >= 0 && liste[courant] && liste[courant].chemin === chemin) {
+      aud.pause(); aud.removeAttribute('src'); aud.load(); courant = -1;
+      $('titreLu').textContent = tj('aucunePieceLue'); $('titreLu').classList.add('dim');
+    }
+    await charger(); toast(r && r.base ? tj('faitBase', { x: r.base.phrase }) : tj('faitZ'));
+  } catch (e) { toast(tj('erreur', { e: e.message })); }
+}
+async function annuler() { try { const r = await api('/api/annuler', {}); toast(r.ok ? tj('gesteAnnule') : tj('rienAnnuler')); await charger(); await vitrine(); } catch (e) { toast(tj('erreur', { e: e.message })); } }
+$('bAnnuler').onclick = annuler;
+function copier(t) { (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast(tj('promptCopie')), () => { const x = document.createElement('textarea'); x.value = t; document.body.appendChild(x); x.select(); document.execCommand('copy'); x.remove(); toast(tj('promptCopie')); }); }
+async function corriger(a, rayon) { // « à corriger » : fenêtre avec note obligatoire (kit : modale)
+  const r = await modale({ titre: tj('corr.titre', { x: a.nom }), texte: tj('corr.texte'), note: { obligatoire: true, placeholder: tj('corr.ph') }, ok: tj('corr.ok') });
+  if (r) await geste(a.chemin, 'corriger', rayon, r.note);
+}
+
+// Fenêtre d'édition (<dialog>) : sauve et referme (principe 5)
+function dialogue(titre, html, ok, avant) {
+  $('dlgT').textContent = titre; $('dlgC').innerHTML = html; if (avant) avant(); $('dlg').showModal();
+  $('dlgNon').onclick = () => $('dlg').close();
+  $('dlgOui').style.display = ok ? '' : 'none'; $('dlgNon').textContent = ok ? tj('annuler') : tj('fermerDlg');
+  $('dlgOui').onclick = async () => { try { await ok(); $('dlg').close(); } catch (e) { toast(tj('erreur', { e: e.message })); } };
+}
+const lstv = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+function statsDe(t) { const o = {}; for (const l of t.split('\n')) { const i = l.indexOf('='); if (i > 0) { const k = l.slice(0, i).trim(), v = l.slice(i + 1).trim(); if (k && v !== '') o[k] = v; } } return o; }
+async function modifier(a, rayon) {
+  const prom = rayon === 'Musique-prompts';
+  let sug = { tags: [], contextes: [], contextes_interdits: [], cles_stats: [] };
+  try { sug = await api('/api/noyau/suggestions?type=musique'); } catch (e) { /* sans suggestions */ }
+  const st = Object.keys(a.stats || {}).map(k => k + ' = ' + a.stats[k]).join('\n');
+  dialogue(tj('modif.titre', { x: a.nom }), '<label>' + esc(tj('modif.titreChamp')) + '</label><input type="text" id="mNom" value="' + esc(a.nom) + '"><label>' + esc(tj('modif.humeur')) + '</label><input type="text" id="mHum" value="' + esc(a.humeur) + '">' +
+    '<label>' + esc(tj('modif.usage')) + '</label><input type="text" id="mUsage" value="' + esc(a.usage) + '"><label>BPM</label><input type="number" id="mBpm" value="' + esc(a.bpm) + '">' +
+    '<label>' + esc(tj('modif.tags')) + '</label><input type="text" id="mTags" value="' + esc((a.tags || []).join(', ')) + '"><div id="sTags"></div>' +
+    (prom ? '' : '<label>' + esc(tj('modif.ctx')) + '</label><input type="text" id="mCtx" value="' + esc((a.contextes || []).join(', ')) + '"><div id="sCtx"></div>' +
+      '<label>' + esc(tj('modif.non')) + '</label><input type="text" id="mNon" value="' + esc((a.contextes_interdits || []).join(', ')) + '"><div id="sNon"></div>' +
+      '<label>' + esc(tj('modif.stats')) + '</label><textarea id="mStats" placeholder="energy = 7">' + esc(st) + '</textarea><div id="sSt"></div>' +
+      '<div class="chk"><input type="checkbox" id="mBoucle"' + (a.boucle ? ' checked' : '') + '><label for="mBoucle" style="margin:0">' + esc(tj('modif.boucle')) + '</label></div>') +
+    '<label>Prompt</label><textarea id="mPrompt">' + esc(a.prompt) + '</textarea>',
+    async () => {
+      const champs = { nom: $('mNom').value, humeur: $('mHum').value, usage: $('mUsage').value, bpm: $('mBpm').value, tags: $('mTags').value, prompt: $('mPrompt').value };
+      if (!prom) Object.assign(champs, { contextes: $('mCtx').value, contextes_interdits: $('mNon').value, stats: statsDe($('mStats').value), boucle: $('mBoucle').checked });
+      await api('/api/maj', { chemin: a.chemin, rayon, champs }); await charger(); toast(tj('enregistre'));
+    },
+    () => { // pastilles de suggestions (kit)
+      const g = id => $(id), val = id => lstv(g(id).value);
+      const m1 = pastilles(g('sTags'), (sug.tags || []).concat(valeurs('humeur')), { deja: () => val('mTags'), onChoisir: v => ajouterAuChamp(g('mTags'), v) });
+      g('mTags').addEventListener('input', () => m1());
+      if (prom) return;
+      const m2 = pastilles(g('sCtx'), [...new Set((sug.contextes || []).concat(sugL().ctx))], { deja: () => val('mCtx'), onChoisir: v => ajouterAuChamp(g('mCtx'), v) });
+      const m3 = pastilles(g('sNon'), [...new Set((sug.contextes_interdits || []).concat(sugL().ctx))], { deja: () => val('mNon'), onChoisir: v => ajouterAuChamp(g('mNon'), v) });
+      const cles = () => Object.keys(statsDe(g('mStats').value));
+      const m4 = pastilles(g('sSt'), [...new Set((sug.cles_stats || []).concat(sugL().stats))], { deja: cles, onChoisir: v => { const t = g('mStats'); t.value = (t.value.trim() ? t.value.replace(/\s+$/, '') + '\n' : '') + v + ' = '; t.focus(); m4(); } });
+      g('mCtx').addEventListener('input', () => m2()); g('mNon').addEventListener('input', () => m3()); g('mStats').addEventListener('input', () => m4());
+    });
+}
+
+// ---- Variantes et stems ----
+function lignesSous(a) {
+  const l = (x, type) => '<div class="sous"><span class="nom">' + esc(x.nom || x.role) + (type === 'stem' ? ' <span class="etiq">' + esc(x.role) + '</span>' : '') + '</span><span class="petit dim">' + fmt(x.duree) + '</span><button data-j="' + esc(x.fichier_abs) + '" data-t="' + esc(x.nom || x.role) + '">▶</button></div>';
+  return (a.variantes || []).map(x => l(x, 'v')).join('') + (a.stems || []).map(x => l(x, 'stem')).join('');
+}
+function sousDialogue(a) {
+  dialogue(tj('sous.titre', { x: a.nom }),
+    '<p class="dim petit">' + esc(tj('sous.aide')) + '</p>' +
+    '<div id="sousListe">' + (lignesSous(a) || '<p class="dim petit">' + esc(tj('sous.aucun')) + '</p>') + '</div>' +
+    '<h3>' + esc(tj('sous.ajouter')) + '</h3><div class="ligne"><select id="sRole" style="width:auto"><option value="variante">' + esc(tj('sous.variante')) + '</option><option value="stem">Stem</option></select>' +
+    '<input type="text" id="sStem" placeholder="' + esc(tj('sous.nomStem')) + '" style="display:none"><input type="file" id="sFichier" accept=".wav,.mp3,.ogg,.m4a,.flac,audio/*"></div>' +
+    '<div class="ligne" style="margin-top:6px"><button class="pri" id="sAjout">' + esc(tj('sous.ajoutFichier')) + '</button></div>', null, () => {
+      $('dlgC').onclick = e => { const b = e.target.closest('button[data-j]'); if (b) jouerFichier(b.dataset.j, a.nom + ' : ' + b.dataset.t); };
+      $('sRole').onchange = () => $('sStem').style.display = $('sRole').value === 'stem' ? '' : 'none';
+      $('sAjout').onclick = async () => {
+        const f = $('sFichier').files[0]; if (!f) return toast(tj('sous.choisirAudio'));
+        const role = $('sRole').value; if (role === 'stem' && !$('sStem').value.trim()) return toast(tj('sous.nommerStem'));
+        $('sAjout').disabled = true;
+        try {
+          const d = await dureeFichierLocal(f);
+          await api('/api/annexe', { piece: a.chemin, role, stem: $('sStem').value, nomFichier: f.name, nom: f.name.replace(/\.[^.]+$/, ''), base64: await fichierEnBase64(f), duree: d });
+          await charger(); const n = pieces.find(x => x.chemin === a.chemin); if (n) { a = n; $('sousListe').innerHTML = lignesSous(a); }
+          $('sFichier').value = ''; $('sStem').value = ''; toast(tj('ajouteZ'));
+        } catch (e) { toast(tj('erreur', { e: e.message }), 6000); } finally { $('sAjout').disabled = false; }
+      };
+    });
+}
+
+$('grille').onclick = e => {
+  const b = e.target.closest('button'); const c = e.target.closest('.carte'); if (!c) return; const i = +c.dataset.i, a = liste[i];
+  if (!b) return; const g = b.dataset.a;
+  if (g === 'play') jouer(i); else if (g === 'copier') copier(a.prompt); else if (g === 'modif') modifier(a, 'Musique');
+  else if (g === 'sous') sousDialogue(a);
+  else if (g === 'corriger') corriger(a, 'Musique');
+  else if (g === 'ecarter') { /* géré par « maintenir » */ }
+  else if (g === 'delier') api('/api/delier', { piece: a.chemin }).then(() => charger()).then(() => toast(tj('delieZ'))).catch(er => toast(tj('erreur', { e: er.message })));
+  else geste(a.chemin, g === 'retenir' ? 'retenir' : 'rouvrir', 'Musique');
+};
+['fQ', 'fHum', 'fUsage', 'fStat'].forEach(id => $(id).oninput = () => { if (id !== 'fQ') M.ecrire('f_' + id, $(id).value); dessiner(); });
+
+// ---- Importer ----
+const depot = $('depot');
+depot.onclick = () => $('fichier').click();
+depot.ondragover = e => { e.preventDefault(); depot.classList.add('sur'); }; depot.ondragleave = () => depot.classList.remove('sur');
+depot.ondrop = e => { e.preventDefault(); depot.classList.remove('sur'); if (e.dataTransfer.files[0]) choisir(e.dataTransfer.files[0]); };
+$('fichier').onchange = () => { if ($('fichier').files[0]) choisir($('fichier').files[0]); };
+function choisir(f) {
+  if (!/\.(wav|mp3|ogg|m4a|flac)$/i.test(f.name)) return toast(tj('formatRefuse'));
+  file = f; dureeFichier = null; $('nomChoisi').textContent = f.name + ' (' + (f.size / 1048576).toFixed(1) + ' ' + tj('mo') + ')';
+  if (!$('iNom').value) $('iNom').value = f.name.replace(/\.[^.]+$/, '');
+  $('iDuree').value = tj('calcul');
+  dureeFichierLocal(f).then(d => { dureeFichier = d; $('iDuree').value = d === null ? tj('inconnue') : fmt(d); });
+}
+$('iLien').onchange = () => { const p = prompts.find(x => x.chemin === $('iLien').value); if (!p) return;
+  if (!$('iPrompt').value) $('iPrompt').value = p.prompt || ''; if (!$('iHum').value) $('iHum').value = p.humeur || '';
+  if (!$('iUsage').value) $('iUsage').value = p.usage || ''; if (!$('iBpm').value && p.bpm) $('iBpm').value = p.bpm; if (!$('iNom').value) $('iNom').value = p.nom;
+  if (!$('iTags').value) $('iTags').value = (p.tags || []).join(', '); };
+$('bImporter').onclick = async () => {
+  if (!file) return toast(tj('choisirAudioAvant'));
+  $('bImporter').disabled = true;
+  try {
+    const base64 = await fichierEnBase64(file);
+    await api('/api/importer', { nom: $('iNom').value, nomFichier: file.name, base64, humeur: $('iHum').value, usage: $('iUsage').value, bpm: $('iBpm').value,
+      duree: dureeFichier, tags: $('iTags').value, fournisseur: $('iFourn').value, prompt: $('iPrompt').value, lienPrompt: $('iLien').value });
+    // mémoire : le fournisseur, l'humeur et l'usage servent souvent à toute une série
+    M.ecrire('imp', { fourn: $('iFourn').value, hum: $('iHum').value, usage: $('iUsage').value });
+    toast(tj('importe')); file = null; dureeFichier = null; $('nomChoisi').textContent = '';
+    ['iNom', 'iBpm', 'iTags', 'iPrompt', 'iDuree'].forEach(id => $(id).value = ''); $('iLien').value = ''; $('fichier').value = '';
+    await charger(); ouvrir('biblio');
+  } catch (e) { toast(tj('erreur', { e: e.message }), 6000); } finally { $('bImporter').disabled = false; }
+};
+
+// ---- Prompts ----
+$('bPrompt').onclick = async () => {
+  try {
+    await api('/api/prompt/creer', { nom: $('pNom').value, prompt: $('pTexte').value, style: $('pStyle').value, instruments: $('pInstr').value, bpm: $('pBpm').value,
+      duree_voulue: $('pDuree').value, humeur: $('pHum').value, usage: $('pUsage').value, tags: [$('pStyle').value, $('pHum').value].filter(Boolean).join(',') });
+    M.ecrire('prm', { hum: $('pHum').value, usage: $('pUsage').value, style: $('pStyle').value });
+    ['pNom', 'pTexte', 'pInstr', 'pBpm', 'pDuree'].forEach(id => $(id).value = ''); toast(tj('ficheSauvee')); await charger();
+  } catch (e) { toast(tj('erreur', { e: e.message })); }
+};
+function cartePrompt(p, i, liee) {
+  const lien = liee ? pieces.find(x => x.chemin === p.lien_piece) : null;
+  return '<div class="carte" data-p="' + i + '"><h3>' + esc(p.nom) + ' <span class="st ' + esc(p.statut) + '">' + esc(NOMS_ST[p.statut] || p.statut) + '</span></h3>' +
+    '<div class="petit dim">' + [p.style, p.instruments, p.bpm ? p.bpm + ' BPM' : '', p.duree_voulue ? tj('sVoulues', { n: p.duree_voulue }) : '', p.humeur, p.usage].filter(Boolean).map(esc).join(' · ') + '</div>' +
+    '<div class="petit" style="margin:6px 0;white-space:pre-wrap">' + esc(p.prompt) + '</div>' + (lien ? '<div class="petit coche">' + esc(tj('lieA', { x: lien.nom })) + '</div>' : '') +
+    '<div class="act"><button class="pri" data-a="copier">' + esc(tj('b.copier')) + '</button>' + (liee ? '' : '<button data-a="generer">' + esc(tj('b.generer')) + '</button><button data-a="importer">' + esc(tj('b.importer')) + '</button>') + '<button data-a="modif">' + esc(tj('b.modifier')) + '</button>' +
+    (p.statut === 'elimine' ? '<button data-a="rouvrir">' + esc(tj('b.rouvrir')) + '</button>' : '<button class="mal" data-a="ecarter" title="' + esc(tj('b.maintenir2')) + '">' + esc(tj('b.ecarter')) + '</button>') + '</div></div>';
+}
+let lAGen = [], lLiees = [];
+function dessinerPrompts() {
+  lAGen = prompts.filter(p => p.statut === 'a-generer'); lLiees = prompts.filter(p => p.statut !== 'a-generer' && p.statut !== 'elimine');
+  $('grillePrompts').innerHTML = lAGen.length ? lAGen.map((p, i) => cartePrompt(p, i, false)).join('') : '<p class="dim">' + esc(tj('aucunPrompt')) + '</p>';
+  $('grilleLiees').innerHTML = lLiees.length ? lLiees.map((p, i) => cartePrompt(p, i, true)).join('') : '<p class="dim">' + esc(tj('aucuneLiee')) + '</p>';
+  [['grillePrompts', () => lAGen], ['grilleLiees', () => lLiees]].forEach(([id, f]) => document.querySelectorAll('#' + id + ' button[data-a=ecarter]').forEach(b => {
+    const p = f()[+b.closest('.carte').dataset.p]; maintenir(b, () => geste(p.chemin, 'ecarter', 'Musique-prompts'), { aide: tj('aideEcarter2') });
+  }));
+}
+function clicPrompt(liste_) { return e => {
+  const b = e.target.closest('button'), c = e.target.closest('.carte'); if (!b || !c) return; const p = liste_()[+c.dataset.p], g = b.dataset.a;
+  if (g === 'copier') copier(p.prompt); else if (g === 'modif') modifier(p, 'Musique-prompts');
+  else if (g === 'importer') { $('iLien').value = p.chemin; $('iLien').onchange(); ouvrir('importer'); }
+  else if (g === 'generer') { $('gFiche').value = p.chemin; $('gFiche').onchange(); ouvrir('gen'); }
+  else if (g === 'ecarter') { /* maintenir */ }
+  else geste(p.chemin, 'rouvrir', 'Musique-prompts'); }; }
+$('grillePrompts').onclick = clicPrompt(() => lAGen); $('grilleLiees').onclick = clicPrompt(() => lLiees);
+
+// ---- Fournisseurs (couche noyau/fournisseurs.js) ----
+async function fournisseurs() {
+  try {
+    const r = await api('/api/fournisseurs?outil=musique'); fournis = r.fournisseurs;
+    $('tFourn').innerHTML = '<tr><th>' + ['fournisseur', 'actif', 'credits', 'date', 'cle'].map(k => esc(tj('f.' + k))).join('</th><th>') + '</th></tr>' + fournis.map(f =>
+      '<tr class="fourn' + (f.actif ? ' on' : '') + '"><td>' + esc(f.nom) + (f.simule ? ' <span class="simu">' + esc(tj('f.simu')) + '</span>' : f.gratuit ? ' <span class="coche">' + esc(tj('f.gratuitPlace')) + '</span>' : '') + '</td>' +
+      '<td><button class="inter' + (f.actif ? ' on' : '') + '" data-id="' + esc(f.id) + '" title="' + esc(f.actif ? tj('f.desactiver') : tj('f.activer')) + '"></button></td>' +
+      '<td>' + (f.gratuit && f.solde === null ? '<span class="coche">' + esc(tj('f.gratuit')) + '</span>' : f.solde === null ? '<span class="dim">' + esc(tj('f.inconnu')) + '</span>' : esc(f.solde) + ' ' + esc(f.unite)) + '</td>' +
+      '<td>' + (f.jours === null ? '–' : esc(f.expiration) + ' (' + esc(tj('f.jours', { n: f.jours })) + ')') + (f.alerte ? '<div class="alerte petit">' + esc(f.alerte) + '</div>' : '') + '</td>' +
+      '<td>' + (f.simule || f.gratuit ? '–' : f.cle_presente ? '<span class="coche">' + esc(tj('f.presente')) + '</span>' : '<span class="dim">' + esc(tj('f.absente')) + '</span>') + '</td></tr>').join('');
+    $('tFourn').onclick = async e => { const b = e.target.closest('.inter'); if (!b) return; const f = fournis.find(x => x.id === b.dataset.id);
+      try { if (!f.actif && !f.simule && !f.gratuit && !await confirmer(tj('f.activerQ', { x: f.nom }), tj('f.activerTexte'), { ok: tj('f.activer') })) return;
+        await api('/api/fournisseurs/activer', { id: f.id, actif: !f.actif }); await fournisseurs(); } catch (er) { toast(tj('erreur', { e: er.message })); } };
+    const actifs = fournis.filter(f => f.actif), v = $('gFourn').value || M.lire('gen_fourn', '');
+    $('gFourn').innerHTML = actifs.length ? actifs.map(f => '<option value="' + esc(f.id) + '">' + esc(f.nom) + ' (' + (f.gratuit && f.solde === null ? esc(tj('f.gratuit')) : (f.solde === null ? '?' : f.solde) + ' ' + esc(f.unite)) + ')</option>').join('') : '<option value="">' + esc(tj('f.aucunActif')) + '</option>';
+    if (actifs.some(f => f.id === v)) $('gFourn').value = v;
+    $('genAide').textContent = actifs.length ? '' : tj('f.aucunActifAide');
+  } catch (e) { $('tFourn').innerHTML = '<tr><td class="dim">' + esc(tj('f.indispo', { e: e.message })) + '</td></tr>'; }
+}
+
+// ---- Générer ----
+function demandeGen() {
+  const fiche = prompts.find(p => p.chemin === $('gFiche').value) || {};
+  return { outil: 'musique', prompt: $('gPrompt').value.trim(), duree: +$('gDuree').value || 4, bpm: +$('gBpm').value || null, variantes: Math.min(4, Math.max(0, +$('gVar').value || 0)),
+    stems: $('gStems').checked, humeur: fiche.humeur || '', usage: fiche.usage || '', tags: fiche.tags || [] };
+}
+$('gFiche').onchange = () => { const p = prompts.find(x => x.chemin === $('gFiche').value); if (!p) return;
+  $('gPrompt').value = [p.prompt, p.style, p.instruments ? tj('g.instruments', { x: p.instruments }) : ''].filter(Boolean).join(', ');
+  if (p.duree_voulue) $('gDuree').value = p.duree_voulue; if (p.bpm) $('gBpm').value = p.bpm; };
+async function estimerGen() {
+  const id = $('gFourn').value; if (!id) { $('gEst').textContent = tj('g.choisirFourn'); return null; }
+  const e = await api('/api/fournisseurs/estimer', { id, demande: demandeGen() });
+  $('gEst').innerHTML = esc(tj('g.cout')) + ' <b>' + esc(e.credits) + ' ' + esc(e.unite) + '</b>' + esc(e.solde === null ? tj('g.soldeInconnu') : tj('g.solde', { a: e.solde, b: e.solde_apres })) +
+    (e.suffisant === false ? ' <span class="manque">' + esc(tj('g.insuffisants')) + '</span>' : '') + (e.sous_reserve ? ' <span class="alerte">' + esc(tj('g.reserve')) + '</span>' : '') +
+    '<div class="dim">' + esc(e.detail || '') + '</div>';
+  return e;
+}
+$('bEstimer').onclick = () => estimerGen().catch(e => toast(tj('erreur', { e: e.message })));
+['gDuree', 'gVar'].forEach(id => $(id).oninput = () => { if ($('gFourn').value) estimerGen().catch(() => {}); });
+$('gStems').onchange = $('gDuree').oninput;
+$('bGenerer').onclick = async () => {
+  const id = $('gFourn').value, demande = demandeGen(); if (!id) return toast(tj('f.aucunActif'));
+  if (!demande.prompt) return toast(tj('g.ecrirePrompt'));
+  $('bGenerer').disabled = true; $('gEtat').textContent = '';
+  try {
+    const e = await estimerGen(), f = fournis.find(x => x.id === id);
+    if (e.suffisant === false) throw new Error(tj('g.insuffisants'));
+    const libre = f.simule || f.gratuit;
+    if (!libre && !await confirmer(tj('g.depenser'), tj('g.depenserTexte', { n: e.credits, u: e.unite, f: f.nom }), { ok: tj('g.generer') })) return;
+    if (!libre) demande.confirme = true;
+    M.ecrire('gen_fourn', id); M.ecrire('gen', { duree: demande.duree, bpm: demande.bpm, variantes: demande.variantes, stems: demande.stems });
+    const l = await api('/api/fournisseurs/lancer', { id, demande });
+    $('gEtat').textContent = tj('g.enCours');
+    let r; for (let n = 0; n < 150; n++) { await new Promise(k => setTimeout(k, 700)); r = await api('/api/fournisseurs/etat', { id, job: l.id }); if (r.etat !== 'en-cours') break; }
+    if (!r || r.etat !== 'pret') throw new Error(r && r.erreur ? r.erreur : tj('g.pasAbouti'));
+    await api('/api/musique/recevoir', { fournisseur: id, job: l.id, demande, lienPrompt: $('gFiche').value });
+    $('gEtat').textContent = ''; toast(tj('g.recu'));
+    await charger(); await fournisseurs(); ouvrir('biblio');
+  } catch (er) { $('gEtat').textContent = ''; toast(tj('erreur', { e: er.message }), 6000); } finally { $('bGenerer').disabled = false; }
+};
+
+// ---- Vitrine ----
+async function vitrine() {
+  try {
+    const r = await api('/api/vitrine');
+    $('vitC').innerHTML = r.fournisseurs.length ? r.fournisseurs.map(v => {
+      const dur = v.pieces.reduce((s, p) => s + (p.duree || 0), 0);
+      return '<div class="carte" style="margin-bottom:10px"><h3>' + esc(v.nom) + (v.simule ? ' <span class="simu">' + esc(tj('v.simu')) + '</span>' : '') + '</h3>' +
+        '<div class="petit dim">' + esc(tj('v.resume', { n: v.pieces.length, r: v.retenues, d: fmt(dur) }) + (v.depense ? tj('v.depense', { x: v.depense, u: v.unite }) : '') +
+        (v.solde !== null ? tj('v.solde', { x: v.solde }) : '') + (v.jours !== null ? tj('v.jours', { n: v.jours }) : '')) + '</div>' +
+        v.pieces.map(p => '<div class="sous"><span class="nom">' + esc(p.nom) + '</span><span class="st ' + esc(p.statut) + '">' + esc(NOMS_ST[p.statut] || p.statut) + '</span><span class="petit dim">' + fmt(p.duree) +
+          (p.variantes ? esc(tj('v.var', { n: p.variantes })) : '') + (p.stems ? ' · ' + p.stems + ' stems' : '') + '</span>' +
+          (p.fichier_abs ? '<button data-j="' + esc(p.fichier_abs) + '" data-t="' + esc(p.nom) + '">▶</button>' : '') + '</div>').join('') + '</div>';
+    }).join('') : '<p class="dim">' + esc(tj('v.rien')) + '</p>';
+  } catch (e) { $('vitC').innerHTML = '<p class="dim">' + esc(tj('v.indispo', { e: e.message })) + '</p>'; }
+}
+$('vitC').onclick = e => { const b = e.target.closest('button[data-j]'); if (b) jouerFichier(b.dataset.j, b.dataset.t); };
+
+function ouvrir(s) {
+  document.querySelectorAll('section').forEach(x => x.classList.toggle('vis', x.id === s));
+  document.querySelectorAll('#onglets button[data-s]').forEach(b => b.classList.toggle('act', b.dataset.s === s));
+  M.ecrire('onglet', s); if (s === 'vitrine') vitrine(); if (s === 'fourn' || s === 'gen') fournisseurs();
+}
+$('onglets').onclick = e => { const b = e.target.closest('button[data-s]'); if (b) ouvrir(b.dataset.s); };
+
+// ---- Mémoire : réglages repris à l'ouverture ----
+function restaurer() {
+  const v = M.lire('vol', 80); $('vol').value = v; aud.volume = v / 100; poserBoucle(M.lire('boucle', false));
+  const i = M.lire('imp', {}); $('iFourn').value = i.fourn || ''; $('iHum').value = i.hum || ''; $('iUsage').value = i.usage || '';
+  const p = M.lire('prm', {}); $('pHum').value = p.hum || ''; $('pUsage').value = p.usage || ''; $('pStyle').value = p.style || '';
+  const g = M.lire('gen', null); if (g) { $('gDuree').value = g.duree || 4; if (g.bpm) $('gBpm').value = g.bpm; $('gVar').value = g.variantes || 0; $('gStems').checked = !!g.stems; }
+  $('fStat').value = M.lire('f_fStat', '');
+}
+// Changement de langue : redessiner le texte construit en JS
+Langue.surChangement(() => { charger().catch(() => {}); fournisseurs(); if ($('vitrine') && $('vitrine').classList.contains('vis')) vitrine(); });
+(async () => { await enTete('Jukebox'); restaurer(); await charger(); await fournisseurs(); const o = new URLSearchParams(location.search).get('vue') || M.lire('onglet', 'biblio'); if (document.getElementById(o)) ouvrir(o); })();
+</script></body></html>

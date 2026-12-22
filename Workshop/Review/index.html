@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Workshop · One take</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#204149,transparent 54%),#0d161f;color:#f4f6f6;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1090px;margin:auto;padding:32px 5vw 64px}
+header,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ffffff30;padding-bottom:18px}
+a{color:#a1efde}
+h1{font:normal clamp(44px,7vw,78px)/1 Georgia,serif;letter-spacing:-.04em;margin:.55em 0 .2em}
+h2{font-size:21px;margin:0 0 14px}
+small,strong{color:#ffc585;letter-spacing:.12em;font-size:12px;font-weight:700}
+p,summary{color:#b6cad4}
+article{border:1px solid #ffffff25;background:#14232fd9;padding:clamp(18px,3vw,32px);border-radius:24px;margin:18px 0}
+select{background:#0b161f;padding:12px;margin:8px;border:1px solid #96f1da;border-radius:8px}
+input,textarea,button,select{font:inherit;color:inherit}
+textarea,input[type=text],pre{display:block;width:100%;background:#0b161f;color:#eff9f7;border:1px solid #52616d;border-radius:10px;padding:13px;margin:7px 0 15px;resize:vertical}
+pre{font:14px/1.55 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+button,input::file-selector-button{background:#294450;color:white;border:1px solid #7a99a7;padding:10px 17px;border-radius:24px;font-weight:600;cursor:pointer}
+input[type=file]{max-width:100%}
+button.primary{background:#96f1da;color:#102220}
+button:hover{filter:brightness(1.15)}
+:focus-visible{outline:3px solid #ffc585;outline-offset:3px}
+#message{position:sticky;bottom:12px;color:#a2f4de;background:#10222b;border-left:4px solid;padding:15px;box-shadow:0 6px 20px #0005}
+#message.error{color:#ffbd9c}
+summary{cursor:pointer;margin:16px 0}
+</style>
+<body>
+<main>
+<header><strong>PROPHÉTIE　/　WORKSHOP</strong><a href="../../Tools/Library/Living/index.html">Open Living Catalogue ↗</a></header>
+<h1>One take.</h1>
+<p>Test one idea before commissioning a series. Work offline, by yourself or with a collaborator. Nothing is sent automatically.</p>
+<article>
+<small>01　/　THE ORDER</small>
+<h2 id="subject">Ani</h2>
+<label>Open an order from Living Catalogue <input type="file" accept=".json" id="order"></label>
+<p>For a review, issue an order in Living Catalogue first. A revised brief needs a new order. Leave out private notes and account details.</p>
+<p id="revision">Rehearsal only · This sample stays outside the catalogue.</p><label>What should the player notice?<textarea rows="3" id="brief" maxlength="4000"></textarea></label>
+<div class="actions"><button class="primary" id="copy">Copy request for a bot</button><button id="save" hidden>Save order</button><button id="workOrder" hidden>Save collaborator brief (.md)</button></div>
+<p>Check the title and brief before sharing. Never send private notes. Downloads stay local until you share them.</p>
+<details id="preview"><summary>Read the full request</summary><pre id="prompt"></pre></details>
+</article>
+<article>
+<small>02　/　THE TAKE</small>
+<h2>Try it yourself or paste a reply</h2>
+<p>Use the text fields below, or paste one JSON object to fill them in. Loading a valid reply replaces both fields.</p>
+<details id="paste"><summary>Use a bot reply</summary>
+<textarea rows="5" id="raw" aria-label="Bot reply" maxlength="65536"></textarea>
+<button id="load">Check reply and fill fields</button></details>
+<aside id="aniGuide" hidden>
+<small>ANI　/　REPLAY THE TAKE</small>
+<p id="fitting"></p>
+<p>Use this check only if relevant to the reported issue. Describe one adjustment. Compare the same pose before and after. Press O or RB to save a comparison take for review.</p>
+</aside>
+<aside id="rexGuide" hidden>
+<small>PAWN SHOP　/　GESTURE REVIEW</small>
+<p id="gesture"></p>
+<p>Check the marked moment, then replay the entire gesture at normal speed. Record one visible pass condition. These checks are suggestions. Only report a fault you can see.</p>
+</aside>
+<aside id="motionGuide" hidden>
+<small>MOTION LAB　/　ANIMATOR’S EXAMPLE</small>
+<p>For a landing, freeze at first contact and orbit to the side. If the planted heel slides, try holding the ankle over the contact point while the knee absorbs the impact. Preserve the takeoff and recovery.</p>
+<p>Compare at slow speed, then normal speed. Does the sole stay planted without a knee snap? Adapt this example to the clip in your brief. The example is hypothetical.</p>
+</aside>
+<aside id="garage" hidden>
+<small>CYBERTRUCK　/　ROAD TEST</small>
+<p id="compare"></p>
+<label>Change one setting <select id="preset"></select></label>
+<button id="draft">Download test draft</button>
+<p>In Genesis Studio, open <b>Import or repair a truck</b>. Choose the downloaded draft, check all six settings and select <b>Save new draft</b>. In Garage press <b>8</b>. Compare against the original from the same angle. Notes and review decisions stay outside the truck file.</p>
+</aside>
+<label>One proposed change<textarea rows="4" id="take" maxlength="4000" placeholder="What happens in this scene?"></textarea></label>
+<label>Review notes<textarea rows="3" id="notes" maxlength="4000" placeholder="How would you test it in Genesis? What is still missing?"></textarea></label>
+<div class="actions"><button id="sample">Try a sample for Ani</button><button class="primary" id="send">Save rehearsal</button></div>
+<p>Only proposals matching the current Living Catalogue order can be imported there. It still needs a human decision. Save before closing this tab.</p>
+</article>
+<div id="message" role="status" aria-live="polite">Local session · No bots connected</div>
+</main>
+<script src="schema.js"></script>
+<script src="review.js"></script>
+</body></html>

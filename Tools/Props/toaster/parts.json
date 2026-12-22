@@ -1,0 +1,172 @@
+{
+  "recipe": "assembly",
+  "target_cm": [
+    30,
+    18,
+    19
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Lever",
+      "pivot_cm": [
+        13,
+        0,
+        13
+      ],
+      "axis": "Z",
+      "slide_cm": -6
+    },
+    {
+      "name": "Dial",
+      "pivot_cm": [
+        13.25,
+        -4.6,
+        6
+      ],
+      "axis": "X",
+      "angle": 45
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Plinth",
+      "shape": "box",
+      "bounds": [
+        -13,
+        12,
+        -8,
+        8,
+        0,
+        2.3
+      ],
+      "finish": "rubber",
+      "bevel": 0.65
+    },
+    {
+      "name": "Housing",
+      "shape": "box",
+      "bounds": [
+        -14,
+        13,
+        -9,
+        9,
+        2,
+        18.5
+      ],
+      "finish": "enamel",
+      "bevel": 2.3,
+      "pockets": [
+        [
+          -11,
+          10,
+          -5.8,
+          -1.8,
+          8,
+          20
+        ],
+        [
+          -11,
+          10,
+          1.8,
+          5.8,
+          8,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "Trim",
+      "shape": "box",
+      "bounds": [
+        -11.9,
+        10.9,
+        -7.2,
+        7.2,
+        18.2,
+        19
+      ],
+      "finish": "steel",
+      "bevel": 0.32,
+      "pockets": [
+        [
+          -11,
+          10,
+          -5.8,
+          -1.8,
+          8,
+          20
+        ],
+        [
+          -11,
+          10,
+          1.8,
+          5.8,
+          8,
+          20
+        ]
+      ]
+    },
+    {
+      "name": "Guide",
+      "shape": "box",
+      "bounds": [
+        12.8,
+        13.3,
+        -0.56,
+        0.56,
+        4,
+        15.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.22
+    },
+    {
+      "name": "Lever",
+      "shape": "box",
+      "bounds": [
+        13,
+        16,
+        -2.3,
+        2.3,
+        12.3,
+        13.7
+      ],
+      "finish": "ivory",
+      "bevel": 0.54,
+      "joint": "Lever"
+    },
+    {
+      "name": "Dial",
+      "shape": "cylinder",
+      "center": [
+        13.25,
+        -4.6,
+        6
+      ],
+      "r": 1.9,
+      "length": 1,
+      "axis": "X",
+      "finish": "steel",
+      "bevel": 0.19,
+      "joint": "Dial"
+    },
+    {
+      "name": "Indicator",
+      "shape": "box",
+      "bounds": [
+        13.72,
+        13.8,
+        -4.76,
+        -4.44,
+        6,
+        7.45
+      ],
+      "finish": "graphite",
+      "joint": "Dial"
+    }
+  ]
+}

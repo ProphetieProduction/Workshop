@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fabrication · Workshop</title>
+<script src="/langue/langue.js"></script>
+<link rel="stylesheet" href="api/ui/style.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="m20 4 16 9-16 9L4 13z" fill="currentColor"/><path d="m4 20 16 9 16-9M4 27l16 9 16-9"/></svg>Fabrication</div>
+ <button id="library" class="muted" data-icon="grid"><span data-l="library"></span><b id="num">…</b></button>
+ <div id="led"><i></i><span id="state" aria-live="polite">…</span></div>
+</header>
+<main>
+ <section id="stage">
+  <div id="bay" aria-hidden="true">
+   <div class="panel"></div><div class="rail left"></div><div class="rail right"></div>
+   <div id="head"><i></i></div>
+  </div>
+  <div id="view"></div>
+  <div id="tag"><small id="category"></small><h1 id="model">…</h1></div>
+  <button class="round" id="prev" data-icon="left" data-label="prev"></button>
+  <button class="round" id="next" data-icon="right" data-label="next"></button>
+  <p id="notice" role="status" hidden></p>
+  <div class="controls">
+    <button id="home" data-label="reset" data-icon="home"></button>
+    <button id="wire" aria-pressed="false" data-label="wire" data-icon="box"></button>
+    <button id="spin" aria-pressed="false" data-label="spin" data-icon="rotate"></button>
+    <button id="move" disabled aria-pressed="false" data-icon="play"><span data-l="move"></span></button>
+  </div>
+ </section>
+ <aside>
+  <div id="settings">
+   <div class="cap"><span data-l="settings"></span><span class="pill" id="count"></span></div>
+   <label><span data-l="universe"></span><select id="universe"></select></label>
+   <div id="tone"><span data-l="finish"></span><div id="palette"></div></div>
+   <div id="resize">
+    <div class="row"><label for="scale" data-l="scale"></label><output id="pct"></output></div>
+    <div class="row"><button id="minus" data-label="minus" data-icon="minus"></button><input id="scale" type="range" min="50" max="200" step="5" value="100"><button id="plus" data-label="plus" data-icon="plus"></button></div>
+    <div id="measure"></div>
+   </div>
+   <div id="quality"><span data-l="texture"></span><div class="segments"><button>512</button><button>1024</button><button>2048</button></div></div>
+   <label><span data-l="name"></span><input id="name" type="text" maxlength="56" required autocomplete="off"></label>
+  </div>
+  <div id="result" hidden>
+   <div class="cap"><span data-l="proof"></span><i></i></div>
+   <h2 id="resultName"></h2>
+   <p id="qa"></p><div id="shots"></div>
+   <p id="path"></p>
+   <button id="edit" class="muted" data-icon="edit"><span data-l="edit"></span></button>
+  </div>
+  <div class="footer">
+    <div id="issue" role="alert" hidden></div>
+    <div id="bar" hidden></div>
+    <button id="action" disabled><span id="actionText">…</span></button>
+    <span id="explain"></span>
+  </div>
+ </aside>
+</main>
+<dialog id="drawer"><div class="row"><h2 data-l="library"></h2><button data-close data-icon="close" data-label="close"></button></div>
+ <input type="search" id="find" data-label="search"><div id="choices"></div></dialog>
+<dialog id="zoom"><div class="row"><h2 id="shot"></h2><button data-close data-icon="close" data-label="close"></button></div><img id="viewShot" alt=""></dialog>
+<script type="module" src="api/ui/app.mjs"></script>
+</body></html>

@@ -1,0 +1,598 @@
+{
+  "recipe": "assembly",
+  "designer": "colette",
+  "title": "Trappe de remise de colis",
+  "catalog": {
+    "name": "Trappe de remise de colis",
+    "category": "Industrial"
+  },
+  "target_cm": [
+    58,
+    50,
+    52
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "joints": [
+    {
+      "name": "Tiroir",
+      "pivot_cm": [
+        0,
+        0,
+        20
+      ],
+      "axis": "Y",
+      "slide_cm": -28
+    }
+  ],
+  "pieces": [
+    {
+      "name": "WallL",
+      "shape": "box",
+      "bounds": [
+        -29,
+        -23.5,
+        21.8,
+        25,
+        0,
+        52
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "WallR",
+      "shape": "box",
+      "bounds": [
+        23.5,
+        29,
+        21.8,
+        25,
+        0,
+        52
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "WallTop",
+      "shape": "box",
+      "bounds": [
+        -23.7,
+        23.7,
+        21.8,
+        25,
+        46.5,
+        52
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "WallBot",
+      "shape": "box",
+      "bounds": [
+        -23.7,
+        23.7,
+        21.8,
+        25,
+        0,
+        5.5
+      ],
+      "finish": "graphite",
+      "bevel": 0.3
+    },
+    {
+      "name": "AnchorLB",
+      "shape": "cylinder",
+      "center": [
+        -27.7,
+        21,
+        8
+      ],
+      "axis": "Y",
+      "r": 1,
+      "length": 1.6,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "AnchorLT",
+      "shape": "cylinder",
+      "center": [
+        -27.7,
+        21,
+        44
+      ],
+      "axis": "Y",
+      "r": 1,
+      "length": 1.6,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "AnchorRB",
+      "shape": "cylinder",
+      "center": [
+        27.7,
+        21,
+        8
+      ],
+      "axis": "Y",
+      "r": 1,
+      "length": 1.6,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "AnchorRT",
+      "shape": "cylinder",
+      "center": [
+        27.7,
+        21,
+        44
+      ],
+      "axis": "Y",
+      "r": 1,
+      "length": 1.6,
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "SleeveTop",
+      "shape": "box",
+      "bounds": [
+        -26.6,
+        26.6,
+        -21.5,
+        22,
+        48.2,
+        52
+      ],
+      "finish": "enamel",
+      "bevel": 0.35
+    },
+    {
+      "name": "SleeveL",
+      "shape": "box",
+      "bounds": [
+        -26.6,
+        -23.6,
+        -21.5,
+        22,
+        5.2,
+        48.4
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "SleeveR",
+      "shape": "box",
+      "bounds": [
+        23.6,
+        26.6,
+        -21.5,
+        22,
+        5.2,
+        48.4
+      ],
+      "finish": "enamel",
+      "bevel": 0.3
+    },
+    {
+      "name": "SleeveFloor",
+      "shape": "box",
+      "bounds": [
+        -23.8,
+        23.8,
+        -21.5,
+        22,
+        8,
+        11.2
+      ],
+      "finish": "enamel",
+      "bevel": 0.2
+    },
+    {
+      "name": "FrontL",
+      "shape": "box",
+      "bounds": [
+        -26.8,
+        -22.4,
+        -25,
+        -21.3,
+        7.6,
+        48.6
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "FrontR",
+      "shape": "box",
+      "bounds": [
+        22.4,
+        26.8,
+        -25,
+        -21.3,
+        7.6,
+        48.6
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "FrontHead",
+      "shape": "box",
+      "bounds": [
+        -22.6,
+        22.6,
+        -25,
+        -21.3,
+        45.6,
+        49
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "FrontSill",
+      "shape": "box",
+      "bounds": [
+        -22.6,
+        22.6,
+        -25,
+        -21.3,
+        7.6,
+        11.6
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "BracketL",
+      "shape": "box",
+      "bounds": [
+        -22.5,
+        -16.5,
+        -16,
+        22,
+        1.2,
+        8.2
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "BracketFootL",
+      "shape": "box",
+      "bounds": [
+        -23.3,
+        -15.7,
+        19.6,
+        22,
+        0.6,
+        8.2
+      ],
+      "finish": "steel",
+      "bevel": 0.15
+    },
+    {
+      "name": "BracketR",
+      "shape": "box",
+      "bounds": [
+        16.5,
+        22.5,
+        -16,
+        22,
+        1.2,
+        8.2
+      ],
+      "finish": "steel",
+      "bevel": 0.2
+    },
+    {
+      "name": "BracketFootR",
+      "shape": "box",
+      "bounds": [
+        15.7,
+        23.3,
+        19.6,
+        22,
+        0.6,
+        8.2
+      ],
+      "finish": "steel",
+      "bevel": 0.15
+    },
+    {
+      "name": "RailL",
+      "shape": "box",
+      "bounds": [
+        -23.8,
+        -20.6,
+        -20.5,
+        21.9,
+        18,
+        20.4
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "RailR",
+      "shape": "box",
+      "bounds": [
+        20.6,
+        23.8,
+        -20.5,
+        21.9,
+        18,
+        20.4
+      ],
+      "finish": "steel",
+      "bevel": 0.1
+    },
+    {
+      "name": "StopL",
+      "shape": "box",
+      "bounds": [
+        -23.6,
+        -19.8,
+        -19,
+        -16.6,
+        20.2,
+        23.6
+      ],
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "StopCapL",
+      "shape": "box",
+      "bounds": [
+        -23.6,
+        -21.2,
+        -19.2,
+        -16.4,
+        20.4,
+        23.4
+      ],
+      "finish": "signal",
+      "bevel": 0.1
+    },
+    {
+      "name": "StopR",
+      "shape": "box",
+      "bounds": [
+        19.8,
+        23.6,
+        -19,
+        -16.6,
+        20.2,
+        23.6
+      ],
+      "finish": "steel",
+      "bevel": 0.12
+    },
+    {
+      "name": "StopCapR",
+      "shape": "box",
+      "bounds": [
+        21.2,
+        23.6,
+        -19.2,
+        -16.4,
+        20.4,
+        23.4
+      ],
+      "finish": "signal",
+      "bevel": 0.1
+    },
+    {
+      "name": "DrawerFloor",
+      "shape": "box",
+      "bounds": [
+        -18.8,
+        18.8,
+        -21.6,
+        16.8,
+        19.6,
+        21.4
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "DrawerLiner",
+      "shape": "box",
+      "bounds": [
+        -18.6,
+        18.6,
+        -20.2,
+        15.4,
+        21.3,
+        21.7
+      ],
+      "finish": "ivory",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "DrawerSideL",
+      "shape": "box",
+      "bounds": [
+        -20.8,
+        -18.6,
+        -21.6,
+        16.8,
+        20.2,
+        36.5
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir",
+      "bevel": 0.15
+    },
+    {
+      "name": "DrawerSideR",
+      "shape": "box",
+      "bounds": [
+        18.6,
+        20.8,
+        -21.6,
+        16.8,
+        20.2,
+        36.5
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir",
+      "bevel": 0.15
+    },
+    {
+      "name": "DrawerBack",
+      "shape": "box",
+      "bounds": [
+        -18.8,
+        18.8,
+        15.2,
+        17.2,
+        21.2,
+        35.5
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "DrawerFrontLow",
+      "shape": "box",
+      "bounds": [
+        -18.8,
+        18.8,
+        -21.8,
+        -20,
+        21.2,
+        27.5
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "DrawerPanel",
+      "shape": "box",
+      "bounds": [
+        -22.6,
+        22.6,
+        -24.2,
+        -21.4,
+        11.2,
+        46
+      ],
+      "finish": "enamel",
+      "joint": "Tiroir",
+      "bevel": 0.3
+    },
+    {
+      "name": "HandlePostL",
+      "shape": "box",
+      "bounds": [
+        -8.2,
+        -6.6,
+        -24.8,
+        -23,
+        26,
+        29
+      ],
+      "finish": "steel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "HandlePostR",
+      "shape": "box",
+      "bounds": [
+        6.6,
+        8.2,
+        -24.8,
+        -23,
+        26,
+        29
+      ],
+      "finish": "steel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "HandleBar",
+      "shape": "box",
+      "bounds": [
+        -8.6,
+        8.6,
+        -25,
+        -24.4,
+        26.2,
+        28.8
+      ],
+      "finish": "steel",
+      "joint": "Tiroir",
+      "bevel": 0.2
+    },
+    {
+      "name": "RunnerL",
+      "shape": "box",
+      "bounds": [
+        -22.6,
+        -20.4,
+        -20.2,
+        17.5,
+        17.6,
+        20.6
+      ],
+      "finish": "steel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "RunnerR",
+      "shape": "box",
+      "bounds": [
+        20.4,
+        22.6,
+        -20.2,
+        17.5,
+        17.6,
+        20.6
+      ],
+      "finish": "steel",
+      "joint": "Tiroir"
+    },
+    {
+      "name": "LugL",
+      "shape": "box",
+      "bounds": [
+        -22.4,
+        -19.4,
+        11.4,
+        13.6,
+        20.2,
+        23.4
+      ],
+      "finish": "signal",
+      "joint": "Tiroir",
+      "bevel": 0.1
+    },
+    {
+      "name": "LugR",
+      "shape": "box",
+      "bounds": [
+        19.4,
+        22.4,
+        11.4,
+        13.6,
+        20.2,
+        23.4
+      ],
+      "finish": "signal",
+      "joint": "Tiroir",
+      "bevel": 0.1
+    }
+  ]
+}

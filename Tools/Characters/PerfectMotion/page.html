@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/langue/langue.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="perfectmotion.titrePage">Perfect Motion · The Workshop</title>
+<style>
+:root{--fond:#15171b;--pan:#1d2026;--pan2:#262a31;--bord:#343a44;--texte:#ece9e2;--doux:#a39f96;--accent:#e8a64a;--ok:#5cc58a;--rouge:#e0675a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--fond);color:var(--texte);font:14px/1.4 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:9px 60px 9px 16px;border-bottom:1px solid var(--bord);background:linear-gradient(180deg,#22252b,#1b1d22)}
+header h1{margin:0;font-size:18px}header .clap{display:inline-block;transform-origin:20% 80%;animation:clap 3.2s ease-in-out infinite}
+@keyframes clap{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-14deg)}94%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){header .clap{animation:none}}
+button,select,input{font:inherit;color:var(--texte)}
+button{background:var(--pan2);border:1px solid var(--bord);border-radius:8px;padding:6px 11px;cursor:pointer}button:hover{filter:brightness(1.15)}
+button.ok{background:#2f7d55;border-color:#5cc58a}button.accent{background:#7a5320;border-color:var(--accent)}
+select,input[type=text]{background:#15171b;border:1px solid var(--bord);border-radius:8px;padding:6px 8px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:280px 1fr 330px}
+aside{background:var(--pan);border-right:1px solid var(--bord);display:flex;flex-direction:column;min-height:0}
+.rech{padding:10px;display:flex;flex-direction:column;gap:6px;border-bottom:1px solid var(--bord)}
+#liste{list-style:none;margin:0;padding:4px;overflow:auto;flex:1}
+#liste li{display:flex;gap:6px;align-items:center;padding:5px 8px;border-radius:6px;cursor:pointer}
+#liste li:hover{background:var(--pan2)}#liste li.actif{background:#3a3021;outline:1px solid var(--accent)}
+#liste li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#liste small{color:var(--doux);font-size:11px}
+.centre{display:flex;flex-direction:column;min-width:0;min-height:0;padding:8px 12px;gap:8px}
+#titre{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}#titre b{font-size:19px}#titre small{color:var(--doux)}
+#vue{flex:1;min-height:0;position:relative;background:#23262c;border-radius:10px;overflow:hidden}
+#vue canvas{display:block;width:100%!important;height:100%!important}
+#msg{position:absolute;inset:auto 0 0 0;background:#000a;padding:8px;text-align:center}
+.temps{display:flex;gap:8px;align-items:center}.temps input[type=range]{flex:1}
+.droite{background:var(--pan);border-left:1px solid var(--bord);overflow:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+h3{margin:10px 0 4px;font-size:14px;color:var(--accent)}
+.ligne{display:flex;gap:6px;align-items:center}.ligne label{width:66px;color:var(--doux)}.ligne input[type=range]{flex:1}.ligne .v{width:46px;text-align:right;font-variant-numeric:tabular-nums}
+.corr{display:flex;gap:6px;align-items:center;padding:5px 7px;border:1px solid var(--bord);border-radius:8px;font-size:12px}.corr.actif{border-color:var(--accent)}.corr span{flex:1}
+.dim{color:var(--doux);font-size:12px}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#2b2f37;border:1px solid var(--bord);padding:9px 14px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw}#toast.vu{opacity:1}
+@media (max-width:1000px){main{grid-template-columns:1fr}aside{max-height:30vh}}
+body.jeu header,body.jeu aside,body.jeu .droite,body.jeu #titre,body.jeu .temps,body.jeu #vue,body.jeu #toast{display:none!important}
+body.jeu{display:block;overflow:hidden}
+body.jeu main{display:block}
+body.jeu #jeu{position:fixed!important;inset:0;width:100vw;height:100vh;z-index:50;border-radius:0!important;margin:0}
+</style>
+</head>
+<body>
+<header><h1><span class="clap">🎬</span> Perfect Motion</h1><span class="dim" data-i18n="perfectmotion.sousTitre">fix an animation, on the model of your choice, no Blender needed</span></header>
+<main>
+  <aside>
+    <div class="rech"><input type="text" id="q" placeholder="Search (walk, punch, idle…)" data-i18n-attr="placeholder:perfectmotion.chercher" autocomplete="off"><select id="src"></select></div>
+    <ul id="liste"></ul>
+  </aside>
+  <div class="centre">
+    <div id="titre"><b data-i18n="perfectmotion.choisisAnim">Pick an animation</b></div>
+    <div id="vue"><div id="msg" hidden></div></div>
+    <div id="jeu" hidden style="flex:1;min-height:0;position:relative;background:#05060a;border-radius:10px;overflow:hidden"></div>
+    <div class="temps"><button id="bJouer">⏸</button><input type="range" id="t" min="0" max="1" step="0.001" value="0"><span id="tv" class="dim">0.00 s</span></div>
+  </div>
+  <section class="droite">
+    <h3 data-i18n="perfectmotion.modele">Model</h3><select id="modele"></select>
+    <h3 data-i18n="perfectmotion.vitesse">Speed</h3>
+    <div class="ligne"><label data-i18n="perfectmotion.vitesse">Speed</label><input type="range" id="vitesse" min="0.25" max="2" step="0.05" value="1"><span class="v" id="vv">×1.00</span></div>
+    <h3 data-i18n="perfectmotion.corrigerOs">Fix a bone</h3>
+    <select id="os"></select>
+    <div class="ligne"><label data-i18n="perfectmotion.avantArr">Fwd / back</label><input type="range" id="rx" min="-90" max="90" step="1" value="0"><span class="v" id="rxv">0°</span></div>
+    <div class="ligne"><label data-i18n="perfectmotion.cote">Side</label><input type="range" id="rz" min="-90" max="90" step="1" value="0"><span class="v" id="rzv">0°</span></div>
+    <div class="ligne"><label data-i18n="perfectmotion.torsion">Twist</label><input type="range" id="ry" min="-90" max="90" step="1" value="0"><span class="v" id="ryv">0°</span></div>
+    <div class="ligne"><label data-i18n="perfectmotion.moment">When</label><select id="portee" style="flex:1"><option value="tout" data-i18n="perfectmotion.porteeTout">Whole animation</option><option value="ici" data-i18n="perfectmotion.porteeIci">Around here (±0.3 s)</option><option value="plage" data-i18n="perfectmotion.porteePlage">From … to …</option></select></div>
+    <div class="ligne" id="plageL" hidden><button id="bDebut" data-i18n="perfectmotion.debutIci">Start here</button><button id="bFin" data-i18n="perfectmotion.finIci">End here</button><span class="dim" id="plageV"></span></div>
+    <div class="ligne"><button id="bAjouter" class="accent" data-i18n="perfectmotion.garder">＋ Keep this fix</button><button id="bRaz" data-i18n="perfectmotion.raz">Reset to 0</button></div>
+    <div id="corrs"></div>
+    <h3 data-i18n="perfectmotion.enregistrer">Save</h3>
+    <div class="dim" data-i18n="perfectmotion.enregistrerAide">The browser writes the file itself (.glb: the model + the animation). The original is never deleted.</div>
+    <button id="bRemplacer" class="ok" data-i18n="perfectmotion.remplacer">💾 Save (replace the original)</button>
+    <div class="ligne"><input type="text" id="nomSous" placeholder="New name" data-i18n-attr="placeholder:perfectmotion.nouveauNom" style="flex:1"><button id="bSous" data-i18n="perfectmotion.enregistrerSous">Save as</button></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/visionneuse/visionneuse-client.js"></script>
+<script type="module">
+// Perfect Motion : l'animation choisie, adaptée au modèle choisi (mêmes pièces que la visionneuse), puis retouchée :
+// vitesse et corrections d'os (rotation ajoutée, sur toute l'animation, autour d'un instant ou sur une plage, avec un fondu).
+// Enregistrer : GLTFExporter (local, sans Blender) -> api/enregistrer (remplacer ou sous un nouveau nom).
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const tr = (k, v) => window.Langue.t(k, v);   // texte de l'interface (noyau/langue)
+let tT = 0; const toast = (t, ms) => { const e = $('toast'); e.textContent = t; e.classList.add('vu'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('vu'), ms || 2800); };
+const V = window.VISIONNEUSE, fichier = c => V.url('fichier', { chemin: c });
+async function api(c, corps) { const r = await fetch('api/' + c, corps ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {}); let o = {}; try { o = await r.json(); } catch (e) { /* */ } if (!r.ok || o.ok === false) throw new Error(o.erreur || 'HTTP ' + r.status); return o; }
+const { THREE, FBXLoader, GLTFLoader, OrbitControls, RoomEnvironment } = await V.chargerThree();
+const { GLTFExporter } = await import('/visionneuse/three/addons/exporters/GLTFExporter.js');
+const { clone } = await import('/visionneuse/three/addons/utils/SkeletonUtils.js');
+// Export isolé : la lecture et les corrections peuvent continuer pendant l'écriture du GLB.
+function copieAuRepos(modele) {
+  const copie = clone(modele);
+  copie.scale.setScalar(1); copie.position.set(0, 0, 0);
+  copie.traverse(x => { if (x.isSkinnedMesh) x.skeleton.pose(); });
+  copie.updateMatrixWorld(true);
+  return copie;
+}
+async function exporterClip(modele, clip) {
+  const copie = copieAuRepos(modele);
+  const glb = await new GLTFExporter().parseAsync(copie, { binary: true, animations: [clip], onlyVisible: false });
+  let s = ''; const u8 = new Uint8Array(glb);
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+// ---------- La scène ----------
+const boite = $('vue'), msg = $('msg');
+const rendu = new THREE.WebGLRenderer({ antialias: true }); rendu.setPixelRatio(Math.min(2, devicePixelRatio || 1)); rendu.outputColorSpace = THREE.SRGBColorSpace; boite.prepend(rendu.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x23262c);
+scene.environment = new THREE.PMREMGenerator(rendu).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x445066, 2.2)); const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(2, 4, 3); scene.add(sol);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 1000); const ctrl = new OrbitControls(cam, rendu.domElement); ctrl.enableDamping = true;
+const grille = new THREE.GridHelper(6, 24, 0x5a6270, 0x3a404a); scene.add(grille);
+const repere = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffb03a, depthTest: false, transparent: true, opacity: 0.85 })); repere.renderOrder = 9; scene.add(repere); repere.visible = false;
+new ResizeObserver(() => { const l = boite.clientWidth, h = boite.clientHeight; rendu.setSize(l, h); cam.aspect = l / h; cam.updateProjectionMatrix(); }).observe(boite);
+const horloge = new THREE.Clock();
+let modele = null, peau = null, base = null, edite = null, mixer = null, action = null, enPause = false, hauteur = 1.8;
+let jeuActif = false, jeu = null;   // le jeu (dossier jeu/) remplace l'éditeur historique ; l'éditeur reste accessible par #studio
+function boucle() {
+  requestAnimationFrame(boucle);
+  const dt = horloge.getDelta();
+  if (mixer && action && !enPause) { mixer.update(dt); majTemps(); }
+  const o = peau && peau.skeleton.getBoneByName($('os').value);
+  if (o) { o.getWorldPosition(repere.position); repere.scale.setScalar(hauteur * 0.018); repere.visible = true; } else repere.visible = false;
+  if (!jeuActif) { ctrl.update(); rendu.render(scene, cam); }
+}
+boucle();
+const montrer = t => { msg.hidden = !t; msg.textContent = t || ''; };
+
+// ---------- Données ----------
+let CLIPS = [], courant = null, MODELES = [];
+const gltfCache = {};
+const chargerGltf = c => gltfCache[c] || (gltfCache[c] = new GLTFLoader().loadAsync(fichier(c)).catch(e => { delete gltfCache[c]; throw e; }));
+const animations = new Map();
+const sourceClip = (corps, nom) => animations.get(corps)?.get(nom);
+async function actualiserClips() {
+  CLIPS = (await api('clips')).clips;
+  animations.clear();
+  for (const c of CLIPS) {
+    const corps = corpsDe(c);
+    if (!corps || c.statut === 'elimine') continue;
+    if (!animations.has(corps)) animations.set(corps, new Map());
+    const parNom = animations.get(corps);
+    if (!parNom.has(c.nom) || c.article === 'Retouches') parNom.set(c.nom, c);
+  }
+}
+async function chargerListe(choisirId) {
+  await actualiserClips();
+  remplirSources();
+  dessinerListe();
+  const h = new URLSearchParams(location.hash.slice(1)), f = h.get('fichier'), id = choisirId || h.get('clip');
+  const c = (id && CLIPS.find(x => x.id === id || (x.statut !== 'elimine' && x.remplace === id))) ||
+    (f && CLIPS.find(x => x.chemin === f || (x.statut !== 'elimine' && x.remplace && x.depuis === f)));
+  if (c) await choisirClip(c);
+}
+function remplirSources() {
+  const s0 = $('src').value; $('src').innerHTML = '<option value="">' + esc(tr('perfectmotion.srcSiennes')) + '</option><option value="*commun">' + esc(tr('perfectmotion.srcCommunes')) + '</option><option value="*tout">' + esc(tr('perfectmotion.srcToutes', { n: CLIPS.length })) + '</option>'; $('src').value = s0;
+}
+// Le corps d'un clip = le dossier où il est rangé (Tripo/<Corps>/ ou Retouches/<Corps>/); sans corps = bibliothèque commune.
+const corpsDe = c => { if (c.corps) return c.corps; const m = new RegExp('^Library/Tripo/([^/]+)/').exec(c.id) || new RegExp('Retouches/([^/]+)/').exec(c.chemin || ''); return m ? m[1] : null; };
+const corpsChoisi = () => { const o = MODELES.find(m => m.chemin === $('modele').value); return o ? o.article : null; };
+function dessinerListe() {
+  const q = $('q').value.trim().toLowerCase(), s = $('src').value, moi = corpsChoisi();
+  const l = CLIPS.filter(c => { const k = corpsDe(c); return (s === '*tout' || (s === '*commun' ? !k : k === moi)) && (!q || (c.nom + ' ' + c.source + ' ' + (k || '')).toLowerCase().includes(q)) && c.statut !== 'elimine'; });
+  $('liste').innerHTML = l.slice(0, 600).map(c => '<li data-id="' + esc(c.id) + '" class="' + (courant && courant.id === c.id ? 'actif' : '') + '"><span class="n">' + esc(c.nom) + '</span><small>' + esc(s === '*tout' || s === '*commun' ? (corpsDe(c) || c.source) : c.source) + '</small></li>').join('') || '<li class="dim">' + esc(tr('perfectmotion.aucuneAnim', { nom: moi || tr('perfectmotion.ceModele') })) + '</li>';
+}
+$('q').oninput = dessinerListe; $('src').onchange = dessinerListe;
+// Cliquer une animation propre à un corps met ce corps; une animation commune garde le corps en cours.
+function choisirClip(c) {
+  const k = corpsDe(c), m = k && MODELES.find(x => x.article === k);
+  if (m && m.chemin !== $('modele').value) { $('modele').value = m.chemin; try { localStorage.setItem('pm.modele', m.chemin); } catch (e) { /* */ } }
+  return choisir(c);
+}
+$('liste').onclick = e => { const li = e.target.closest('li[data-id]'); if (li) choisirClip(CLIPS.find(c => c.id === li.dataset.id)); };
+
+MODELES = (await V.listeModeles()).filter(m => m.ue5 !== false);
+$('modele').innerHTML = MODELES.map(m => '<option value="' + esc(m.chemin) + '">' + esc(m.nom) + ' · ' + esc(m.groupe) + '</option>').join('');
+try { const m = localStorage.getItem('pm.modele'); if (m && MODELES.some(x => x.chemin === m)) $('modele').value = m; } catch (e) { /* */ }
+$('modele').onchange = () => {
+  try { localStorage.setItem('pm.modele', $('modele').value); } catch (e) { /* */ }
+  const moi = corpsChoisi(); let c = courant;
+  if (c && corpsDe(c) && corpsDe(c) !== moi) c = CLIPS.find(x => corpsDe(x) === moi && x.nom === courant.nom && x.statut !== 'elimine') || null; // la même animation chez ce corps, s'il l'a
+  dessinerListe();
+  if (c) choisir(c, c === courant);
+  else {
+    ++jeton; courant = base = action = null;
+    if (modele) scene.remove(modele);
+    peau = null; CORR.length = 0; dessinerCorr();
+    $('titre').textContent = ''; montrer(tr('perfectmotion.choisisAnimPoint'));
+  }
+};
+
+// ---------- Charger : le modèle, puis l'animation adaptée à ses os ----------
+let jeton = 0;
+async function choisir(c, garder) {
+  if (!c) return; const j = ++jeton; courant = c; base = action = null; dessinerListe();
+  $('titre').innerHTML = '<b>' + esc(c.nom) + '</b><small>' + esc(c.source) + ' · ' + esc(c.chemin) + '</small>';
+  try {
+    montrer(tr('perfectmotion.chargementModele'));
+    const g = await chargerGltf($('modele').value); if (j !== jeton) return;
+    if (modele) scene.remove(modele);
+    modele = g.scene; scene.add(modele);
+    peau = null; modele.traverse(x => { if (x.isSkinnedMesh && !peau) peau = x; });
+    peau.skeleton.pose(); modele.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(modele); hauteur = Math.max(0.1, b.max.y - b.min.y);
+    cam.near = hauteur / 100; cam.far = hauteur * 100; cam.updateProjectionMatrix(); cam.position.set(hauteur * 0.9, hauteur * 0.8, hauteur * 2.2); ctrl.target.set(0, hauteur * 0.5, 0);
+    grille.position.y = b.min.y; grille.scale.setScalar(hauteur / 1.8);
+    montrer(tr('perfectmotion.adaptation'));
+    const src = /\.glb$/i.test(c.chemin) ? (await new GLTFLoader().loadAsync(fichier(c.chemin))) : null;
+    const f = src ? src.scene : await new FBXLoader().loadAsync(fichier(c.chemin)); if (j !== jeton) return;
+    const anims = src ? src.animations : f.animations;
+    if (!anims || !anims.length) throw new Error(tr('perfectmotion.aucuneAnimFichier'));
+    V.garderRepos(f);
+    // Les retouches du même corps sont déjà en coordonnées locales. Les réadapter décalerait le bassin.
+    base = c.article === 'Retouches' && corpsDe(c) === corpsChoisi()
+      ? anims[0] : V.adapterClip(THREE, f, anims[0], modele, c.source === 'Tripo' || c.id.startsWith('Library/Tripo/'));
+    remplirOs();
+    if (!garder) { CORR.length = 0; dessinerCorr(); $('vitesse').value = 1; $('vv').textContent = '×1.00'; razCorrection(); $('nomSous').value = c.nom + '_retouche'; }
+    reconstruire(true);
+    montrer('');
+  } catch (e) { montrer('⚠️ ' + e.message); }
+}
+// Os : les plus utiles d'abord (jambes, bras, colonne, tête), noms lisibles.
+// Groupes et noms d'os traduits (clés perfectmotion.groupe.* et perfectmotion.os.*, partagées avec jeu/pause.mjs).
+const GROUPES = [['jambes', /thigh|calf|foot|ball/], ['bras', /clavicle|upperarm|lowerarm|hand/], ['colonne', /pelvis|spine/], ['tete', /neck|head/], ['doigts', /thumb|index|middle|ring|pinky/]];
+const OS_CONNUS = ['thigh', 'calf', 'foot', 'ball', 'clavicle', 'upperarm', 'lowerarm', 'hand', 'pelvis', 'spine', 'neck', 'head', 'thumb', 'index', 'middle', 'ring', 'pinky'];
+const OS_FEMININS = ['thigh', 'clavicle', 'hand', 'spine'];   // en français : « droite » (cuisse, clavicule, main, colonne)
+const lisible = n => {
+  const m = /^([a-z]+?)(_0?(\d+))?(_([lr]))?$/i.exec(n); if (!m) return n;
+  const b = (OS_CONNUS.includes(m[1].toLowerCase()) ? tr('perfectmotion.os.' + m[1].toLowerCase()) : m[1]) + (m[3] && !m[5] ? ' ' + m[3] : '');
+  if (!m[5]) return b;
+  const k = m[5] === 'l' ? 'gauche' : OS_FEMININS.includes(m[1].toLowerCase()) ? 'droite' : 'droit';
+  return tr('perfectmotion.os.' + k, { os: b, min: b.charAt(0).toLowerCase() + b.slice(1) });
+};
+function remplirOs() {
+  if (!peau) return;
+  const noms = peau.skeleton.bones.map(b => b.name), choisi = $('os').value;
+  $('os').innerHTML = GROUPES.map(([g, re]) => { const l = noms.filter(n => re.test(n)); return l.length ? '<optgroup label="' + esc(tr('perfectmotion.groupe.' + g)) + '">' + l.map(n => '<option value="' + esc(n) + '">' + esc(lisible(n)) + '</option>').join('') + '</optgroup>' : ''; }).join('');
+  if (noms.includes(choisi)) $('os').value = choisi; else if (noms.includes('calf_l')) $('os').value = 'calf_l';
+}
+
+// ---------- Retouches ----------
+const CORR = []; // [{ os, rx, ry, rz, portee: 'tout'|'ici'|'plage', t0, t1 }] (degrés ; temps de l'animation d'origine)
+let plage = { t0: 0, t1: 0 };
+const enCours = () => ({ os: $('os').value, rx: +$('rx').value, ry: +$('ry').value, rz: +$('rz').value, portee: $('portee').value, t0: plage.t0, t1: plage.t1, ici: tempsOrigine() });
+function poids(c, t, dur) { // 1 dans la zone, fondu cosinus de 0,15 s autour
+  let a = 0, b = dur; if (c.portee === 'ici') { a = c.ici - 0.3; b = c.ici + 0.3; } else if (c.portee === 'plage') { a = Math.min(c.t0, c.t1); b = Math.max(c.t0, c.t1); }
+  if (t >= a && t <= b) return 1; const d = t < a ? a - t : t - b, f = 0.15; return d >= f ? 0 : 0.5 * (1 + Math.cos(Math.PI * d / f));
+}
+function appliquer(clip, liste) {
+  const q = new THREE.Quaternion(), off = new THREE.Quaternion(), id = new THREE.Quaternion(), e = new THREE.Euler();
+  for (const c of liste) {
+    if (!c.rx && !c.ry && !c.rz) continue;
+    const piste = clip.tracks.find(p => p.name === c.os + '.quaternion'); if (!piste) continue;
+    e.set(THREE.MathUtils.degToRad(c.rx), THREE.MathUtils.degToRad(c.ry), THREE.MathUtils.degToRad(c.rz)); const plein = new THREE.Quaternion().setFromEuler(e);
+    for (let i = 0; i < piste.times.length; i++) {
+      const w = poids(c, piste.times[i], clip.duration); if (!w) continue;
+      off.copy(id).slerp(plein, w); q.fromArray(piste.values, i * 4).multiply(off).toArray(piste.values, i * 4);
+    }
+  }
+}
+function construire(avecEnCours) {
+  const c = base.clone(); appliquer(c, avecEnCours ? CORR.concat([enCours()]) : CORR);
+  const k = +$('vitesse').value || 1; if (k !== 1) { for (const p of c.tracks) for (let i = 0; i < p.times.length; i++) p.times[i] /= k; c.duration /= k; }
+  return c;
+}
+function tempsOrigine() { return action ? action.time * (+$('vitesse').value || 1) : 0; }
+function reconstruire(depuisDebut) {
+  if (!base) return; const t = depuisDebut ? 0 : (action ? action.time * (action._k || 1) : 0);
+  edite = construire(true);
+  if (mixer) mixer.stopAllAction(); mixer = new THREE.AnimationMixer(modele); action = mixer.clipAction(edite); action.play(); action._k = 1;
+  action.time = Math.min(t, edite.duration); mixer.update(0); $('t').max = edite.duration; majTemps();
+}
+function majTemps() { if (!action) return; $('t').value = action.time; $('tv').textContent = action.time.toFixed(2) + ' / ' + edite.duration.toFixed(2) + ' s'; }
+$('t').oninput = e => { if (!action) return; enPause = true; $('bJouer').textContent = '▶'; action.time = +e.target.value; mixer.update(0); majTemps(); };
+$('bJouer').onclick = () => { enPause = !enPause; $('bJouer').textContent = enPause ? '▶' : '⏸'; };
+for (const k of ['rx', 'ry', 'rz']) $(k).oninput = () => { $(k + 'v').textContent = $(k).value + '°'; const t = action ? action.time : 0; reconstruire(); if (action) { action.time = t; mixer.update(0); } };
+$('vitesse').oninput = () => { $('vv').textContent = '×' + (+$('vitesse').value).toFixed(2); reconstruire(true); };
+$('os').onchange = () => razCorrection();
+$('portee').onchange = () => { $('plageL').hidden = $('portee').value !== 'plage'; reconstruire(); };
+$('bDebut').onclick = () => { plage.t0 = tempsOrigine(); $('plageV').textContent = plage.t0.toFixed(2) + ' → ' + plage.t1.toFixed(2) + ' s'; reconstruire(); };
+$('bFin').onclick = () => { plage.t1 = tempsOrigine(); $('plageV').textContent = plage.t0.toFixed(2) + ' → ' + plage.t1.toFixed(2) + ' s'; reconstruire(); };
+function razCorrection() { for (const k of ['rx', 'ry', 'rz']) { $(k).value = 0; $(k + 'v').textContent = '0°'; } reconstruire(); }
+$('bRaz').onclick = razCorrection;
+$('bAjouter').onclick = () => { const c = enCours(); if (!c.rx && !c.ry && !c.rz) return toast(tr('perfectmotion.bougeCurseur')); CORR.push(c); razCorrection(); dessinerCorr(); toast(tr('perfectmotion.correctionGardee', { nom: lisible(c.os) })); };
+function dessinerCorr() {
+  $('corrs').innerHTML = CORR.map((c, i) => '<div class="corr"><span>' + esc(lisible(c.os)) + ' · ' + esc([c.rx && tr('perfectmotion.corrAvArr', { n: c.rx }), c.rz && tr('perfectmotion.corrCote', { n: c.rz }), c.ry && tr('perfectmotion.corrTorsion', { n: c.ry })].filter(Boolean).join(', ') + ' · ' + (c.portee === 'tout' ? tr('perfectmotion.corrTout') : c.portee === 'ici' ? tr('perfectmotion.corrA', { t: c.ici.toFixed(2) }) : c.t0.toFixed(2) + '→' + c.t1.toFixed(2) + ' s')) + '</span><button data-i="' + i + '">✕</button></div>').join('');
+}
+$('corrs').onclick = e => { const b = e.target.closest('button[data-i]'); if (!b) return; CORR.splice(+b.dataset.i, 1); dessinerCorr(); reconstruire(); };
+
+// ---------- Enregistrer : le navigateur écrit le .glb ----------
+async function enregistrer(mode) {
+  if (!base || !courant) return toast(tr('perfectmotion.choisisAnimPoint'));
+  const enCoursC = enCours(); if (enCoursC.rx || enCoursC.ry || enCoursC.rz) { CORR.push(enCoursC); razCorrection(); dessinerCorr(); }
+  const nom = mode === 'sous' ? $('nomSous').value.trim() : courant.nom; if (!nom) return toast(tr('perfectmotion.donneNom'));
+  const source = courant.id, chemin = $('modele').value, j = jeton;
+  const clip = construire(false); clip.name = nom;
+  $('bSous').disabled = $('bRemplacer').disabled = true;
+  montrer(tr('perfectmotion.ecriture'));
+  try {
+    const base64 = await exporterClip(modele, clip);
+    const r = await api('enregistrer', { source, nom, mode, modele: chemin, base64, duree: clip.duration, images: Math.round(clip.duration * 30) });
+    toast(mode === 'remplacer' ? tr('perfectmotion.remplacee') : tr('perfectmotion.enregistree', { chemin: r.chemin }), 4500);
+    if (j === jeton) await chargerListe(r.id);
+    else { await actualiserClips(); remplirSources(); dessinerListe(); }
+  } catch (e) { toast('⚠️ ' + e.message, 6000); if (j === jeton) reconstruire(); }
+  $('bSous').disabled = $('bRemplacer').disabled = false;
+  montrer('');
+}
+$('bRemplacer').onclick = () => enregistrer('remplacer');
+$('bSous').onclick = () => enregistrer('sous');
+// ---------- Le jeu : Perfect Motion s'ouvre directement dans le monde (fichiers de jeu/, chargés comme modules) ----------
+async function chargerModulesJeu() {
+  const base = (await api('jeu')).base, texte = async n => (await fetch(V.url('fichier', { chemin: base + n }), { cache: 'no-store' })).text();
+  const NOMS = ['etats', 'entrees', 'correction', 'ik', 'salle', 'assise', 'styles', 'couches', 'pause', 'duo', 'tissu', 'visage', 'prises', 'performance', 'replay', 'plateau', 'jeu'], src = {}, urls = {};
+  await Promise.all(NOMS.map(async n => { src[n] = await texte(n + '.mjs'); }));
+  const entree = JSON.parse((await texte('Input.json')).split(String.fromCharCode(65279)).join(''));
+  const construire = n => {   // un module à la fois, après ceux qu'il importe : « ./x.mjs » devient l'adresse du module déjà chargé
+    if (urls[n] !== undefined) return urls[n]; urls[n] = '';
+    let t = src[n]; for (const d of NOMS) { const motif = "from './" + d + ".mjs'"; if (t.includes(motif)) t = t.split(motif).join("from '" + construire(d) + "'"); }
+    return (urls[n] = URL.createObjectURL(new Blob([t], { type: 'text/javascript' })));
+  };
+  const { ESSENTIELS, CLIPS } = await import(construire('etats'));
+  return { module: await import(construire('jeu')), input: entree.rows, requis: ESSENTIELS.map(k => CLIPS[k].nom) };
+}
+async function demarrerJeu() {
+  if (jeuActif) return; jeuActif = true; document.body.classList.add('jeu'); $('jeu').hidden = false;
+  try {
+    const { module: M, input, requis } = await chargerModulesJeu();
+    const jouables = MODELES.filter(m => requis.every(nom => sourceClip(m.article, nom)));
+    let ch = null; try { ch = localStorage.getItem('pm.heros'); } catch (e) { /* */ }
+    const sf = new URLSearchParams(location.search);
+    const nom = sf.get('wannabe');
+    const take=sf.get('take');
+    let acteur;
+    if (nom) {
+      acteur = (await api('personnages')).personnages.find(w => w.nom === nom);
+      if (!acteur) throw new Error('Wannabe unavailable');
+      const selected = jouables.find(m=>m.article===acteur.corps_jouable);
+      const hinted=sf.get('modele')||localStorage.getItem('soulforge.preview:'+nom);
+      let body=selected;
+      if(!body || (hinted && sf.has('modele') && hinted!==body.article)){
+        const fr=window.Langue?.code==='fr';
+        const panel=document.createElement('div');
+        panel.style.cssText='margin:12vh auto;padding:30px;width:min(90%,420px);border-radius:16px;background:#192535;display:grid;gap:15px;color:white';
+        const label=document.createElement('strong'), select=document.createElement('select'),ok=document.createElement('button');
+        label.textContent=nom+' · '+(fr?'Choisir le corps d’essai':'Choose preview body');
+        select.add(new Option('—',''));
+        for(const m of jouables)select.add(new Option(m.nom||m.article,m.article));
+        select.value=jouables.some(m=>m.article===hinted)?hinted:'';
+        ok.textContent=fr?'Mémoriser et jouer':'Remember and play';
+        panel.append(label,select,ok);$('jeu').replaceChildren(panel);
+        body=await new Promise(resolve=>{ok.onclick=async()=>{
+          if(!select.value)return;
+          ok.disabled=true;
+          try{
+            acteur=(await api('body',{nom,body:select.value})).personnage;
+            resolve(jouables.find(m=>m.article===select.value));
+          }catch(e){ok.disabled=false;toast(e.message);}
+        };});
+      }
+      ch=body.chemin;
+    }
+    const m0 = jouables.find(m => m.chemin === ch) || jouables.find(m => m.article === 'Homme-base') || jouables[0];
+    if (!m0) throw new Error('No preview body available');
+    $('modele').value = m0.chemin;
+    const p = await M.demarrer({ acteur, THREE, FBXLoader, GLTFExporter, V, conteneur: $('jeu'), input, modeles: jouables, sourceClip, actualiserClips, copieAuRepos, exporterClip, modele: { article: m0.article, chemin: m0.chemin }, api, charger: c => new GLTFLoader().loadAsync(fichier(c)), urlFichier: fichier,
+      surModele: m => { $('modele').value = m.chemin; },
+      gestes: art => Array.from(animations.get(art)?.keys() || []) });
+    if (!jeuActif) { p.arreter(); return; } jeu = p; window.__jeu = p;
+    if(take)await p.replay(take).catch(e=>toast(e.message,8000));
+  } catch (e) { console.error(e); toast(tr('perfectmotion.erreurJeu', { msg: e.message }), 8000); jeuActif = false; document.body.classList.remove('jeu'); $('jeu').hidden = true; }
+}
+async function afficher() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has('studio') || h.has('fichier') || h.has('clip')) {
+    jeuActif = false; jeu?.arreter(); jeu = window.__jeu = null; document.body.classList.remove('jeu'); $('jeu').hidden = true;
+    await chargerListe();
+  } else {
+    await actualiserClips();
+    await demarrerJeu();
+  }
+}
+window.addEventListener('hashchange', () => afficher().catch(e => montrer('⚠️ ' + e.message)));
+// Changement de langue : l'éditeur redessine ses listes ; le jeu redessine son HUD lui-même (jeu.mjs).
+window.Langue.surChangement(() => { remplirSources(); dessinerListe(); dessinerCorr(); remplirOs(); });
+document.addEventListener('keydown', e => { if (jeuActif || e.target.closest('input[type=text],select')) return; if (e.code === 'Space') { e.preventDefault(); $('bJouer').click(); } });
+afficher().catch(e => montrer('⚠️ ' + e.message));
+</script>
+</body>
+</html>

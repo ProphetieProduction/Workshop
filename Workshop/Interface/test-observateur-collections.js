@@ -1,0 +1,57 @@
+// L’API reste compatible. La photo ne pilote plus ni la navigation ni les conflits.
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const os = require('os');
+const net = require('net');
+const http = require('http');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const T = fs.mkdtempSync(path.join(os.tmpdir(), 'test-collections-'));
+const portLibre = () => new Promise(ok => { const s = net.createServer(); s.listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => ok(p)); }); });
+const dodo = ms => new Promise(r => setTimeout(r, ms));
+
+(async () => {
+  const RAC = path.join(T, 'racine'), BAB = path.join(T, 'donnees');
+  fs.mkdirSync(BAB, { recursive: true });
+  const photo = path.join(T, 'arborescence.json');
+  fs.writeFileSync(photo, JSON.stringify({
+    format: 1, titre: 'photo d\'essai', racine: RAC, exclus: [], regle: 'Structure figée.',
+    dossiers: ['connu', 'Catalog', 'Catalog/Characters', 'Catalog/Characters/Wardrobe', 'Outils'],
+  }));
+  const port = await portLibre();
+  const env = Object.assign({}, process.env, { WORKSHOP_PORT: String(port), ACCUEIL_ESSAI: '1', ACCUEIL_ARBORESCENCE: photo, ACCUEIL_CONFLITS: path.join(T, 'conflits.json'), ACCUEIL_PUBLIES: path.join(T, 'publies.json'),
+    ACCUEIL_WEBHOOK: path.join(T, 'absent.json'), ACCUEIL_PASSES: '', ACCUEIL_POKES: path.join(T, 'pokes.jsonl'), ACCUEIL_POKE_WEBHOOK: path.join(T, 'absent2.json'), ACCUEIL_SANS_GARDIEN: '1', GROK_DONNEES: BAB,
+    GROK_TACHES_DB: path.join(T, 'taches.db'), GROK_TACHES_EXPORT: path.join(T, 'export.json'), GROK_CLASSEUR_DB: path.join(T, 'classeur.db'), GROK_CLASSEUR_EXPORT: path.join(T, 'classeur-export.json'), GROK_TACHES_SANS_MD: '1' });
+  const srv = spawn(process.execPath, ['serveur.js'], { cwd: __dirname, env, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+  let sortie = ''; srv.stdout.on('data', x => sortie += x); srv.stderr.on('data', x => sortie += x);
+  try {
+    let pret = false;
+    for (let i = 0; i < 60 && !pret; i++) { await dodo(500); pret = await new Promise(r => http.get({ host: '127.0.0.1', port, path: '/api/ping' }, x => { x.resume(); r(x.statusCode === 200); }).on('error', () => r(false))); }
+    assert.ok(pret, "l'instance ne répond pas : " + sortie);
+    const get = async route => {
+      const response = await fetch('http://127.0.0.1:' + port + '/api/' + route);
+      assert.equal(response.status, 200, route);
+      return response.json();
+    };
+    const ref = await get('arborescence');
+    assert.equal(ref.etat, 'retiree');
+    assert.equal(ref.scan, null);
+    assert.equal(ref.regles, null);
+    const root = await get('arbre');
+    assert.equal(root.racine, ref.racine);
+    assert.notEqual(root.racine, RAC);
+    assert.ok(root.entrees.some(e => e.nom === 'Workshop' && e.dossier));
+    const children = await get('arbre?sous=Workshop');
+    assert.ok(children.entrees.some(e => e.nom === 'Interface' && e.dossier));
+    for(const sous of ['..','.git','node_modules']){
+      const res = await fetch('http://127.0.0.1:' + port + '/api/arbre?sous=' + sous);
+      assert.equal(res.status, 403, sous);
+    }
+    const conflicts = await get('conflits');
+    assert.equal(conflicts.reference, 'retiree');
+    assert.ok(!conflicts.conflits.some(c => ['reference','arborescence'].includes(c.source)));
+    console.log('OK · arbre à la demande, dossiers protégés, ancienne photo ignorée');
+  } finally { try { srv.kill(); } catch (e) { /* fermé */ } try { fs.rmSync(T, { recursive: true, force: true }); } catch (e) { /* tant pis */ } }
+})().catch(e => { console.error('ÉCHEC :', e); process.exit(1); });

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/langue/langue.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoulForge · The Workshop</title>
+<style>
+:root{--fond:#15161b;--pan:#1f2027;--pan2:#292b34;--bord:#373a46;--texte:#f0ece4;--doux:#a3a0ad;--or:#ffc24d;--or2:#ffd98a;--ok:#6fd49a;--manque:#5a5d6b;--braise:#ff8a3d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 600px at 30% -10%,#2b2618,var(--fond));color:var(--texte);font:14px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;padding:12px 60px 12px 18px;border-bottom:1px solid var(--bord);flex-wrap:wrap}
+header h1{margin:0;font-size:20px;letter-spacing:.4px}header h1 .grue{display:inline-block;animation:grue 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes grue{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){header h1 .grue{animation:none}}
+header .sous{color:var(--doux);font-size:13px}
+button{font:inherit;color:var(--texte);background:var(--pan2);border:1px solid var(--bord);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{filter:brightness(1.15)}button.or{background:linear-gradient(180deg,#ffd06b,#e9a520);border-color:#ffd06b;color:#1d1505;font-weight:700}
+button.petit{padding:4px 9px;font-size:12px}
+.filtres{display:flex;gap:4px}.filtres button{padding:4px 10px;font-size:13px}.filtres button.actif{border-color:var(--or);color:var(--or2)}
+input[type=search]{font:inherit;color:var(--texte);background:var(--pan2);border:1px solid var(--bord);border-radius:9px;padding:6px 10px;min-width:200px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:1fr 0;grid-template-rows:minmax(0,1fr)}
+main.ouvert{grid-template-columns:1fr 440px}
+#grille{overflow:auto;min-height:0;padding:16px;display:grid;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;align-content:start}
+.carte{background:var(--pan);border:1px solid var(--bord);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .12s,border-color .12s;position:relative}
+.carte:hover{transform:translateY(-3px);border-color:var(--or)}.carte.choisie{border-color:var(--or);box-shadow:0 0 0 2px #ffc24d55}
+.carte .img{width:100%;aspect-ratio:3/4;flex:none;background:#24252d center/cover;display:grid;place-items:center;font-size:42px;color:#4a4c58}
+.carte .bas{padding:8px 10px}.carte .nom{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carte .groupe{color:var(--doux);font-size:11px}
+.pastilles{display:flex;gap:3px;margin-top:6px}.pastilles span{flex:1;height:5px;border-radius:3px;background:var(--manque)}.pastilles span.fait{background:var(--ok)}
+.carte .sceau{position:absolute;top:8px;right:8px;background:var(--ok);color:#0c2016;border-radius:20px;padding:2px 8px;font-size:12px;font-weight:700}
+#fiche{background:var(--pan);border-left:1px solid var(--bord);overflow:auto;padding:16px;display:none}
+main.ouvert #fiche{display:block}
+#fiche h2{margin:0 0 2px;font-size:24px}#fiche .groupe{color:var(--doux);margin-bottom:10px}
+#fiche .grande{width:100%;aspect-ratio:1;border-radius:12px;background:#24252d center/cover;margin-bottom:10px}
+.refs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}.refs img{height:74px;border-radius:8px;cursor:zoom-in;flex:none}
+.morceau{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--pan2);margin-bottom:8px}
+.morceau .ic{font-size:22px;width:30px;text-align:center}.morceau .txt{flex:1;min-width:0}.morceau .v{color:var(--doux);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.morceau .m{font-size:18px}.morceau .m.fait{color:var(--ok)}.morceau .m.manque{color:var(--doux)}
+.morceau .gestes{display:flex;gap:5px}
+.valider{margin-top:14px;padding:12px;border-radius:12px;border:1px dashed var(--bord);text-align:center}
+.valider.ok{border-color:var(--ok)}
+.vide{color:var(--doux);grid-column:1/-1;text-align:center;padding:60px}
+#loupe{position:fixed;inset:0;background:#000c;display:none;place-items:center;z-index:9;cursor:zoom-out}#loupe img{max-width:92vw;max-height:92vh;border-radius:10px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(80px);background:#2c2e38;border:1px solid var(--bord);padding:9px 16px;border-radius:10px;transition:transform .25s;z-index:10}#toast.vu{transform:translateX(-50%)}
+ #toast{z-index:20}
+#studio:not([hidden]){position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;background:var(--fond)}
+#outils{display:flex;align-items:center;gap:8px;padding:9px 50px 9px 14px;border-bottom:1px solid var(--bord);overflow:auto;white-space:nowrap}
+#identite{font-size:17px;margin-right:auto;color:var(--or2)}
+#atelier{width:100%;border:0;flex:1;min-height:0}
+#dossier{width:100%;margin:0 0 10px}
+#essai{width:100%;border:1px solid var(--bord);border-radius:8px;background:var(--pan2);color:var(--texte);padding:8px;margin:4px 0 14px}
+@media(max-width:720px){main.ouvert{grid-template-columns:0 1fr}main.ouvert #grille{visibility:hidden}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SoulForge</h1>
+  <a style="color:var(--doux)" href="/m/soulforge/?atelier=1">Cast ↗</a>
+  <div class="filtres" id="filtres">
+    <button data-f="wannabe" class="actif">Wannabe</button>
+    <button data-f="afaire" data-i18n="chantier.filtreAFaire">To finish</button>
+    <button data-f="valides" data-i18n="chantier.filtreValides">✔ Approved</button>
+    <button data-f="" data-i18n="chantier.filtreTous">All</button>
+  </div>
+  <input type="search" id="cherche" data-i18n-attr="placeholder:chantier.chercher" placeholder="Search a name…">
+</header>
+<main id="main">
+  <div id="grille"></div>
+  <section id="fiche"></section>
+</main>
+<section id="studio" hidden><nav id="outils"><button id="retour">‹ Profile</button><strong id="identite"></strong></nav><iframe id="atelier" allow="microphone"></iframe></section>
+<div id="loupe"><img alt=""></div>
+<div id="toast" role="status"></div>
+<script>
+// Chantier des personnages (module du Workshop) : une carte par personnage du Catalogue ; un clic = sa fiche, ses morceaux et, pour chacun,
+// CHOISIR dans le Catalogue (le dossier SoulForge) ou CRÉER dans l'outil du métier. Rien n'est forcé : chaque outil s'ouvre seul aussi.
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const fichier = c => '/api/visionneuse/fichier?chemin=' + encodeURIComponent(c);
+const tr = (k, v) => Langue.t(k, v);
+let tT = 0; function toast(t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('vu'); clearTimeout(tT); tT = setTimeout(() => e.classList.remove('vu'), ms || 2800); }
+async function api(chemin, corps) {
+  const r = await fetch('/m/chantier/api/' + chemin, corps ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) } : {});
+  let o = {}; try { o = await r.json(); } catch (e) { /* */ } if (!r.ok || o.ok === false) throw new Error(o.erreur || 'HTTP ' + r.status); return o;
+}
+// Les morceaux d'un personnage, dans l'ordre où on le fait vivre. outil = où le CRÉER ; choisir = dans le dossier SoulForge (rayons du Catalogue).
+const MORCEAUX = [
+  { cle: 'references', ic: '🖼️', nom: () => tr('chantier.m.references'), creer: () => tr('chantier.creer.references'), choisir: false },
+  { cle: 'corps', ic: '🧍', nom: () => tr('chantier.m.corps'), creer: () => tr('chantier.creer.corps'), choisir: false },
+  { cle: 'cheveux', ic: '💇', nom: () => tr('chantier.m.cheveux'), creer: () => tr('chantier.creer.cheveux'), choisir: true },
+  { cle: 'vetements', ic: '👗', nom: () => tr('chantier.m.vetements'), creer: () => tr('chantier.creer.vetements'), choisir: true },
+  { cle: 'voix', ic: '🎙️', nom: () => tr('chantier.m.voix'), creer: () => tr('chantier.creer.voix'), choisir: true },
+  { cle: 'animations', ic: '🎬', nom: () => tr('chantier.m.animations'), creer: () => tr('chantier.creer.animations'), choisir: true },
+];
+const ICONE_GROUPE = { Humains: '🧍', Races: '🧝', Robots: '🤖', Animaux: '🐾' };
+let TOUS = [], filtre = 'wannabe', courant = null;
+
+async function charger() {
+  TOUS = (await api('personnages')).personnages;
+  dessinerGrille();
+}
+function visibles() {
+  const q = $('cherche').value.trim().toLowerCase();
+  return TOUS.filter(p => (filtre === 'wannabe' ? p.groupe === 'Wannabe' : filtre === 'afaire' ? !p.valide : filtre === 'valides' ? p.valide : true) && (!q || p.nom.toLowerCase().includes(q)));
+}
+function dessinerGrille() {
+  const l = visibles();
+  $('grille').innerHTML = l.map(p => '<div class="carte' + (courant && courant.cle === p.cle ? ' choisie' : '') + '" data-cle="' + esc(p.cle) + '">' +
+    (p.valide ? '<span class="sceau">✔</span>' : '') +
+    '<div class="img" style="' + (p.vignette ? 'background-image:url(' + esc(fichier(p.vignette)) + ')' : '') + '">' + (p.vignette ? '' : (ICONE_GROUPE[p.groupe] || '❔')) + '</div>' +
+    '<div class="bas"><div class="nom" translate="no">' + esc(p.nom) + '</div><div class="groupe">' + esc(p.groupe || tr('chantier.ficheSeule')) + ' · ' + p.faits + '/' + p.total + '</div>' +
+    '<div class="pastilles">' + MORCEAUX.map(m => '<span class="' + (p.morceaux[m.cle].fait ? 'fait' : '') + '" title="' + esc(m.nom()) + '"></span>').join('') + '</div></div></div>').join('') ||
+    '<div class="vide">' + esc(tr('chantier.aucun')) + '</div>';
+}
+$('grille').onclick = e => { const c = e.target.closest('.carte'); if (c) ouvrir(c.dataset.cle); };
+$('filtres').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtre = b.dataset.f; [...$('filtres').children].forEach(x => x.classList.toggle('actif', x === b)); dessinerGrille(); };
+$('cherche').oninput = dessinerGrille;
+
+let requete = 0;
+async function ouvrir(cle) {
+  const seq = ++requete;
+  try { const p = (await api('personnage?cle=' + encodeURIComponent(cle))).personnage;
+    if (seq !== requete) return;
+    courant = p; memoriser(p);
+  }
+  catch (e) { return toast('⚠️ ' + e.message, 5000); }
+  $('main').classList.add('ouvert');
+  dessinerGrille(); dessinerFiche();
+  history.replaceState(null, '', '#perso=' + encodeURIComponent(cle));
+}
+function valeurTexte(m, v) {
+  if (v == null || v === '') return tr('chantier.manque');
+  if (v === 'aucun') return tr('chantier.aucunChoix');
+  if (m.cle === 'references') return tr('chantier.nImages', { n: v });
+  if (Array.isArray(v)) return v.map(x => String(x).split('/').pop()).join(', ');
+  return String(v).split('/').pop();
+}
+function dessinerFiche() {
+  const p = courant;
+  const img = (p.essais[0] && p.essais[0].portrait) || p.vignette;
+  $('fiche').innerHTML = '<button class="petit" id="fFermer" style="float:right">✕</button><h2 translate="no">' + esc(p.nom) + '</h2>' +
+    '<div class="groupe">' + esc(p.groupe || tr('chantier.ficheSeule')) + (p.article ? ' · ' + esc(p.article) : '') + '</div>' +
+    (img ? '<div class="grande" style="background-image:url(' + esc(fichier(img)) + ')"></div>' : '') +
+    (p.refs.length ? '<div class="refs">' + p.refs.slice(0, 40).map(r => '<img loading="lazy" src="' + esc(fichier(r)) + '" title="' + esc(r) + '" alt="">').join('') + '</div>' : '') +
+    (p.groupe === 'Wannabe' ? '<button class="or" id="dossier">' + (fr() ? 'Continuer dans SoulForge' : 'Continue in SoulForge') + '</button>' : '') +
+    (p.groupe === 'Wannabe' ? '<label class="groupe" for="essai">' + (fr() ? 'Corps d’essai · vêtements et mouvements' : 'Preview body · outfits and motion') + '</label><select id="essai"></select>' : '') +
+    MORCEAUX.map(m => { const x = p.morceaux[m.cle];
+      return '<div class="morceau"><span class="ic">' + m.ic + '</span><div class="txt"><div>' + esc(m.nom()) + '</div><div class="v">' + esc(valeurTexte(m, x.valeur)) + '</div></div>' +
+        '<span class="m ' + (x.fait ? 'fait' : 'manque') + '">' + (x.fait ? '✓' : '○') + '</span><div class="gestes">' +
+        (m.choisir && p.groupe !== 'Wannabe' ? '<button class="petit" data-choisir="' + m.cle + '">' + esc(tr('chantier.choisir')) + '</button>' : '') +
+        '<button class="petit" data-creer="' + m.cle + '">' + esc(m.creer()) + ' ↗</button></div></div>'; }).join('') +
+    '<div class="valider' + (p.valide ? ' ok' : '') + '">' + (p.valide
+      ? '<div>✔ ' + esc(tr('chantier.estValide', { version: p.retenue || '' })) + '</div><button class="petit" id="fRemettre" style="margin-top:8px">' + esc(tr('chantier.remettre')) + '</button>'
+      : '<div style="color:var(--doux);margin-bottom:8px">' + esc(tr('chantier.pasValide')) + '</div><button class="or" id="fValider">✔ ' + esc(tr('chantier.valider')) + '</button>') + '</div>';
+  if ($('dossier')) {
+    $('dossier').onclick = () => atelier('soulforge');
+    const sel = $('essai'), nom = p.article.split('/').pop();
+    // Saved previews stay distinct from the approved animation slot.
+    const previews = document.createElement('div');
+    const row = $('fiche').querySelector('[data-creer="animations"]').closest('.morceau');
+    row.after(previews);
+    const state = row.querySelector('.v'), original = state.textContent;
+    let takes = [];
+    function showTakes() {
+      previews.replaceChildren();
+      state.textContent = original;
+      for (const t of takes) {
+        if (t.cape || t.actors.length !== 1 || t.actors[0].wannabe !== nom || t.actors[0].body !== (p.jouable || p.modele?.split('/').pop())) continue;
+        if (!p.morceaux.animations.fait) state.textContent = fr() ? 'Prises d’essai · à valider' : 'Preview takes · pending approval';
+        const button = document.createElement('button');
+        button.className = 'petit';
+        button.textContent = '▶  ' + t.name + '  ·  ' + Number(t.duration).toFixed(2) + ' s';
+        button.onclick = () => atelier('perfectmotion', null, t.id);
+        previews.appendChild(button);
+      }
+    }
+    fetch('/m/perfectmotion/api/takes').then(r=>r.json()).then(data=>{
+      if (sel.isConnected && Array.isArray(data.takes)) { takes = data.takes; showTakes(); }
+    }).catch(()=>{ if (sel.isConnected) previews.textContent = 'Perfect Motion · offline'; });
+    const bodyKey = 'soulforge.preview:' + nom;
+    sel.onchange = async () => {
+      if (!sel.value) return;
+      const body = sel.value;
+      try {
+        const r = await fetch('/m/perfectmotion/api/body',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nom,body})});
+        const answer = await r.json();
+        if(!r.ok) throw Error(answer.erreur);
+        p.jouable=body; showTakes();
+        try { localStorage.setItem(bodyKey, body); } catch {}
+      } catch(e) { sel.value=p.jouable||''; alert(e.message); }
+    };
+    fetch('/api/visionneuse/modeles').then(r => r.json()).then(({modeles}) => {
+      if (!sel.isConnected) return;
+      sel.replaceChildren(new Option('—', ''));
+      for (const m of modeles.filter(m => m.ue5)) sel.add(new Option(m.nom, m.article));
+      let saved;
+      try { saved = localStorage.getItem(bodyKey); } catch {}
+      const choice = [p.jouable,p.modele?.split('/').pop(),nom,saved].find(s => [...sel.options].some(o => o.value === s));
+      if (choice) sel.value = choice;
+    }).catch(() => { sel.disabled = true; });
+  }
+  $('fFermer').onclick = () => { ++requete; memoriser(null); courant = null; $('main').classList.remove('ouvert'); dessinerGrille(); history.replaceState(null, '', location.pathname); };
+  $('fiche').querySelectorAll('[data-creer]').forEach(b => b.onclick = () => creer(b.dataset.creer));
+  $('fiche').querySelectorAll('[data-choisir]').forEach(b => b.onclick = () => allerSoulForge());
+  $('fiche').querySelectorAll('.refs img').forEach(i => i.onclick = () => { $('loupe').querySelector('img').src = i.src; $('loupe').style.display = 'grid'; });
+  if ($('fValider')) $('fValider').onclick = () => valider(true);
+  if ($('fRemettre')) $('fRemettre').onclick = () => valider(false);
+}
+$('loupe').onclick = () => { $('loupe').style.display = 'none'; };
+
+// One selected folder per SoulForge window. Only a deliberate choice changes the actor.
+const keySF = 'soulforge.wannabe';
+const fr = () => document.documentElement.lang.startsWith('fr');
+const labels = { soulforge: 'SoulForge', crazythreads: 'Crazy Threads', voiceforge: 'VoiceForge', perfectmotion: 'Perfect Motion' };
+function memoriser(p) {
+  try { if (p?.groupe === 'Wannabe') localStorage.setItem(keySF, p.cle); else localStorage.removeItem(keySF); } catch {}
+}
+function atelier(outil, etape, take) {
+  const p = courant;
+  if (!p || p.groupe !== 'Wannabe') return;
+
+  const nom = p.article.split('/').pop();
+  const q = new URLSearchParams({ wannabe: nom });
+  if (take && outil === 'perfectmotion') q.set('take', take);
+  q.set('perso', p.perso || 'wannabe:' + nom);
+  let saved;
+  try { saved = localStorage.getItem('soulforge.preview:' + nom); } catch {}
+  const preview = $('essai')?.value || p.jouable || p.modele?.split('/').pop() || saved;
+  if (preview) q.set('modele', preview);
+  if (outil === 'soulforge') q.set('atelier','1');
+  if (outil === 'crazythreads') q.set('vue','mann');
+  const ancre = outil === 'soulforge' ? '#' + encodeURIComponent(nom) + (etape ? '/' + etape : '') : '';
+  const frame = $('atelier');
+  if (frame.contentWindow?.lacher && !frame.contentWindow.lacher()) return;
+  $('identite').textContent = p.nom;
+  $('retour').textContent = fr() ? '‹ Fiche' : '‹ Profile';
+  for (const b of $('outils').querySelectorAll('[data-outil]')) b.classList.toggle('or', b.dataset.outil === outil);
+  frame.src = '/m/' + outil + '/?' + q + ancre;
+  frame.title = p.nom + ' · ' + labels[outil];
+  $('studio').hidden = false;
+}
+$('retour').onclick = async () => {
+  const frame = $('atelier');
+  if (frame.contentWindow?.lacher && !frame.contentWindow.lacher()) return;
+  frame.src = 'about:blank'; $('studio').hidden = true;
+  const cle = courant.cle;
+  try { await charger(); if (courant?.cle === cle) await ouvrir(cle); } catch (e) { toast(e.message); }
+};
+for (const [id, label] of Object.entries(labels)) {
+  const b = document.createElement('button'); b.dataset.outil = id; b.textContent = label;
+  b.onclick = () => atelier(id); $('outils').appendChild(b);
+}
+// Ouvrir un autre outil DANS le Workshop (même mécanique que le Catalogue -> Perfect Motion), sur ce personnage.
+function ouvrirOutil(outil, lien) {
+  const w = window.top && window.top !== window && window.top.WORKSHOP_OUVRIR;
+  if (w) return window.top.WORKSHOP_OUVRIR(outil, lien);
+  location.href = '/m/' + outil + '/' + lien;   // page ouverte seule : on y va directement
+}
+function allerSoulForge() {
+  if (!courant.perso) return toast(tr('chantier.pasDeFiche'), 5000);
+  location.href = '/m/soulforge/?atelier=1#' + encodeURIComponent(courant.nom);
+}
+function creer(cle) {
+  const m = courant.morceaux[cle];
+  if (m.outil === 'catalogue') return ouvrirOutil('catalogue', courant.article ? '#element/' + encodeURIComponent(courant.article) : '');
+  if (courant.groupe === 'Wannabe') return atelier(m.outil, cle === 'cheveux' ? 'tenue' : cle === 'corps' ? 'corps' : null);
+  if (m.outil === 'soulforge') return allerSoulForge();
+  ouvrirOutil(m.outil, courant.perso ? '#perso=' + encodeURIComponent(courant.perso) : '');
+}
+async function valider(oui) {
+  const choix = courant;
+  try {
+    const p = (await api('valider', { cle: choix.cle, oui })).personnage;
+    await charger();
+    if (courant !== choix) return;
+    courant = p;
+    toast(oui ? '✔ ' + tr('chantier.valideToast', { nom: courant.nom }) : tr('chantier.remisToast'), 3000);
+    dessinerFiche();
+  }
+  catch (e) { toast('⚠️ ' + e.message, 5000); }
+}
+
+(async () => {
+  try { await charger(); } catch(e) { return toast(e.message,6000); }
+  const m = /#perso=([^&]+)/.exec(location.hash);
+  let id = m && decodeURIComponent(m[1]);
+  if (!id && location.hash) {
+    const name = decodeURIComponent(location.hash.slice(1).split('/')[0]);
+    const match = TOUS.find(x => x.groupe === 'Wannabe' && x.article.split('/').pop() === name);
+    if (!match) return location.replace('/m/soulforge/?atelier=1' + location.hash);
+    id = match.cle;
+  }
+  if (!id) try { id = localStorage.getItem(keySF); } catch {}
+  const p = id && TOUS.find(x => x.cle === id || x.perso === id);
+  if (p) { if (p.groupe !== 'Wannabe') document.querySelector('[data-f=""]').click(); await ouvrir(p.cle); }
+  else if (id) { memoriser(null); toast(tr('chantier.pasDeFiche')); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "recipe": "assembly",
+  "designer": "colette",
+  "title": "Lecteur de retrait orientable",
+  "target_cm": [23, 20, 32],
+  "bake": { "resolution": 1024, "margin_px": 4 },
+  "catalog": { "name": "Lecteur de retrait orientable", "category": "Tech" },
+  "joints": [
+    { "name": "Tete", "pivot_cm": [0, 1.5, 22.5], "axis": "X", "angle": -45 }
+  ],
+  "pieces": [
+    { "name": "FootFL", "shape": "box", "bounds": [-10.6, -6.4, -9.2, -5.4, 0, 1.0], "finish": "rubber", "bevel": 0.15 },
+    { "name": "FootFR", "shape": "box", "bounds": [6.4, 10.6, -9.2, -5.4, 0, 1.0], "finish": "rubber", "bevel": 0.15 },
+    { "name": "FootBL", "shape": "box", "bounds": [-10.6, -6.4, 5.4, 9.2, 0, 1.0], "finish": "rubber", "bevel": 0.15 },
+    { "name": "FootBR", "shape": "box", "bounds": [6.4, 10.6, 5.4, 9.2, 0, 1.0], "finish": "rubber", "bevel": 0.15 },
+
+    { "name": "Base", "shape": "box", "bounds": [-11.5, 11.5, -10, 10, 0.8, 3.0], "finish": "graphite", "bevel": 0.3 },
+    { "name": "BaseLip", "shape": "box", "bounds": [-11.5, 11.5, -10, -9.4, 1.2, 2.6], "finish": "steel", "bevel": 0.1 },
+
+    { "name": "Column", "shape": "box", "bounds": [-4.2, 4.2, -2.0, 4.6, 2.8, 17.6], "finish": "enamel", "bevel": 0.35 },
+    { "name": "ColumnFoot", "shape": "box", "bounds": [-5.4, 5.4, -3.2, 5.6, 2.8, 4.6], "finish": "enamel", "bevel": 0.25 },
+    { "name": "StatusBezel", "shape": "cylinder", "axis": "Y", "center": [0, -2.2, 9.2], "r": 1.7, "length": 0.6, "finish": "steel", "bevel": 0.08 },
+    { "name": "StatusLamp", "shape": "cylinder", "axis": "Y", "center": [0, -2.55, 9.2], "r": 1.15, "length": 0.5, "finish": "signal", "bevel": 0.08 },
+
+    { "name": "Yoke", "shape": "box", "bounds": [-8.6, 8.6, -1.2, 4.4, 17.2, 19.4], "finish": "graphite", "bevel": 0.25 },
+    { "name": "CheekL", "shape": "box", "bounds": [-8.6, -6.9, -1.2, 4.4, 19.0, 25.4], "finish": "graphite", "bevel": 0.25 },
+    { "name": "CheekR", "shape": "box", "bounds": [6.9, 8.6, -1.2, 4.4, 19.0, 25.4], "finish": "graphite", "bevel": 0.25 },
+    { "name": "Axle", "shape": "cylinder", "axis": "X", "center": [0, 1.5, 22.5], "r": 0.85, "length": 17.6, "finish": "steel", "bevel": 0.06 },
+    { "name": "KnobL", "shape": "cylinder", "axis": "X", "center": [-9.3, 1.5, 22.5], "r": 1.9, "length": 1.6, "finish": "steel", "bevel": 0.15 },
+    { "name": "KnobR", "shape": "cylinder", "axis": "X", "center": [9.3, 1.5, 22.5], "r": 1.9, "length": 1.6, "finish": "steel", "bevel": 0.15 },
+
+    { "name": "Barrel", "shape": "cylinder", "axis": "X", "center": [0, 1.5, 22.5], "r": 2.3, "length": 13.6, "finish": "graphite", "bevel": 0.12, "joint": "Tete" },
+    { "name": "Head", "shape": "box", "bounds": [-6.8, 6.8, -2.2, 4.2, 21.6, 32], "finish": "enamel", "bevel": 0.35, "joint": "Tete" },
+    { "name": "WindowBezel", "shape": "box", "bounds": [-5.4, 5.4, -2.9, -2.0, 23.6, 30.8], "finish": "steel", "bevel": 0.12, "joint": "Tete" },
+    { "name": "Window", "shape": "box", "bounds": [-4.6, 4.6, -3.25, -2.7, 24.4, 30.0], "finish": "ivory", "bevel": 0.08, "joint": "Tete" },
+    { "name": "ScanLine", "shape": "box", "bounds": [-3.6, 3.6, -3.45, -3.15, 26.9, 27.5], "finish": "signal", "bevel": 0.04, "joint": "Tete" }
+  ]
+}

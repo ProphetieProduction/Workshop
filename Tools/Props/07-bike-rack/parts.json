@@ -1,0 +1,639 @@
+{
+  "recipe": "assembly",
+  "designer": "mobilier",
+  "target_cm": [198, 86, 86],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [],
+  "pieces": [
+    {
+      "name": "Rail_Front",
+      "shape": "box",
+      "bounds": [-99, 99, -42, -30, 1.5, 5.6],
+      "finish": "graphite",
+      "bevel": 1.6
+    },
+    {
+      "name": "Pad_Front0",
+      "shape": "box",
+      "bounds": [-96, -66, -43, -29, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Front0",
+      "shape": "cylinder",
+      "center": [-81, -36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Front0",
+      "shape": "cylinder",
+      "center": [-81, -36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Front0L",
+      "shape": "cylinder",
+      "center": [-91.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Front0R",
+      "shape": "cylinder",
+      "center": [-70.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Pad_Front1",
+      "shape": "box",
+      "bounds": [-15, 15, -43, -29, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Front1",
+      "shape": "cylinder",
+      "center": [0, -36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Front1",
+      "shape": "cylinder",
+      "center": [0, -36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Front1L",
+      "shape": "cylinder",
+      "center": [-10.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Front1R",
+      "shape": "cylinder",
+      "center": [10.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Pad_Front2",
+      "shape": "box",
+      "bounds": [66, 96, -43, -29, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Front2",
+      "shape": "cylinder",
+      "center": [81, -36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Front2",
+      "shape": "cylinder",
+      "center": [81, -36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Front2L",
+      "shape": "cylinder",
+      "center": [70.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Front2R",
+      "shape": "cylinder",
+      "center": [91.5, -36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Rail_Rear",
+      "shape": "box",
+      "bounds": [-99, 99, 30, 42, 1.5, 5.6],
+      "finish": "graphite",
+      "bevel": 1.6
+    },
+    {
+      "name": "Pad_Rear0",
+      "shape": "box",
+      "bounds": [-96, -66, 29, 43, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Rear0",
+      "shape": "cylinder",
+      "center": [-81, 36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Rear0",
+      "shape": "cylinder",
+      "center": [-81, 36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Rear0L",
+      "shape": "cylinder",
+      "center": [-91.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Rear0R",
+      "shape": "cylinder",
+      "center": [-70.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Pad_Rear1",
+      "shape": "box",
+      "bounds": [-15, 15, 29, 43, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Rear1",
+      "shape": "cylinder",
+      "center": [0, 36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Rear1",
+      "shape": "cylinder",
+      "center": [0, 36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Rear1L",
+      "shape": "cylinder",
+      "center": [-10.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Rear1R",
+      "shape": "cylinder",
+      "center": [10.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Pad_Rear2",
+      "shape": "box",
+      "bounds": [66, 96, 29, 43, 0, 2.2],
+      "finish": "rubber",
+      "bevel": 0.8
+    },
+    {
+      "name": "Ferrule_Rear2",
+      "shape": "cylinder",
+      "center": [81, 36, 7],
+      "r": 5.15,
+      "length": 4.25,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.5
+    },
+    {
+      "name": "Sleeve_Rear2",
+      "shape": "cylinder",
+      "center": [81, 36, 14.35],
+      "r": 3.65,
+      "length": 11.25,
+      "axis": "Z",
+      "finish": "graphite",
+      "bevel": 0.5
+    },
+    {
+      "name": "Anchor_Rear2L",
+      "shape": "cylinder",
+      "center": [70.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Anchor_Rear2R",
+      "shape": "cylinder",
+      "center": [91.5, 36, 5.97],
+      "r": 1.8,
+      "length": 1.36,
+      "axis": "Z",
+      "finish": "steel",
+      "bevel": 0.29
+    },
+    {
+      "name": "Hoop_0",
+      "shape": "tube",
+      "points": [
+        [-81, -36, 7.4],
+        [-81, -36, 66],
+        [-81, -35.5988, 69.5603],
+        [-81, -34.4155, 72.9421],
+        [-81, -32.5093, 75.9758],
+        [-81, -29.9758, 78.5093],
+        [-81, -26.9421, 80.4155],
+        [-81, -23.5603, 81.5988],
+        [-81, -20, 82],
+        [-81, 20, 82],
+        [-81, 23.5603, 81.5988],
+        [-81, 26.9421, 80.4155],
+        [-81, 29.9758, 78.5093],
+        [-81, 32.5093, 75.9758],
+        [-81, 34.4155, 72.9421],
+        [-81, 35.5988, 69.5603],
+        [-81, 36, 66],
+        [-81, 36, 7.4]
+      ],
+      "r": 3.15,
+      "finish": "steel"
+    },
+    {
+      "name": "FrameGuard_0",
+      "shape": "cylinder",
+      "center": [-81, 0, 82],
+      "r": 4,
+      "length": 38.5,
+      "axis": "Y",
+      "finish": "enamel",
+      "bevel": 0.67
+    },
+    {
+      "name": "LockRail_0",
+      "shape": "tube",
+      "points": [
+        [-81, -36, 37],
+        [-81, -21, 31.5],
+        [-81, -18, 30.8],
+        [-81, -15, 30.5],
+        [-81, 15, 30.5],
+        [-81, 18, 30.8],
+        [-81, 21, 31.5],
+        [-81, 36, 37]
+      ],
+      "r": 2.4,
+      "finish": "graphite"
+    },
+    {
+      "name": "Hoop_1",
+      "shape": "tube",
+      "points": [
+        [0, -36, 7.4],
+        [0, -36, 66],
+        [0, -35.5988, 69.5603],
+        [0, -34.4155, 72.9421],
+        [0, -32.5093, 75.9758],
+        [0, -29.9758, 78.5093],
+        [0, -26.9421, 80.4155],
+        [0, -23.5603, 81.5988],
+        [0, -20, 82],
+        [0, 20, 82],
+        [0, 23.5603, 81.5988],
+        [0, 26.9421, 80.4155],
+        [0, 29.9758, 78.5093],
+        [0, 32.5093, 75.9758],
+        [0, 34.4155, 72.9421],
+        [0, 35.5988, 69.5603],
+        [0, 36, 66],
+        [0, 36, 7.4]
+      ],
+      "r": 3.15,
+      "finish": "steel"
+    },
+    {
+      "name": "FrameGuard_1",
+      "shape": "cylinder",
+      "center": [0, 0, 82],
+      "r": 4,
+      "length": 38.5,
+      "axis": "Y",
+      "finish": "enamel",
+      "bevel": 0.67
+    },
+    {
+      "name": "LockRail_1",
+      "shape": "tube",
+      "points": [
+        [0, -36, 37],
+        [0, -21, 31.5],
+        [0, -18, 30.8],
+        [0, -15, 30.5],
+        [0, 15, 30.5],
+        [0, 18, 30.8],
+        [0, 21, 31.5],
+        [0, 36, 37]
+      ],
+      "r": 2.4,
+      "finish": "graphite"
+    },
+    {
+      "name": "Hoop_2",
+      "shape": "tube",
+      "points": [
+        [81, -36, 7.4],
+        [81, -36, 66],
+        [81, -35.5988, 69.5603],
+        [81, -34.4155, 72.9421],
+        [81, -32.5093, 75.9758],
+        [81, -29.9758, 78.5093],
+        [81, -26.9421, 80.4155],
+        [81, -23.5603, 81.5988],
+        [81, -20, 82],
+        [81, 20, 82],
+        [81, 23.5603, 81.5988],
+        [81, 26.9421, 80.4155],
+        [81, 29.9758, 78.5093],
+        [81, 32.5093, 75.9758],
+        [81, 34.4155, 72.9421],
+        [81, 35.5988, 69.5603],
+        [81, 36, 66],
+        [81, 36, 7.4]
+      ],
+      "r": 3.15,
+      "finish": "steel"
+    },
+    {
+      "name": "FrameGuard_2",
+      "shape": "cylinder",
+      "center": [81, 0, 82],
+      "r": 4,
+      "length": 38.5,
+      "axis": "Y",
+      "finish": "enamel",
+      "bevel": 0.67
+    },
+    {
+      "name": "LockRail_2",
+      "shape": "tube",
+      "points": [
+        [81, -36, 37],
+        [81, -21, 31.5],
+        [81, -18, 30.8],
+        [81, -15, 30.5],
+        [81, 15, 30.5],
+        [81, 18, 30.8],
+        [81, 21, 31.5],
+        [81, 36, 37]
+      ],
+      "r": 2.4,
+      "finish": "graphite"
+    },
+    {
+      "name": "CycleSign",
+      "shape": "box",
+      "bounds": [-82.45, -79.55, -24, 24, 54, 80.5],
+      "finish": "graphite",
+      "bevel": 1.2
+    },
+    {
+      "name": "Tyre_LF",
+      "shape": "cylinder",
+      "center": [-82.5, -11, 63.2],
+      "r": 7.65,
+      "length": 0.63,
+      "axis": "X",
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "SpokeWindow_LF",
+      "shape": "cylinder",
+      "center": [-82.84, -11, 63.2],
+      "r": 6,
+      "length": 0.4,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Tyre_LB",
+      "shape": "cylinder",
+      "center": [-82.5, 11, 63.2],
+      "r": 7.65,
+      "length": 0.63,
+      "axis": "X",
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "SpokeWindow_LB",
+      "shape": "cylinder",
+      "center": [-82.84, 11, 63.2],
+      "r": 6,
+      "length": 0.4,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Chainstay_L",
+      "shape": "tube",
+      "points": [
+        [-82.95, -11, 63.2],
+        [-82.95, -5.6, 71.3],
+        [-82.95, 7.6, 71.3],
+        [-82.95, 0, 63.2],
+        [-82.95, -11.7, 63.2]
+      ],
+      "r": 0.92,
+      "finish": "ivory"
+    },
+    {
+      "name": "Fork_L",
+      "shape": "tube",
+      "points": [
+        [-82.96, 11, 63.2],
+        [-82.96, 5.65, 75.8],
+        [-82.96, 10, 75.8]
+      ],
+      "r": 0.9,
+      "finish": "ivory"
+    },
+    {
+      "name": "SeatTube_L",
+      "shape": "tube",
+      "points": [
+        [-82.9, 0.15, 62.95],
+        [-82.9, -7.5, 74.5]
+      ],
+      "r": 0.91,
+      "finish": "ivory"
+    },
+    {
+      "name": "Saddle_L",
+      "shape": "cylinder",
+      "center": [-82.82, -7, 74.5],
+      "r": 1.1,
+      "length": 6.3,
+      "axis": "Y",
+      "finish": "ivory",
+      "bevel": 0.23
+    },
+    {
+      "name": "Tyre_RF",
+      "shape": "cylinder",
+      "center": [-79.5, -11, 63.2],
+      "r": 7.65,
+      "length": 0.63,
+      "axis": "X",
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "SpokeWindow_RF",
+      "shape": "cylinder",
+      "center": [-79.16, -11, 63.2],
+      "r": 6,
+      "length": 0.4,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Tyre_RB",
+      "shape": "cylinder",
+      "center": [-79.5, 11, 63.2],
+      "r": 7.65,
+      "length": 0.63,
+      "axis": "X",
+      "finish": "ivory",
+      "bevel": 0
+    },
+    {
+      "name": "SpokeWindow_RB",
+      "shape": "cylinder",
+      "center": [-79.16, 11, 63.2],
+      "r": 6,
+      "length": 0.4,
+      "axis": "X",
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Chainstay_R",
+      "shape": "tube",
+      "points": [
+        [-79.05, -11, 63.2],
+        [-79.05, -5.6, 71.3],
+        [-79.05, 7.6, 71.3],
+        [-79.05, 0, 63.2],
+        [-79.05, -11.7, 63.2]
+      ],
+      "r": 0.92,
+      "finish": "ivory"
+    },
+    {
+      "name": "Fork_R",
+      "shape": "tube",
+      "points": [
+        [-79.04, 11, 63.2],
+        [-79.04, 5.65, 75.8],
+        [-79.04, 10, 75.8]
+      ],
+      "r": 0.9,
+      "finish": "ivory"
+    },
+    {
+      "name": "SeatTube_R",
+      "shape": "tube",
+      "points": [
+        [-79.1, 0.15, 62.95],
+        [-79.1, -7.5, 74.5]
+      ],
+      "r": 0.91,
+      "finish": "ivory"
+    },
+    {
+      "name": "Saddle_R",
+      "shape": "cylinder",
+      "center": [-79.18, -7, 74.5],
+      "r": 1.1,
+      "length": 6.3,
+      "axis": "Y",
+      "finish": "ivory",
+      "bevel": 0.23
+    }
+  ]
+}

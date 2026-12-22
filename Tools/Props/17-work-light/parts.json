@@ -1,0 +1,484 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [39, 28, 46],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Reflector",
+      "axis": "X",
+      "pivot_cm": [0, 0, 24],
+      "angle": -28
+    }
+  ],
+  "pieces": [
+    {
+      "name": "LeftSkid",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-17.2, -13.6, -13.35, 13.35, 0.65, 3.7],
+      "bevel": 1.15
+    },
+    {
+      "name": "LeftFrontBoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-17.6, -13.2, -14, -8, 0, 4.05],
+      "bevel": 1.08
+    },
+    {
+      "name": "LeftRearBoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-17.6, -13.2, 8, 14, 0, 4.05],
+      "bevel": 1.08
+    },
+    {
+      "name": "LeftLeg",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-15.4, -8.5, 2.7],
+        [-15.4, -8.5, 4.5],
+        [-15.4, -8.1, 5.5],
+        [-15.4, -0.4, 20.2],
+        [-15.4, 0, 21.5],
+        [-15.4, 0, 24]
+      ],
+      "r": 1.19
+    },
+    {
+      "name": "LeftStay",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-15.4, 8.5, 2.7],
+        [-15.4, 8.5, 4.5],
+        [-15.4, 8, 5.5],
+        [-15.4, -0.15, 21.1]
+      ],
+      "r": 1.1
+    },
+    {
+      "name": "LeftPivot",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "X",
+      "center": [-14.6, 0, 24],
+      "r": 1.53,
+      "length": 5.4,
+      "bevel": 0.23
+    },
+    {
+      "name": "LeftCollar",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [-15.4, 0, 24],
+      "r": 3.3,
+      "length": 3.75,
+      "bevel": 0.39
+    },
+    {
+      "name": "LeftLock",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "X",
+      "center": [-18.15, 0, 24],
+      "r": 2.65,
+      "length": 2.7,
+      "bevel": 0.47
+    },
+    {
+      "name": "LeftHoop",
+      "shape": "tube",
+      "finish": "graphite",
+      "points": [
+        [-15.4, 0, 25.2],
+        [-15.4, 0, 39.5],
+        [-15.05, 0, 41.4],
+        [-14, 0, 42.9],
+        [-12.3, 0, 43.85],
+        [-10.7, 0, 44.2],
+        [-8, 0, 44.2]
+      ],
+      "r": 1.2
+    },
+    {
+      "name": "RightSkid",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [13.6, 17.2, -13.35, 13.35, 0.65, 3.7],
+      "bevel": 1.15
+    },
+    {
+      "name": "RightFrontBoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [13.2, 17.6, -14, -8, 0, 4.05],
+      "bevel": 1.08
+    },
+    {
+      "name": "RightRearBoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [13.2, 17.6, 8, 14, 0, 4.05],
+      "bevel": 1.08
+    },
+    {
+      "name": "RightLeg",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [15.4, -8.5, 2.7],
+        [15.4, -8.5, 4.5],
+        [15.4, -8.1, 5.5],
+        [15.4, -0.4, 20.2],
+        [15.4, 0, 21.5],
+        [15.4, 0, 24]
+      ],
+      "r": 1.19
+    },
+    {
+      "name": "RightStay",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [15.4, 8.5, 2.7],
+        [15.4, 8.5, 4.5],
+        [15.4, 8, 5.5],
+        [15.4, -0.15, 21.1]
+      ],
+      "r": 1.1
+    },
+    {
+      "name": "RightPivot",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "X",
+      "center": [14.6, 0, 24],
+      "r": 1.53,
+      "length": 5.4,
+      "bevel": 0.23
+    },
+    {
+      "name": "RightCollar",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "X",
+      "center": [15.4, 0, 24],
+      "r": 3.3,
+      "length": 3.75,
+      "bevel": 0.39
+    },
+    {
+      "name": "RightLock",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "X",
+      "center": [18.15, 0, 24],
+      "r": 2.65,
+      "length": 2.7,
+      "bevel": 0.47
+    },
+    {
+      "name": "RightHoop",
+      "shape": "tube",
+      "finish": "graphite",
+      "points": [
+        [15.4, 0, 25.2],
+        [15.4, 0, 39.5],
+        [15.05, 0, 41.4],
+        [14, 0, 42.9],
+        [12.3, 0, 43.85],
+        [10.7, 0, 44.2],
+        [8, 0, 44.2]
+      ],
+      "r": 1.2
+    },
+    {
+      "name": "BaleGrip",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "X",
+      "center": [0, 0, 44.2],
+      "r": 1.8,
+      "length": 17.4,
+      "bevel": 0.42
+    },
+    {
+      "name": "Bridge",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-15.7, 15.7, -4.2, 4.2, 0.98, 3.52],
+      "bevel": 0.7
+    },
+    {
+      "name": "Battery",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-10.8, 10.8, -5.5, 5.5, 2.55, 6.8],
+      "bevel": 1.24
+    },
+    {
+      "name": "Latch",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-3.2, 3.2, -6.2, -5, 4, 5.9],
+      "bevel": 0.37
+    },
+    {
+      "name": "Enclosure",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Y",
+      "center": [0, 0.15, 24],
+      "r": 13,
+      "length": 10.9,
+      "bevel": 1.28,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BackPlate",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [0, 5.4, 24],
+      "r": 11.2,
+      "length": 2.2,
+      "bevel": 0.55,
+      "joint": "Reflector"
+    },
+    {
+      "name": "HeatSink",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [0, 6.7, 24],
+      "r": 9.9,
+      "length": 1.12,
+      "bevel": 0.28,
+      "joint": "Reflector"
+    },
+    {
+      "name": "ControlHub",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [0, 7.58, 24],
+      "r": 4.85,
+      "length": 1.58,
+      "bevel": 0.39,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Dimmer",
+      "shape": "cylinder",
+      "finish": "signal",
+      "axis": "Y",
+      "center": [0, 8.9, 24],
+      "r": 2.7,
+      "length": 1.85,
+      "bevel": 0.33,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Gasket",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [0, -4.85, 24],
+      "r": 13.4,
+      "length": 1.65,
+      "bevel": 0.34,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Bezel",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [0, -5.86, 24],
+      "r": 12.9,
+      "length": 1.68,
+      "bevel": 0.32,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Baffle",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [0, -6.72, 24],
+      "r": 11.7,
+      "length": 0.9,
+      "bevel": 0.28,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Lens",
+      "shape": "cylinder",
+      "finish": "ivory",
+      "axis": "Y",
+      "center": [0, -7.17, 24],
+      "r": 10.65,
+      "length": 0.93,
+      "bevel": 0.36,
+      "joint": "Reflector"
+    },
+    {
+      "name": "DimmerMark",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-0.27, 0.27, 9.5, 10.04, 24.3, 26.05],
+      "bevel": 0.11,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt0",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [12.14, -6.67, 24],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt1",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [6.07, -6.67, 34.5135],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt2",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-6.07, -6.67, 34.5135],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt3",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-12.14, -6.67, 24],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt4",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [-6.07, -6.67, 13.4865],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "BezelBolt5",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [6.07, -6.67, 13.4865],
+      "r": 0.355,
+      "length": 0.35,
+      "bevel": 0.06,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Fin0",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-7.41, -6.79, 7.04, 8.6, 18.6, 29.4],
+      "bevel": 0.19,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Fin1",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-6.21, -5.59, 7.04, 8.6, 18.6, 29.4],
+      "bevel": 0.19,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Fin2",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [5.59, 6.21, 7.04, 8.6, 18.6, 29.4],
+      "bevel": 0.19,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Fin3",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [6.79, 7.41, 7.04, 8.6, 18.6, 29.4],
+      "bevel": 0.19,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Guard0",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-5.75, -6.1, 13.6],
+        [-5.75, -8.25, 14.8],
+        [-5.75, -8.62, 16.3],
+        [-5.75, -8.62, 31.7],
+        [-5.75, -8.25, 33.2],
+        [-5.75, -6.1, 34.4]
+      ],
+      "r": 0.34,
+      "joint": "Reflector"
+    },
+    {
+      "name": "Guard1",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [5.75, -6.1, 13.6],
+        [5.75, -8.25, 14.8],
+        [5.75, -8.62, 16.3],
+        [5.75, -8.62, 31.7],
+        [5.75, -8.25, 33.2],
+        [5.75, -6.1, 34.4]
+      ],
+      "r": 0.34,
+      "joint": "Reflector"
+    },
+    {
+      "name": "CrossGuard",
+      "shape": "tube",
+      "finish": "steel",
+      "points": [
+        [-12.15, -6.3, 24],
+        [-10.2, -8.4, 24],
+        [-8.9, -8.81, 24],
+        [8.9, -8.81, 24],
+        [10.2, -8.4, 24],
+        [12.15, -6.3, 24]
+      ],
+      "r": 0.39,
+      "joint": "Reflector"
+    }
+  ]
+}

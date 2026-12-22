@@ -1,0 +1,172 @@
+{
+  "recipe": "toolbox",
+  "unit": "cm",
+  "note": "Toutes les cotes en cm, origine = centre du dessous (pivot UE). Front = -Y (loquets), dos = +Y (charnières). Chaque pièce touche sa voisine (écart 0 mm).",
+  "feet": {
+    "r": 1.5,
+    "h": 1,
+    "x": 26.5,
+    "y": 9,
+    "bevel": 0.25
+  },
+  "tray": {
+    "hw": 29.75,
+    "hd": 11.8,
+    "corner_r": 1,
+    "z0": 1,
+    "z1": 16.5,
+    "bevel": 0.35,
+    "bevel_seg": 2,
+    "wall": 0.55
+  },
+  "tray_ribs": {
+    "r": 0.25,
+    "z": [
+      8.5
+    ]
+  },
+  "tray_rim": {
+    "r": 0.25,
+    "z": 16.15
+  },
+  "lid": {
+    "z0": 16.5,
+    "z1": 21.95,
+    "bevel": 0.8,
+    "bevel_seg": 3
+  },
+  "lid_rib": {
+    "r": 0.2,
+    "z": []
+  },
+  "lid_panel": {
+    "inset": 3,
+    "h": 0.25,
+    "bevel": 0.12
+  },
+  "corner_caps": {
+    "sx": 3.6,
+    "sy": 3.6,
+    "sz": 2.6,
+    "t": 0.2,
+    "bevel": 1,
+    "bottom_z0": 1,
+    "top_z1": 22.15
+  },
+  "hinges": {
+    "x": [
+      -18,
+      18
+    ],
+    "len": 9,
+    "r": 0.55,
+    "axis_y": 12.3,
+    "axis_z": 16.5,
+    "leaf_t": 0.15,
+    "leaf_lower_z": [
+      14,
+      16.32
+    ],
+    "leaf_upper_z": [
+      16.68,
+      19
+    ],
+    "pin_r": 0.3,
+    "pin_len": 0.3
+  },
+  "latches": {
+    "x": [
+      -20,
+      20
+    ],
+    "base": {
+      "hx": 2,
+      "y": [
+        -11.8,
+        -12.05
+      ],
+      "z": [
+        12.3,
+        15.9
+      ]
+    },
+    "lever": {
+      "hx": 1.7,
+      "y": [
+        -12.05,
+        -12.5
+      ],
+      "z": [
+        12.4,
+        17.6
+      ]
+    },
+    "lip": {
+      "hx": 1.7,
+      "y": [
+        -12.5,
+        -12.85
+      ],
+      "z": [
+        17.25,
+        17.6
+      ]
+    },
+    "pivot": {
+      "r": 0.35,
+      "len": 3.8,
+      "y": -12.2,
+      "z": 12.9
+    },
+    "catch": {
+      "hx": 1.5,
+      "y": [
+        -11.8,
+        -12
+      ],
+      "z": [
+        17.9,
+        20
+      ]
+    },
+    "hook": {
+      "r": 0.25,
+      "len": 2.8,
+      "y": -12.25,
+      "z": 19.2
+    },
+    "wire": {
+      "r": 0.12,
+      "hx": 1.25,
+      "y": -12.45,
+      "z": [
+        17.2,
+        19.5
+      ]
+    }
+  },
+  "handle": {
+    "pivot_x": 13,
+    "pivot_y": 2,
+    "bar_y": -6,
+    "tube_r": 0.55,
+    "bend_r": 1.5,
+    "grip_len": 13,
+    "grip_r": 0.9,
+    "bracket_x": 2.4,
+    "bracket_y": 2,
+    "bracket_z1": 23.9
+  },
+  "budget": {
+    "max_tris": 15000
+  },
+  "bake": {
+    "resolution": 2048,
+    "margin_px": 8
+  },
+  "target_cm": [
+    60,
+    26,
+    24
+  ]
+}

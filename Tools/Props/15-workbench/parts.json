@@ -1,0 +1,287 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [160, 74, 92],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Tray",
+      "pivot_cm": [-32, -28, 76],
+      "axis": "Y",
+      "slide_cm": -32
+    }
+  ],
+  "pieces": [
+    {
+      "name": "MapleLaminate",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-80, 80, -37, 37, 86.8, 92],
+      "bevel": 1.15
+    },
+    {
+      "name": "EdgeBand",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-79.5, 79.5, -36.5, 36.5, 85.3, 87.4],
+      "bevel": 0.62
+    },
+    {
+      "name": "Apron",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-75.5, 75.5, 25, 31, 71, 85.9],
+      "bevel": 0.72
+    },
+    {
+      "name": "StorageDeck",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-67.8, 67.8, -29, 30, 16, 19],
+      "bevel": 0.72
+    },
+    {
+      "name": "ShelfReturn",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-67.5, 67.5, 27.5, 30.6, 18.1, 25],
+      "bevel": 0.45
+    },
+    {
+      "name": "ShelfNose",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-67.6, 67.6, -29.8, -27.7, 15.4, 19.3],
+      "bevel": 0.46
+    },
+    {
+      "name": "LeftFrontFoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-75.9, -66.1, -31.9, -22.1, 0, 4.8],
+      "bevel": 0.87
+    },
+    {
+      "name": "LeftFrontPost",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-75, -67, -31, -23, 3.9, 85.7],
+      "bevel": 0.82
+    },
+    {
+      "name": "LeftFrontAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-71, -31, 77],
+      "r": 1.2,
+      "length": 0.94,
+      "bevel": 0.18
+    },
+    {
+      "name": "LeftRearFoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-75.9, -66.1, 22.1, 31.9, 0, 4.8],
+      "bevel": 0.87
+    },
+    {
+      "name": "LeftRearPost",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-75, -67, 23, 31, 3.9, 85.7],
+      "bevel": 0.82
+    },
+    {
+      "name": "LeftRearAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [-71, 31, 77],
+      "r": 1.2,
+      "length": 0.94,
+      "bevel": 0.18
+    },
+    {
+      "name": "LeftStretcher",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-74.6, -67.4, -24, 24, 13, 19],
+      "bevel": 0.47
+    },
+    {
+      "name": "LeftCrossrail",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-75.15, -66.85, -24.8, 24.8, 74, 85.8],
+      "bevel": 0.67
+    },
+    {
+      "name": "RightFrontFoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [66.1, 75.9, -31.9, -22.1, 0, 4.8],
+      "bevel": 0.87
+    },
+    {
+      "name": "RightFrontPost",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [67, 75, -31, -23, 3.9, 85.7],
+      "bevel": 0.82
+    },
+    {
+      "name": "RightFrontAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [71, -31, 77],
+      "r": 1.2,
+      "length": 0.94,
+      "bevel": 0.18
+    },
+    {
+      "name": "RightRearFoot",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [66.1, 75.9, 22.1, 31.9, 0, 4.8],
+      "bevel": 0.87
+    },
+    {
+      "name": "RightRearPost",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [67, 75, 23, 31, 3.9, 85.7],
+      "bevel": 0.82
+    },
+    {
+      "name": "RightRearAnchor",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [71, 31, 77],
+      "r": 1.2,
+      "length": 0.94,
+      "bevel": 0.18
+    },
+    {
+      "name": "RightStretcher",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [67.4, 74.6, -24, 24, 13, 19],
+      "bevel": 0.47
+    },
+    {
+      "name": "RightCrossrail",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [66.85, 75.15, -24.8, 24.8, 74, 85.8],
+      "bevel": 0.67
+    },
+    {
+      "name": "Runner0",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-67.1, -62.9, -29, 26, 70.9, 85.65],
+      "bevel": 0.35
+    },
+    {
+      "name": "Runner65",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-2.1, 2.1, -29, 26, 70.9, 85.65],
+      "bevel": 0.35
+    },
+    {
+      "name": "Runner130",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [62.9, 67.1, -29, 26, 70.9, 85.65],
+      "bevel": 0.35
+    },
+    {
+      "name": "ToolPan",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-63.1, -1.9, -29.1, 22.8, 71.5, 82.3],
+      "bevel": 0.62,
+      "joint": "Tray",
+      "pockets": [
+        [-61.15, -3.85, -27.6, 21.3, 72.8, 84]
+      ]
+    },
+    {
+      "name": "ToolFace",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-64.3, -0.7, -31.8, -28.4, 70.2, 84.5],
+      "bevel": 0.87,
+      "joint": "Tray"
+    },
+    {
+      "name": "ToolGripSeat",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-55.5, -9.5, -32.8, -31.5, 75, 81],
+      "bevel": 0.39,
+      "joint": "Tray"
+    },
+    {
+      "name": "ToolLip",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-54.5, -10.5, -35.6, -32, 79, 81.3],
+      "bevel": 0.55,
+      "joint": "Tray"
+    },
+    {
+      "name": "ToolFold",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [-54.3, -10.7, -36.1, -34.7, 77.3, 80.8],
+      "bevel": 0.41,
+      "joint": "Tray"
+    },
+    {
+      "name": "SparesPan",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [1.9, 63.1, -29.1, 22.8, 71.5, 82.3],
+      "bevel": 0.62,
+      "pockets": [
+        [3.85, 61.15, -27.6, 21.3, 72.8, 84]
+      ]
+    },
+    {
+      "name": "SparesFace",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [0.7, 64.3, -31.8, -28.4, 70.2, 84.5],
+      "bevel": 0.87
+    },
+    {
+      "name": "SparesGripSeat",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [9.5, 55.5, -32.8, -31.5, 75, 81],
+      "bevel": 0.39
+    },
+    {
+      "name": "SparesLip",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [10.5, 54.5, -35.6, -32, 79, 81.3],
+      "bevel": 0.55
+    },
+    {
+      "name": "SparesFold",
+      "shape": "box",
+      "finish": "steel",
+      "bounds": [10.7, 54.3, -36.1, -34.7, 77.3, 80.8],
+      "bevel": 0.41
+    }
+  ]
+}

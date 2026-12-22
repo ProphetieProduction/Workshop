@@ -1,0 +1,395 @@
+{
+  "recipe": "assembly",
+  "designer": "garage",
+  "target_cm": [26, 16, 29],
+  "bake": {
+    "resolution": 512,
+    "margin_px": 2
+  },
+  "joints": [
+    {
+      "name": "Ram",
+      "pivot_cm": [-4.25, 0, 22.5],
+      "axis": "Z",
+      "slide_cm": 7.5
+    }
+  ],
+  "pieces": [
+    {
+      "name": "Sole",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-13, 13, -8, 8, 0, 1.45],
+      "bevel": 0.56
+    },
+    {
+      "name": "Casting",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-12.8, 12.8, -7.8, 7.8, 0.83, 2.84],
+      "bevel": 0.77
+    },
+    {
+      "name": "Foot",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Z",
+      "center": [-4.25, 0, 3.22],
+      "r": 7.15,
+      "length": 2.42,
+      "bevel": 0.66
+    },
+    {
+      "name": "Reservoir",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Z",
+      "center": [-4.25, 0, 11.75],
+      "r": 6.26,
+      "length": 17.25,
+      "bevel": 1.1
+    },
+    {
+      "name": "Collar",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [-4.25, 0, 19.9],
+      "r": 5.65,
+      "length": 1.61,
+      "bevel": 0.41
+    },
+    {
+      "name": "Gland",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 21.13],
+      "r": 4.76,
+      "length": 1.74,
+      "bevel": 0.43
+    },
+    {
+      "name": "Seal",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Z",
+      "center": [-4.25, 0, 22.14],
+      "r": 3.83,
+      "length": 0.65,
+      "bevel": 0.18
+    },
+    {
+      "name": "Ram",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 17],
+      "r": 3.16,
+      "length": 14.53,
+      "bevel": 0.29,
+      "joint": "Ram"
+    },
+    {
+      "name": "Adjuster",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [-4.25, 0, 25],
+      "r": 2.61,
+      "length": 2.34,
+      "bevel": 0.24,
+      "joint": "Ram"
+    },
+    {
+      "name": "Head",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 26.84],
+      "r": 4.15,
+      "length": 1.97,
+      "bevel": 0.46,
+      "joint": "Ram"
+    },
+    {
+      "name": "Pad",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Z",
+      "center": [-4.25, 0, 27.89],
+      "r": 4.04,
+      "length": 0.93,
+      "bevel": 0.23,
+      "joint": "Ram"
+    },
+    {
+      "name": "LeftNearTooth",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-6.71, -4.59, -2.46, -0.34, 28.12, 29],
+      "bevel": 0.23,
+      "joint": "Ram"
+    },
+    {
+      "name": "LeftFarTooth",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-6.71, -4.59, 0.34, 2.46, 28.12, 29],
+      "bevel": 0.23,
+      "joint": "Ram"
+    },
+    {
+      "name": "RightNearTooth",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-3.91, -1.79, -2.46, -0.34, 28.12, 29],
+      "bevel": 0.23,
+      "joint": "Ram"
+    },
+    {
+      "name": "RightFarTooth",
+      "shape": "box",
+      "finish": "rubber",
+      "bounds": [-3.91, -1.79, 0.34, 2.46, 28.12, 29],
+      "bevel": 0.23,
+      "joint": "Ram"
+    },
+    {
+      "name": "Thread0",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 24.48],
+      "r": 2.74,
+      "length": 0.31,
+      "bevel": 0.11,
+      "joint": "Ram"
+    },
+    {
+      "name": "Thread1",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 25.07],
+      "r": 2.74,
+      "length": 0.31,
+      "bevel": 0.11,
+      "joint": "Ram"
+    },
+    {
+      "name": "Thread2",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [-4.25, 0, 25.66],
+      "r": 2.74,
+      "length": 0.31,
+      "bevel": 0.11,
+      "joint": "Ram"
+    },
+    {
+      "name": "Badge",
+      "shape": "box",
+      "finish": "ivory",
+      "bounds": [-6.6, -1.9, -6.52, -5.51, 8.3, 15.1],
+      "bevel": 0.43
+    },
+    {
+      "name": "Limit",
+      "shape": "box",
+      "finish": "graphite",
+      "bounds": [-6.1, -2.4, -6.64, -6.35, 13, 14.4],
+      "bevel": 0.12
+    },
+    {
+      "name": "Rating0",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-5.9, -2.6, -6.65, -6.35, 9.36, 9.77],
+      "bevel": 0.08
+    },
+    {
+      "name": "Rating1",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-5.9, -2.6, -6.65, -6.35, 10.36, 10.77],
+      "bevel": 0.08
+    },
+    {
+      "name": "Rating2",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [-5.9, -2.6, -6.65, -6.35, 11.36, 11.77],
+      "bevel": 0.08
+    },
+    {
+      "name": "FillPlug",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Y",
+      "center": [-4.25, 6.15, 15.9],
+      "r": 1.1,
+      "length": 1.01,
+      "bevel": 0.19
+    },
+    {
+      "name": "PumpCasting",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Z",
+      "center": [6, 0, 4.81],
+      "r": 3.4,
+      "length": 4.81,
+      "bevel": 0.45
+    },
+    {
+      "name": "PumpSeal",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [6, 0, 7.28],
+      "r": 2.58,
+      "length": 1.29,
+      "bevel": 0.21
+    },
+    {
+      "name": "PumpPlunger",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [6, 0, 9.1],
+      "r": 1.55,
+      "length": 3.48,
+      "bevel": 0.31
+    },
+    {
+      "name": "Knuckle",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [6, 0, 10.8],
+      "r": 1.96,
+      "length": 4.8,
+      "bevel": 0.32
+    },
+    {
+      "name": "ClevisPin",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [6, 0, 10.8],
+      "r": 0.73,
+      "length": 6.45,
+      "bevel": 0.16
+    },
+    {
+      "name": "FrontLink",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [4.98, 10.4, -3.05, -2.15, 9.82, 11.96],
+      "bevel": 0.27
+    },
+    {
+      "name": "RearLink",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [4.98, 10.4, 2.15, 3.05, 9.82, 11.96],
+      "bevel": 0.27
+    },
+    {
+      "name": "Hinge",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Y",
+      "center": [9.47, 0, 10.86],
+      "r": 1.35,
+      "length": 5.11,
+      "bevel": 0.2
+    },
+    {
+      "name": "Axle",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Y",
+      "center": [9.47, 0, 10.86],
+      "r": 0.68,
+      "length": 6.63,
+      "bevel": 0.11
+    },
+    {
+      "name": "Support",
+      "shape": "box",
+      "finish": "enamel",
+      "bounds": [9.36, 11.65, -1.77, 1.77, 2.31, 11],
+      "bevel": 0.62
+    },
+    {
+      "name": "Socket",
+      "shape": "cylinder",
+      "finish": "enamel",
+      "axis": "Z",
+      "center": [9.49, 0, 13.65],
+      "r": 1.69,
+      "length": 5.1,
+      "bevel": 0.37
+    },
+    {
+      "name": "Lever",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [9.49, 0, 19.5],
+      "r": 1.07,
+      "length": 8.31,
+      "bevel": 0.18
+    },
+    {
+      "name": "Handle",
+      "shape": "cylinder",
+      "finish": "rubber",
+      "axis": "Z",
+      "center": [9.49, 0, 24.35],
+      "r": 1.47,
+      "length": 8.32,
+      "bevel": 0.38
+    },
+    {
+      "name": "Rim",
+      "shape": "cylinder",
+      "finish": "signal",
+      "axis": "Z",
+      "center": [9.49, 0, 20.52],
+      "r": 1.65,
+      "length": 1.07,
+      "bevel": 0.22
+    },
+    {
+      "name": "DrainSeat",
+      "shape": "cylinder",
+      "finish": "graphite",
+      "axis": "Z",
+      "center": [5.5, -5.6, 3.01],
+      "r": 1.57,
+      "length": 1.52,
+      "bevel": 0.2
+    },
+    {
+      "name": "Release",
+      "shape": "cylinder",
+      "finish": "steel",
+      "axis": "Z",
+      "center": [5.5, -5.6, 4.21],
+      "r": 1.08,
+      "length": 1.59,
+      "bevel": 0.19
+    },
+    {
+      "name": "ReleaseKey",
+      "shape": "box",
+      "finish": "signal",
+      "bounds": [4.06, 6.94, -6.01, -5.19, 4.75, 5.73],
+      "bevel": 0.22
+    }
+  ]
+}

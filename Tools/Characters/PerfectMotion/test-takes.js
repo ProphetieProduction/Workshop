@@ -1,0 +1,61 @@
+'use strict';
+// Real rigs, no writes to the character catalogue, task database or working tree.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const cp=require('node:child_process'),os=require('node:os');
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'pm-verify-'));
+process.env.PERFECTMOTION_TAKES=path.join(tmp,'takes');
+const {library}=require('./module');
+const {deliveryProof,requiresDelivery}=require('./takes');
+const codec=require('./jeu/performance.mjs');
+const command=(...args)=>JSON.parse(cp.execFileSync(process.execPath,[path.join(__dirname,'module.js'),...args],{cwd:tmp,encoding:'utf8',windowsHide:true}));
+const git=(...args)=>cp.execFileSync('git',args,{cwd:tmp,encoding:'utf8',windowsHide:true}).trim();
+async function test(){
+  const task={id:'T-000123',titre:'Perfect Motion · Take · salute'};
+  assert(requiresDelivery(task));assert(!requiresDelivery({titre:'Repair Perfect Motion'}));
+  const input={name:'Salute',body:'Femme-base',actions:['greet_01','bow'],task:task.id};
+  const rehearsal=await library.preview(input);
+  assert(rehearsal.frames>30);
+  assert.equal(library.list().length,0);
+  fs.writeFileSync(path.join(tmp,'plan.json'),JSON.stringify(input));
+  const proof=command('record','plan.json','delivery.motion.json');
+  assert(proof.frames>30);assert.equal(proof.frames,proof.verifiedFrames);
+  const again=command('verify',proof.id);
+  assert.equal(again.maxError,0);assert.equal(again.sha256,proof.sha256);
+  const t=library.read(proof.id),a=codec.decode(t);
+  assert.throws(()=>library.save({...t,data:t.data.slice(8)}));
+  assert.throws(()=>library.save({...t,actors:[{...t.actors[0],bones:t.actors[0].bones.slice().reverse()}]}));
+  const invalid=Buffer.from(t.data,'base64');invalid.writeFloatLE(NaN,4);
+  assert.throws(()=>library.save({...t,data:invalid.toString('base64')}));
+  const copy=library.save({...t,name:t.name});
+  assert.notEqual(copy.id,t.id);assert.equal(library.list().length,2);
+  assert.equal(library.read(t.id).data,t.data);
+  const f=path.join(tmp,'takes',copy.id+'.pmt');
+  const damaged=fs.readFileSync(f);damaged[damaged.length-1]^=1;fs.writeFileSync(f,damaged);
+  assert.throws(()=>library.read(copy.id),/Damaged/);
+  git('init','-q');git('add','delivery.motion.json');
+  git('-c','user.name=Test','-c','user.email=test@example.invalid','commit','-qm',task.id);
+  const commits=[{sha:git('rev-parse','HEAD')}];
+  assert.equal(deliveryProof(task,tmp,commits,library)[0].id,t.id);
+  assert.throws(()=>deliveryProof({...task,id:'T-000456'},tmp,commits,library));
+  assert.throws(()=>deliveryProof(task,tmp,[],library));
+  console.log('OK record, reopen, transforms, immutable versions, malformed inputs and task receipts',a.duration);
+  const T=await import('../../../Workshop/Core/visionneuse/three/lib/three.module.min.js');
+  const build=body=>({article:body,racine:new T.Group(),modele:new T.Group(),peau:{skeleton:{bones:[Object.assign(new T.Bone(),{name:'finger'})]}}});
+  const duo=[build('A'),build('B')],cape=new Float32Array(17*19*3),baton=new T.Group();
+  let owner=1;
+  const rec=codec.capture(duo,()=>({owner,contact:.8,face:[.4,0,.2,1],cape,baton}));
+  owner=2;cape[105]=.125;baton.position.z=3;duo[0].peau.skeleton.bones[0].rotation.x=.6;
+  rec.sample(.041);rec.sample(.016);
+  const take=rec.pack('Handoff'),cast=[build('A'),build('B')],object=new T.Group();
+  let cloth,face;
+  const viewer=codec.player(take,cast,{cape:v=>cloth=v[105],face:v=>face=v[2],baton:object});
+  for(const i of [0,1,2,0,2]){
+    const row=viewer.seek(viewer.timeAt(i));
+    assert.equal(row.frame,i);assert.equal(row.owner,i?2:1);
+    assert.equal(cloth,i ? .125 : 0);assert(Math.abs(face-.2)<1e-6);
+    assert.equal(object.position.z,i?3:0);
+    assert(Math.abs(cast[0].peau.skeleton.bones[0].rotation.x-(i ? .6 : 0))<1e-6);
+  }
+  console.log('OK exact seeking, finger, relay, cloth and face');
+}
+test().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>fs.rmSync(tmp,{recursive:true,force:true}));

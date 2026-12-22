@@ -1,0 +1,1006 @@
+{
+  "recipe": "assembly",
+  "designer": "colette",
+  "title": "Palette à joues repliables",
+  "target_cm": [
+    120,
+    80,
+    16
+  ],
+  "bake": {
+    "resolution": 1024,
+    "margin_px": 4
+  },
+  "catalog": {
+    "name": "Palette à joues repliables",
+    "category": "Industrial"
+  },
+  "joints": [
+    {
+      "name": "JoueGauche",
+      "pivot_cm": [
+        0,
+        -38.7,
+        14.75
+      ],
+      "axis": "X",
+      "angle": 90
+    },
+    {
+      "name": "JoueDroite",
+      "pivot_cm": [
+        0,
+        38.7,
+        14.75
+      ],
+      "axis": "X",
+      "angle": -90
+    }
+  ],
+  "pieces": [
+    {
+      "name": "BottomBoard1",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -40,
+        -29.5,
+        0,
+        1.8
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BottomBoard2",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -5.25,
+        5.25,
+        0,
+        1.8
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "BottomBoard3",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        29.5,
+        40,
+        0,
+        1.8
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block1",
+      "shape": "box",
+      "bounds": [
+        -59.9,
+        -47,
+        -39.9,
+        -29.5,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block2",
+      "shape": "box",
+      "bounds": [
+        -59.9,
+        -47,
+        -5.25,
+        5.25,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block3",
+      "shape": "box",
+      "bounds": [
+        -59.9,
+        -47,
+        29.5,
+        39.9,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block4",
+      "shape": "box",
+      "bounds": [
+        -6.5,
+        6.5,
+        -39.9,
+        -29.5,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block5",
+      "shape": "box",
+      "bounds": [
+        -6.5,
+        6.5,
+        -5.25,
+        5.25,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block6",
+      "shape": "box",
+      "bounds": [
+        -6.5,
+        6.5,
+        29.5,
+        39.9,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block7",
+      "shape": "box",
+      "bounds": [
+        47,
+        59.9,
+        -39.9,
+        -29.5,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block8",
+      "shape": "box",
+      "bounds": [
+        47,
+        59.9,
+        -5.25,
+        5.25,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "Block9",
+      "shape": "box",
+      "bounds": [
+        47,
+        59.9,
+        29.5,
+        39.9,
+        1.5,
+        11.3
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard1",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -40,
+        -31.2,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard2",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -28.6,
+        -19.8,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard3",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -17.2,
+        -8.4,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard4",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        -5.6,
+        5.6,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard5",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        8.4,
+        17.2,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard6",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        19.8,
+        28.6,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBoard7",
+      "shape": "box",
+      "bounds": [
+        -60,
+        60,
+        31.2,
+        40,
+        11,
+        13.5
+      ],
+      "finish": "enamel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeLeafL1",
+      "shape": "box",
+      "bounds": [
+        -50,
+        -40,
+        -39.9,
+        -37.6,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedL1",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -45,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeLeafL2",
+      "shape": "box",
+      "bounds": [
+        -5,
+        5,
+        -39.9,
+        -37.6,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedL2",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        0,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeLeafL3",
+      "shape": "box",
+      "bounds": [
+        40,
+        50,
+        -39.9,
+        -37.6,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedL3",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        45,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeBracketLA",
+      "shape": "box",
+      "bounds": [
+        -58.5,
+        -56.2,
+        -39.9,
+        -37.4,
+        13.35,
+        15.2
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingePinLA",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -57.35,
+        -38.7,
+        14.75
+      ],
+      "r": 1.2,
+      "length": 2.699999999999997,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeBracketLB",
+      "shape": "box",
+      "bounds": [
+        56.2,
+        58.5,
+        -39.9,
+        -37.4,
+        13.35,
+        15.2
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingePinLB",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        57.35,
+        -38.7,
+        14.75
+      ],
+      "r": 1.2,
+      "length": 2.699999999999997,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "KnuckleL1",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -53,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 6,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "KnuckleL2",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -22,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 28,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "KnuckleL3",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        22,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 28,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "KnuckleL4",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        53,
+        -38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 6,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekRailOuterL",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        -39.6,
+        -37,
+        13.35,
+        15.9
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekRailInnerL",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        -5,
+        -2.2,
+        13.35,
+        15.9
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekEndLA",
+      "shape": "box",
+      "bounds": [
+        -56,
+        -52.4,
+        -39.6,
+        -2.2,
+        13.35,
+        16
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekEndLB",
+      "shape": "box",
+      "bounds": [
+        52.4,
+        56,
+        -39.6,
+        -2.2,
+        13.35,
+        16
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekSlatL1",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        -35.6,
+        -29.2,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekSlatL2",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        -27.8,
+        -21.4,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekSlatL3",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        -20,
+        -13.6,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekSlatL4",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        -12.2,
+        -6.4,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "CheekGripL",
+      "shape": "box",
+      "bounds": [
+        -20,
+        20,
+        -4.6,
+        -2.6,
+        15.85,
+        16
+      ],
+      "finish": "rubber",
+      "bevel": 0,
+      "joint": "JoueGauche"
+    },
+    {
+      "name": "HingeLeafR1",
+      "shape": "box",
+      "bounds": [
+        -50,
+        -40,
+        37.6,
+        39.9,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedR1",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -45,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeLeafR2",
+      "shape": "box",
+      "bounds": [
+        -5,
+        5,
+        37.6,
+        39.9,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedR2",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        0,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeLeafR3",
+      "shape": "box",
+      "bounds": [
+        40,
+        50,
+        37.6,
+        39.9,
+        13.35,
+        14.6
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeFixedR3",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        45,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 10,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeBracketRA",
+      "shape": "box",
+      "bounds": [
+        -58.5,
+        -56.2,
+        37.4,
+        39.9,
+        13.35,
+        15.2
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingePinRA",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -57.35,
+        38.7,
+        14.75
+      ],
+      "r": 1.2,
+      "length": 2.699999999999997,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingeBracketRB",
+      "shape": "box",
+      "bounds": [
+        56.2,
+        58.5,
+        37.4,
+        39.9,
+        13.35,
+        15.2
+      ],
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "HingePinRB",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        57.35,
+        38.7,
+        14.75
+      ],
+      "r": 1.2,
+      "length": 2.699999999999997,
+      "finish": "steel",
+      "bevel": 0
+    },
+    {
+      "name": "KnuckleR1",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -53,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 6,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "KnuckleR2",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        -22,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 28,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "KnuckleR3",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        22,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 28,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "KnuckleR4",
+      "shape": "cylinder",
+      "axis": "X",
+      "center": [
+        53,
+        38.7,
+        14.75
+      ],
+      "r": 1.15,
+      "length": 6,
+      "finish": "steel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekRailOuterR",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        37,
+        39.6,
+        13.35,
+        15.9
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekRailInnerR",
+      "shape": "box",
+      "bounds": [
+        -56,
+        56,
+        2.2,
+        5,
+        13.35,
+        15.9
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekEndRA",
+      "shape": "box",
+      "bounds": [
+        -56,
+        -52.4,
+        2.2,
+        39.6,
+        13.35,
+        16
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekEndRB",
+      "shape": "box",
+      "bounds": [
+        52.4,
+        56,
+        2.2,
+        39.6,
+        13.35,
+        16
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekSlatR1",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        29.2,
+        35.6,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekSlatR2",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        21.4,
+        27.8,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekSlatR3",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        13.6,
+        20,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekSlatR4",
+      "shape": "box",
+      "bounds": [
+        -52.6,
+        52.6,
+        6.4,
+        12.2,
+        13.35,
+        15.6
+      ],
+      "finish": "enamel",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "CheekGripR",
+      "shape": "box",
+      "bounds": [
+        -20,
+        20,
+        2.6,
+        4.6,
+        15.85,
+        16
+      ],
+      "finish": "rubber",
+      "bevel": 0,
+      "joint": "JoueDroite"
+    },
+    {
+      "name": "DeckBearerL",
+      "shape": "box",
+      "bounds": [
+        -59.7,
+        -47.3,
+        -39.8,
+        39.8,
+        10.6,
+        11.15
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    },
+    {
+      "name": "DeckBearerR",
+      "shape": "box",
+      "bounds": [
+        47.3,
+        59.7,
+        -39.8,
+        39.8,
+        10.6,
+        11.15
+      ],
+      "finish": "graphite",
+      "bevel": 0
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-i18n="accueil.page.titre">The Workshop</title>
+<script src="/langue/langue.js"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#7fd1c7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workshop">
+<link rel="stylesheet" href="/accueil.css">
+<link rel="stylesheet" href="/visionneuse/visionneuse.css">
+</head>
+<body>
+<header id="haut">
+  <button type="button" id="titre" data-menu="accueil" aria-expanded="false" aria-haspopup="true"><span class="logo" aria-hidden="true">✦</span> <span data-i18n="accueil.page.titre">The Workshop</span> <span class="caret" aria-hidden="true">▾</span></button>
+  <div id="centreHaut">
+    <button id="badgeRef" data-i18n-attr="aria-label:accueil.page.badgeRef.aria"><span aria-hidden="true">🗂️</span> <span data-i18n="accueil.page.badgeRef">File tree</span></button>
+  </div>
+  <div id="coinHaut">
+    <div id="horloge"></div>
+    <div id="choixLangue"></div>
+  </div>
+</header>
+
+<!-- ===================== GRAND BUREAU (dessiné par bureau.js à partir de postes.js ; scène 1920 × 1080 : scene.js) ===================== -->
+<main id="monde" data-i18n-attr="aria-label:accueil.page.monde.aria" aria-label="The Workshop office: drag to move around, pinch to zoom, tap an object to open its tool">
+  <div id="camera"><svg id="mondeSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</main>
+
+<!-- ===================== CLASSEUR (ouvert par le meuble du spécialiste des archives) ===================== -->
+<div id="classeur" class="panneau" hidden data-i18n-attr="aria-label:accueil.page.classeur" aria-label="Filing cabinet and archives">
+  <div class="panneau-haut"><h2>🗄️ <span data-i18n="accueil.page.classeur">Filing cabinet and archives</span></h2><a data-i18n="accueil.page.sources" href="/sources-review" target="_blank" rel="noopener" style="color:inherit">Prophétie · Sources ↗</a><button class="rond" id="fermerClasseur" data-i18n-attr="aria-label:accueil.page.fermerClasseur" aria-label="Close the filing cabinet">✕</button></div>
+  <div class="piece-classeur">
+      <div id="meuble" role="group" data-i18n-attr="aria-label:accueil.page.meuble" aria-label="Filing cabinet drawers">
+        <div class="meuble-dessus"></div>
+        <button class="tiroir" data-tiroir="personnages"><span class="poignee"></span><span class="carte-tiroir" data-i18n="accueil.page.tiroir.personnages">Characters</span></button>
+        <button class="tiroir" data-tiroir="archives"><span class="poignee"></span><span class="carte-tiroir" data-i18n="accueil.page.tiroir.archives">Archives</span></button>
+        <button class="tiroir" data-tiroir="references"><span class="poignee"></span><span class="carte-tiroir" data-i18n="accueil.page.tiroir.references">References</span></button>
+        <button class="tiroir" data-tiroir="sources"><span class="poignee"></span><span class="carte-tiroir" data-i18n="accueil.page.tiroir.sources">Sources</span></button>
+        <button class="tiroir" data-tiroir="regles"><span class="poignee"></span><span class="carte-tiroir" data-i18n="accueil.page.tiroir.regles">Rules and decisions</span></button>
+        <div class="meuble-pieds"><span></span><span></span></div>
+      </div>
+      <div id="contenuTiroir" class="feuille" hidden>
+        <div class="feuille-haut"><h2 id="titreTiroir" data-i18n="accueil.page.tiroir">Drawer</h2><button class="rond" id="fermerTiroir" data-i18n-attr="aria-label:accueil.page.fermer" aria-label="Close">✕</button></div>
+        <div id="filAriane"></div>
+        <ul id="listeTiroir"></ul>
+        <p class="mention" data-i18n="accueil.page.mentionTiroir">Read-only: names, sizes and dates. Sorted folders first, then most recent.</p>
+      </div>
+    </div>
+</div>
+
+<!-- ===================== BABILLARD (liège sur le mur de la scène) : UNE page, cinq sections, aucun défilement ===================== -->
+<div id="mur" class="panneau" hidden role="dialog" data-i18n-attr="aria-label:accueil.page.mur" aria-label="Bulletin board">
+  <div class="panneau-haut mur-haut"><h2>📌 <span data-i18n="accueil.page.mur">Bulletin board</span></h2><span id="murRythme" class="mur-rythme"></span><button class="rond" id="fermerMur" data-i18n-attr="aria-label:accueil.page.fermerMur" aria-label="Close the bulletin board">✕</button></div>
+  <div class="mur-grille">
+    <section class="mur-sec" data-sec="questions"><h3>❓ <span data-i18n="accueil.page.mur.questions">Questions from the bots</span> <b class="n">0</b></h3><ul></ul><p class="mur-plus" hidden></p></section>
+    <section class="mur-sec" data-sec="conflits"><h3>⛔ <span data-i18n="accueil.page.mur.conflits">Conflicts</span> <b class="n">0</b><button class="mur-lien" id="murArbre" type="button">🗂️ <span data-i18n="accueil.page.mur.arbre">Tree</span></button></h3><ul></ul><p class="mur-plus" hidden></p></section>
+    <section class="mur-sec" data-sec="avalider"><h3>✔ <span data-i18n="accueil.page.mur.avalider">To validate</span> <b class="n">0</b></h3><ul></ul><p class="mur-plus" hidden></p></section>
+    <section class="mur-sec" data-sec="journal"><h3>📜 <span data-i18n="accueil.page.mur.journal">Log</span></h3><ul></ul><p class="mur-plus" hidden></p></section>
+    <section class="mur-sec" data-sec="sommeil"><h3>💤 <span data-i18n="accueil.page.mur.sommeil">Sleeping</span> <b class="n">0</b></h3><ul></ul><p class="mur-plus" hidden></p></section>
+  </div>
+</div>
+
+<!-- ===================== ARBORESCENCE (papier du babillard du chargé de projet) : lecture seule ===================== -->
+<div id="arbre" class="panneau" hidden data-i18n-attr="aria-label:accueil.page.arbre.aria" aria-label="Actual file tree">
+  <div class="panneau-haut"><h2 id="titreArbre">🗂️ <span data-i18n="accueil.page.badgeRef">File tree</span></h2><button class="rond" id="fermerArbre" data-i18n-attr="aria-label:accueil.page.fermerArbre" aria-label="Close the file tree">✕</button></div>
+  <div id="refArbre" class="ref-arbre"></div>
+  <ul id="racineArbre" class="arbre" role="tree"></ul>
+  <p class="mention" data-i18n="accueil.page.mentionArbre">Read-only: real names from disk (.git, node_modules and secret folders stay closed). The Workshop never moves, renames or deletes a file.</p>
+</div>
+
+<!-- Visionneuse : un fichier de l'arborescence (lecture seule ; X dans le coin, clic dehors = fermer) -->
+<div id="visionneuse" class="panneau" hidden data-i18n-attr="aria-label:accueil.page.visionneuse" aria-label="Viewer">
+  <div class="panneau-haut"><h2 id="titreVisionneuse">👁️ <span data-i18n="accueil.page.visionneuse">Viewer</span></h2></div>
+  <div id="corpsVisionneuse"></div>
+</div>
+
+<!-- ===================== TIROIR WISHLIST ===================== -->
+<aside id="wishlist" data-i18n-attr="aria-label:accueil.page.wishlist.aria" aria-label="Shared wishlist">
+  <button id="poigneeWl" aria-expanded="false"><span class="barre"></span><span data-i18n="accueil.page.wishlist">Wishlist</span> <span id="resumeWl" class="resume"></span></button>
+  <div id="corpsWl">
+    <div class="wl-outils">
+      <input id="rechercheWl" type="search" data-i18n-attr="placeholder:accueil.page.rechercheWl;aria-label:accueil.page.rechercheWl.aria" placeholder="Search (id, word, bot)…" aria-label="Search the wishlist">
+      <button id="ajouterSouhait" class="bouton" disabled title="" data-i18n="accueil.page.ajouterSouhait">＋ Add a wish</button>
+    </div>
+    <p id="noteEcriture" class="mention"></p>
+    <div class="wl-tri">
+      <div id="compteurTri" class="compteur-tri" aria-live="polite"><b id="resteTri">–</b><span data-i18n="accueil.page.cartesATrier">cards to sort</span></div>
+      <p id="aideTri" class="aide-tri"></p>
+      <button id="annulerTri" class="bouton bouton-doux" disabled data-i18n="accueil.page.annuler">↶ Undo</button>
+      <button id="voirArchives" class="bouton bouton-doux" aria-pressed="false">🗄️ <span data-i18n="accueil.page.tiroir.archives">Archives</span></button>
+    </div>
+    <div id="ongletsWl" role="tablist">
+      <button data-col="afaire" data-i18n-js="accueil.col.afaire" class="actif">To do</button><button data-col="encours" data-i18n-js="accueil.col.encours">In progress</button><button data-col="bloquees" data-i18n-js="accueil.col.bloquees">Blocked</button><button data-col="avalider" data-i18n-js="accueil.col.avalider">To validate</button>
+    </div>
+    <div id="colonnes">
+      <section class="colonne" data-col="afaire"><h3 data-i18n-js="accueil.col.afaire">To do <b></b></h3><ul></ul></section>
+      <section class="colonne" data-col="encours"><h3 data-i18n-js="accueil.col.encours">In progress <b></b></h3><ul></ul></section>
+      <section class="colonne" data-col="bloquees"><h3 data-i18n-js="accueil.col.bloquees">Blocked <b></b></h3><ul></ul></section>
+      <section class="colonne" data-col="avalider"><h3 data-i18n-js="accueil.col.avalider">To validate <b></b></h3><ul></ul></section>
+    </div>
+    <section id="archivesWl" hidden data-i18n-attr="aria-label:accueil.page.archivesTri" aria-label="Sorting archive">
+      <h3>🗄️ <span data-i18n="accueil.page.archivesTri">Sorting archive</span> <span id="resumeArchives"></span></h3>
+      <p class="mention"><span data-i18n="accueil.page.mentionArchives1">Every action stays in the log</span> <span id="fichierJournal"></span><span data-i18n="accueil.page.mentionArchives2">, with its date. “Back to sorting” adds an undo: nothing is erased.</span></p>
+      <ul id="listeArchives"></ul>
+    </section>
+  </div>
+</aside>
+
+<!-- ===================== VUE OUTIL (mode application) ===================== -->
+<div id="vueOutil" class="cache" data-i18n-attr="aria-label:accueil.page.vueOutil" aria-label="Open tool">
+  <div id="barreOutil">
+    <button id="retourWorkshop" data-i18n-attr="aria-label:accueil.page.retour.aria" aria-label="Back to the Workshop" data-i18n="accueil.page.retour">‹ Workshop</button>
+    <div id="pastillesOutils"></div>
+  </div>
+  <div id="cadres"></div>
+</div>
+
+<div id="bulle" hidden></div>
+<div id="toast"></div>
+<video id="videoVeille" muted playsinline webkit-playsinline loop preload="auto" aria-hidden="true" tabindex="-1">
+  <source src="/assets/veille.mp4" type="video/mp4">
+</video>
+<div id="coinActions">
+  <button type="button" id="sonRonfle" aria-pressed="false" data-i18n-attr="aria-label:accueil.son.coupes" aria-label="Unmute">🔇</button>
+  <button type="button" id="gardeEcran" class="besoin" aria-live="polite" data-i18n-attr="aria-label:accueil.page.gardeEcran.aria" aria-label="Tap once to keep the screen on">
+    <span class="oeil" aria-hidden="true">☀</span>
+    <span class="invite" data-i18n="accueil.page.gardeEcran">Tap once</span>
+  </button>
+</div>
+<script src="/workshop.js"></script>
+<script src="/postes.js"></script>
+<script src="/bureau.js"></script>
+<script src="/scene.js"></script>
+<script src="/musique.js"></script>
+<script src="/clic-fenetre.js"></script>
+<script src="/visionneuse/visionneuse-client.js"></script>
+<script src="/accueil.js"></script>
+<script>Langue.selecteur(document.getElementById('choixLangue'));</script>
+</body>
+</html>
