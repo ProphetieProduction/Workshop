@@ -63,4 +63,6 @@ Every test builds its own data in a temporary folder. Some tests also need softw
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 Steve Martineau.
+[PolyForm Noncommercial 1.0.0](LICENSE). Copyright (c) 2026 Steve Martineau.
+You may read, use and share the Workshop for noncommercial purposes.
+Any commercial use, including selling copies, needs written permission from Steve Martineau.
