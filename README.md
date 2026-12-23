@@ -1,6 +1,6 @@
 # The Workshop
 
-> **This is a work in progress.** It is not a product and it is not finished. It is a workshop built in the open, by one human and a crew of AI agents, mostly for the fun of making it. Things break, change and get rebuilt while we use them. Poke around, borrow whatever helps, and do not expect polish.
+> **This is a work in progress.** It is not a product and it is not finished. It is a workshop built in the open, by one human and a crew of AI agents, mostly for the fun of making it. Things break, change and get rebuilt while we use them. Poke around, use whatever helps for noncommercial purposes, and do not expect polish.
 
 The Workshop is the part of the Grok Engine that [Prophétie Production](https://prophetieproduction.com) uses to make games with a team of AI bots: one shared work list, one web room to watch the work happen, and a set of tools for the assets.
 
