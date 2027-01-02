@@ -1,0 +1,15 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["destructible", "materialClass", "hp", "fractureProfile", "debrisAssetId"],
+  "properties": {
+    "destructible": {"type": "boolean"},
+    "materialClass": {"type": "string", "pattern": "\\S"},
+    "hp": {"type": "number", "minimum": 0},
+    "fractureProfile": {"type": ["string", "null"], "pattern": "\\S"},
+    "debrisAssetId": {"type": ["string", "null"], "pattern": "\\S"}
+  },
+  "if": {"properties": {"destructible": {"const": true}}},
+  "then": {"properties": {"hp": {"exclusiveMinimum": 0}, "fractureProfile": {"type": "string"}}},
+  "else": {"properties": {"hp": {"const": 0}, "fractureProfile": {"type": "null"}, "debrisAssetId": {"type": "null"}}}
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "epoch": 2,
+  "engineVersion": "0.2.0",
+  "channels": {
+    "public": {
+      "description": "Approved tools for everyone",
+      "feedUrl": "https://prophetieproduction.com/api/v1/updates/public.json"
+    },
+    "studio": {
+      "description": "Studio channel: all tools including beta/alpha",
+      "feedUrl": "https://prophetieproduction.com/api/v1/updates/studio.json"
+    }
+  },
+  "tools": {
+    "Workshop": {
+      "id": "workshop",
+      "version": "0.36.0",
+      "public": true
+    },
+    "ProjectManager": {
+      "id": "project-manager",
+      "version": "0.1.0",
+      "public": true
+    },
+    "ArtDirector": {
+      "id": "art-director",
+      "version": "0.1.0",
+      "public": false
+    },
+    "CrazyThreads": {
+      "id": "crazy-threads",
+      "version": "0.1.0",
+      "public": false
+    },
+    "Effects": {
+      "id": "effects",
+      "version": "0.1.0",
+      "public": false
+    },
+    "Fabrication": {
+      "id": "fabrication",
+      "version": "0.1.0",
+      "public": false
+    },
+    "Garage": {
+      "id": "garage",
+      "version": "0.1.0",
+      "public": false
+    },
+    "Jukebox": {
+      "id": "jukebox",
+      "version": "0.1.0",
+      "public": false
+    },
+    "LevelDesign": {
+      "id": "level-design",
+      "version": "0.1.0",
+      "public": false
+    },
+    "Logic": {
+      "id": "logic",
+      "version": "0.1.0",
+      "public": false
+    },
+    "PerfectMotion": {
+      "id": "perfect-motion",
+      "version": "0.1.0",
+      "public": false
+    },
+    "SoulForge": {
+      "id": "soulforge",
+      "version": "0.1.0",
+      "public": false
+    },
+    "StoryRoom": {
+      "id": "story-room",
+      "version": "0.1.0",
+      "public": false
+    },
+    "TriCatalogue": {
+      "id": "tri-catalogue",
+      "version": "0.1.0",
+      "public": false
+    },
+    "VoiceForge": {
+      "id": "voiceforge",
+      "version": "0.1.0",
+      "public": false
+    }
+  }
+}

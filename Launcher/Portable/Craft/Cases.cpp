@@ -1,0 +1,32 @@
+using namespace GrokCraft;
+Slot rows[Stock::Count]{};
+rows[Stores].Available=12;rows[Ice].Available=3;
+Equipment truck{0,0,0,75};
+Effect e{};
+auto Do=[&](I job,bool preview=false){
+    Recipe(job,rows,Stock::Count,e);
+    return Craft(rows,Stock::Count,truck,e,preview).Status;
+};
+Expect(Do(3)==Result::Missing && !rows[Filters].Available,1);
+Expect(Do(1,true)==Result::Complete && rows[Stores].Available==12,2);
+Expect(Do(1)==Result::Complete && Do(2)==Result::Complete && Do(3)==Result::Complete,3);
+truck.Away=1;
+Expect(Do(4)==Result::Away && rows[Filters].Available==1,4);
+truck.Away=0;
+Expect(Do(4)==Result::Complete && truck.LongFilter && !truck.Wear && rows[Ice].Available==2,5);
+Expect(Do(4)==Result::AlreadyDone && !rows[Blanks].Available,6);
+Order order{1};
+auto Work=[&](I id,float work){
+    Recipe(id,rows,Stock::Count,e);
+    return Bench(order,id,work,rows,Stock::Count,truck,e).Status;
+};
+Expect(Work(1,.5f)==Result::Working && Work(1,2)==Result::Complete,7);
+Expect(!order.Job && rows[Blanks].Available==2 && rows[Stores].Available==10,8);
+order.Job=5;
+Expect(Work(5,1)==Result::Missing && order.Job==5 && rows[Blanks].Available==2,9);
+rows[Coolant].Available=1;
+Expect(Work(5,1)==Result::Complete && truck.Upgraded && Do(5)==Result::AlreadyDone,10);
+rows[Meals].Available=rows[Membranes].Available=1;
+Expect(Do(6)==Result::Complete && Do(7)==Result::Complete && rows[AirCases].Available && rows[MealCases].Available,11);
+Slot other[]={{2,2,0},{0,0,3}};
+Expect(Craft(other,2,truck,Effect::None).Status==Result::Complete && other[1].Available==3,12);

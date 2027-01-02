@@ -1,0 +1,54 @@
+:host{all:initial}
+dialog{--night:#080c13;--tint:color-mix(in srgb,var(--ink) 12%,var(--night));position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;margin:0;border:0;padding:0;overflow:auto;background:radial-gradient(ellipse at 28% 48%,var(--tint),var(--night) 75%);color:#fff9ef;font:16px system-ui}
+dialog[open]{display:grid;grid-template-columns:54% 46%;align-items:center}
+dialog::backdrop{background:transparent}
+.art{position:absolute;inset:0 40% 0 0;background:center/cover no-repeat;mask-image:linear-gradient(90deg,black 54%,transparent 100%);pointer-events:none}
+main{grid-column:2;text-align:center;padding:54px 5vw 54px 0;position:relative;color:var(--ink)}
+h1{font:normal clamp(36px,5.6vw,112px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:.35em 0 0;text-shadow:0 4px 25px #0008;text-wrap:balance}
+p{font:500 clamp(13px,1.1vw,20px)/1.6 system-ui;color:#fff8edc9;margin:1.1em auto 2.6em;letter-spacing:.045em}
+.mark{display:flex;align-items:center;gap:20px;justify-content:center}
+.mark:before,.mark:after{content:"";height:1px;width:22%;background:linear-gradient(90deg,transparent,currentColor)}
+.mark:after{transform:scaleX(-1)}
+i{width:12px;height:12px;transform:rotate(45deg);background:currentColor;outline:1px solid;outline-offset:4px;box-shadow:0 0 28px currentColor}
+button{color:inherit;border:0;background:none;cursor:pointer;font:inherit;min-height:48px;touch-action:manipulation}
+button:focus-visible{outline:3px solid white;outline-offset:5px}
+.start{display:inline-flex;justify-content:center;align-items:center;gap:1em;padding:16px 24px;width:min(100%,380px);border:1px solid var(--ink);background:linear-gradient(var(--tint),var(--night));font:500 clamp(18px,1.5vw,26px) Georgia,serif;box-shadow:inset 0 0 0 4px var(--night),inset 0 0 0 5px color-mix(in srgb,var(--ink) 40%,transparent),0 12px 40px #0005}
+svg{width:23px;height:23px;flex:none}
+.resume:not([hidden]){display:block;margin:12px auto 0;font:20px Georgia,serif}
+.settings{position:absolute;right:max(16px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));display:grid;place-items:center;border-radius:50%;background:#080b12a6;width:48px;border:1px solid #ffffff3a}
+button:hover{color:white;background-color:var(--tint);filter:brightness(1.23)}
+.race h1,.precision h1,.studio h1{font:900 clamp(32px,4.7vw,100px)/.98 system-ui;text-transform:uppercase;letter-spacing:-.045em}
+.race h1{font-style:italic}
+.race .start,.precision .start,.studio .start{font:650 18px system-ui;box-shadow:none;border-radius:4px}
+.race .start{background:var(--ink);color:#170e09;transform:skew(-9deg)}
+.race i{transform:skew(-24deg);width:26px}
+.precision h1{font-family:monospace;letter-spacing:.04em}
+.silk h1,.vinyl h1{font-style:italic}
+.vinyl h1{font-weight:bold}
+.studio i,.vinyl i,.vinyl .start,.silk .start{border-radius:60px}
+.arcane h1,.land h1{font-variant:small-caps;letter-spacing:.01em}
+.live{background:linear-gradient(100deg,#04060820,#06091055 35%,#060910ef 74%)}
+@media (orientation:portrait){
+dialog[open]{display:block}
+.art{inset:0 0 auto;height:min(72%,150vw);mask-image:linear-gradient(black 57%,transparent)}
+main{padding:0 7vw calc(32px + env(safe-area-inset-bottom));margin-top:min(57dvh,123vw, max(37dvh,100dvh - 305px))}
+dialog h1,dialog[class] h1{font-size:clamp(36px,11vw,92px)}
+p{font-size:clamp(13px,3.45vw,19px);margin:1em auto 2em;letter-spacing:.01em}
+.live main{margin-top:min(57dvh,max(36dvh,100dvh - 310px))}
+.live{background:linear-gradient(#04060820 10%,#06091055 37%,#060910ef 67%)}
+}
+@media(max-height:500px) and (orientation:landscape){
+main{padding:45px 6vw 12px 0}p{margin:.6em auto 1em}.start{padding:10px}.mark{display:none}.resume:not([hidden]){margin:0 auto}.settings{top:6px;right:6px}
+}
+button.start:focus:not(:focus-visible){outline:none}
+button.start:focus-visible{outline:3px solid #fff;outline-offset:5px;box-shadow:0 0 0 5px #080c13}
+@media(forced-colors:active){
+button.start:focus-visible{outline:3px solid Highlight;outline-offset:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+button{transition:filter .18s,color .18s}
+dialog:not(.reduced) main{animation:arrive .32s ease-out}
+@keyframes arrive{from{opacity:.3;transform:translateY(6px)}}
+}
+.tuto-repli{margin:8px 0 0;color:#ffdfba;font-weight:600}
+.tuto-phrase::selection{background:#ffbf80;color:#080c13}

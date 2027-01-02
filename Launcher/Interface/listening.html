@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening room</title>
+<style>
+*{box-sizing:border-box}body{background:#10131d;color:#eeeaf1;font:15px/1.45 system-ui;margin:0}main{max-width:1130px;margin:auto;padding:4vw 26px}header,nav,.row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}h1{font:normal 46px/1.2 Georgia;margin:8px 0 16px}small,output{color:#efb478;letter-spacing:1.2px;font-weight:600}nav{justify-content:flex-start;margin-top:15px}button,input,select,textarea,a{background:#272c3c;color:inherit;padding:11px;border:1px solid #485066;border-radius:6px;font:inherit;cursor:pointer;max-width:100%;text-decoration:none}textarea,input,select{width:100%}button:hover,a:hover{border-color:#f4c894}input[type=range]{accent-color:#97d5ce;padding:0}textarea{cursor:text}article{padding:20px;margin:18px 0;border-radius:12px;background:#1a1e2b}canvas{width:100%;height:150px;background:#10131d;display:block;margin-top:10px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:16px}label{display:block;margin:7px 0}h3{font-weight:500;margin:0 0 16px}button.primary{background:#95e0ce;color:#0c2e31;font-weight:600}#status{color:#8fdec9}p{margin:6px 0 13px}.muted{color:#b9c4d3;font-size:14px}#beats div{padding:6px 0 6px 12px;border-left:3px solid #ffb570;margin-top:8px;display:grid;grid-template-columns:1fr 135px 145px;align-items:center;gap:12px}#beats input,#beats select{padding:6px}body[data-tool=voice] .music,body[data-tool=music] .voice{display:none}@media(max-width:580px){main{padding:12px}h1{font-size:34px}article{padding:12px}#beats div{grid-template-columns:1fr 1fr}#beats span{grid-column:1 / -1}}
+[hidden]{display:none!important}.rehearsal main>article:first-of-type,.rehearsal header a,.rehearsal #sheetLabel{display:none}
+#sounds .grid{align-items:center;padding:10px 0;border-top:1px solid #37445a}#sounds label{overflow-wrap:anywhere}
+</style>
+<main>
+<header><small id=title></small><a href="../">← Library</a></header>
+<h1 class=voice>Direct the line</h1><h1 class=music>Listen in context</h1>
+<div id=status role=status>Ready · local session</div>
+<article>
+<div class=voice><label>Catalogue voice<select id=voices></select></label><p class=muted id=bio></p>
+<nav><button id=sample class=primary>Listen to reference</button><button id=cut>Interrupt</button></nav></div>
+<div class=music>
+<h3>01 &nbsp; / &nbsp; Choose a recording on your device</h3>
+<input type=file id=file accept="audio/*"><p class=muted>Audio stays on this device. Load a track you have permission to edit, up to 48 MB.</p>
+<div class=grid><label>Start · s<input type=number id=start min=0 step=0.001 value=0></label><label>BPM<input id=bpm type=number value=120 min=1 max=400></label>
+<label>Beats / bar<input id=meter type=number value=4 min=1 max=32></label><label>Bars<input type=number id=bars min=1 max=256 value=4></label></div>
+</div>
+<canvas id=wave width=1500 height=220></canvas>
+<p id=meta class=muted></p>
+<nav class=music><button id=dry class=primary>Loop · dry</button><button id=hall>Grandstand</button><button id=room>Pit garage</button><button id=stop>Stop</button><button id=cue>Save edit list</button></nav>
+</article>
+<article class=voice>
+<h3>02 &nbsp; / &nbsp; Play the intention</h3>
+<p class=muted>Use an installed system voice to rehearse the rhythm. Only the recording above plays the catalogue voice. Set a direction and a pause after each beat.</p>
+<textarea id=line rows=2 maxlength=300>Wait… you heard that too? Stay close.</textarea>
+<div class=grid><label>Language<select id=lang><option>en-US</option><option>fr-CA</option><option>fr-FR</option></select></label>
+<label>Speed <output id=speed></output><input id=rate type=range min=.65 max=1.4 step=.05 value=1></label><label>Pitch <output id=tone></output><input type=range id=pitch min=.7 max=1.45 step=.05 value=1></label></div>
+<div id=beats></div>
+<nav><button class=primary id=act>Play direction</button><button id=plain>Neutral read</button><button id=end>Interrupt</button><button id=save>Save score</button><button id=load>Open score</button><input hidden type=file accept=".json" id=from></nav>
+</article>
+<article class=music>
+<h3>02 &nbsp; / &nbsp; Event markers</h3>
+<label id="sheetLabel">Load a Dojo cue sheet<input id=sheet type=file accept=".json"></label>
+
+<label id=branch hidden>Rehearsal<select id=take><option value=a>A · Original</option><option value=b>B · Variation</option></select></label>
+<p id=marks></p>
+<div id=sounds></div>
+<p class=muted>Assign one short recording per action. Both takes use the same sounds. Export includes effects only.</p>
+<nav><button id=mix class=primary disabled>Play effects</button><button id=stopMix>Stop</button><button id=render disabled>Save WAV</button><button class=primary id=useMix hidden>Use in rehearsal</button></nav><button id=csv disabled>Export markers · CSV</button></article>
+<footer class=muted>Local rehearsal · No upload, account or paid generation. Studio effects approximate listening positions.</footer>
+</main>
+<script src="tool-dock.js"></script><script src="../../Tools/Jukebox/cues.js"></script><script src="listening-room.js"></script></html>

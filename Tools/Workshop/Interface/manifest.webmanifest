@@ -1,0 +1,17 @@
+{
+  "name": "Workshop",
+  "short_name": "Workshop",
+  "description": "Workshop : Classeur, Équipe et wishlist commune.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "orientation": "any",
+  "theme_color": "#7fd1c7",
+  "background_color": "#7fd1c7",
+  "lang": "fr-CA",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

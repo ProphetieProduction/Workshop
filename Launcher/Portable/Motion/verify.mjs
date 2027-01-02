@@ -1,0 +1,18 @@
+import {readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {createFilter,features,parameters} from './filter.mjs';
+const read=file=>readFile(new URL(file,import.meta.url));
+const run=await createFilter(await read('filter.wasm'));
+const preset=JSON.parse(await read('walk.motion.json'));
+assert.equal(preset.schema,'grok.motion/1');
+const input=parameters(preset);
+const combo=run({dt:1,flags:features.pack|features.hurtLeft|features.tread,fatigue:.4,ice:.9});
+assert.equal(combo.hands,2);
+assert.ok(Math.abs(combo.energy-.243)<1e-6&&Math.abs(combo.slip-.405)<1e-6);
+assert.equal(run({rise:.18,speed:1}).step,1);
+assert.equal(run({rise:.18,speed:1,stairs:true}).step,0);
+assert.equal(run({wall:.38}).wall,1);
+let state;
+for(let i=0;i<120;i++)state=run({...input,dt:1/60,speed:1.4},state);
+assert.ok(Object.values(state).every(Number.isFinite));
+console.log('Motion filter passed. Steady walk on level ground',state);

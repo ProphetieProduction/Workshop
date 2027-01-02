@@ -1,0 +1,3 @@
+three.js r181 (npm three@0.181.0), copie locale pour la visionneuse du Workshop (aucun CDN).
+Addons : imports 'three' réécrits en chemin relatif vers lib/three.module.min.js.
+Ajout 26 nov. 2026 : addons/exporters/GLTFExporter.js (three r187, import réécrit vers lib/three.module.min.js r181) pour Perfect Motion (enregistrer une animation sans Blender).

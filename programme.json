@@ -1,0 +1,1623 @@
+{
+  "produit": "Workshop",
+  "version": "0.36.0",
+  "source": "Prophecy Engine unified package",
+  "fichiers": [
+    {
+      "chemin": ".gitattributes",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    {
+      "chemin": ".gitignore",
+      "sha256": "77d2eeef7e01d3ba37ed5b7bb6d50ce9e2e86f963c1cea8ad28f506199c79f02"
+    },
+    {
+      "chemin": "AGENTS.md",
+      "sha256": "21f4281d5761eec647fe3f5aea867d23aaebd6bdbe3d01f633663a763f3677a5"
+    },
+    {
+      "chemin": "Desinstaller.bat",
+      "sha256": "ce35c283e82003acc1b0a334b05fe84358b86b8e56c7ec5655eb1421d84dd65a"
+    },
+    {
+      "chemin": "Installer.bat",
+      "sha256": "4df483c4986dcdc3b76a13c603caded0c6fcac158340a950b5e8da7be941c5b0"
+    },
+    {
+      "chemin": "LICENSE",
+      "sha256": "50d0556065be63cefb6e49fd413703ba1a845b1062ea0db1851af41c4f54e8db"
+    },
+    {
+      "chemin": "Lancer.bat",
+      "sha256": "493fe725abb831f2449fd67e7a676958f159b158b9adf9641caa716bd850356e"
+    },
+    {
+      "chemin": "Launcher/3D/assets.js",
+      "sha256": "dde19fdf80aeed05a77ef8d65c9ad954e8643ce92620d2f30d4bda13c5c12b57"
+    },
+    {
+      "chemin": "Launcher/3D/model-viewer/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "chemin": "Launcher/3D/model-viewer/index.js",
+      "sha256": "fb4145ed7f1909d6199a0af25686e20c00646d00dc0ff3e35e937eec83887056"
+    },
+    {
+      "chemin": "Launcher/3D/model-viewer/model-viewer.min.js",
+      "sha256": "18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5"
+    },
+    {
+      "chemin": "Launcher/3D/rig.js",
+      "sha256": "7b55645a4151e681d3d8bd845ae980f827805177d8607a65a7af8ae2f3c1b122"
+    },
+    {
+      "chemin": "Launcher/3D/three/LICENSE",
+      "sha256": "df2a91696186fe58c92518a25d48bc59c8ee2edc7cac9ca6d19a5a0d599a2a05"
+    },
+    {
+      "chemin": "Launcher/3D/three/VERSION.txt",
+      "sha256": "e569e88e1061fadc51a23896b6de03bad4ceb2a70bd82ddaf140a5342974da2b"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/controls/OrbitControls.js",
+      "sha256": "c07a8b5dc56544196df12b83332304d83fcc88ce27c9d5ec44554966328deaff"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/curves/NURBSCurve.js",
+      "sha256": "05ab09bd51f9bac7274db09367b830271e5eae221c228473985627c09a83e765"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/curves/NURBSUtils.js",
+      "sha256": "4f8fe549838d2f626973988856e96fdf8898353542a7213b51076df17a576b4e"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/environments/RoomEnvironment.js",
+      "sha256": "28a38d7a5f75b61134b92c72ae188d9ee6e673cd968d24ab15dba73f355508cb"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/exporters/GLTFExporter.js",
+      "sha256": "582a1618465fee0982e41b3c2f7e250ee0e263d2271c874e377451011a8fe2e6"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/libs/fflate.module.js",
+      "sha256": "4bea07664a7dbdd4e4f677a0fd8798ca42ec7cf207553ece5852d7e56c5042e7"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/loaders/FBXLoader.js",
+      "sha256": "35c04aefd456cdcc5760d6f7a775b80ff475dc20777743053343588ef0b9a71f"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/loaders/GLTFLoader.js",
+      "sha256": "3ca2cfb46aef776c4d7b825a5c7523490ba430074c4032fd4ec168f619a1864e"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/utils/BufferGeometryUtils.js",
+      "sha256": "8f46ac767a4692053d73ff360dceb2ea5c8aa8926542da393a177ea920ce2eb5"
+    },
+    {
+      "chemin": "Launcher/3D/three/addons/utils/SkeletonUtils.js",
+      "sha256": "fff7bef7055a23a2556f22c667b75dd8e5c1d7ebeda506d0b28fd891a7d06ad6"
+    },
+    {
+      "chemin": "Launcher/3D/three/lib/three.core.min.js",
+      "sha256": "34cf3ab6cff3de9fb78105990282c2916f5c099d1028193d9eb5abbf4c410265"
+    },
+    {
+      "chemin": "Launcher/3D/three/lib/three.module.min.js",
+      "sha256": "4498b9db844df8f97cebe3ebca69ec45b285bda1cd125a8350d372220d8391da"
+    },
+    {
+      "chemin": "Launcher/Catalog/DatedAsset.h",
+      "sha256": "d51471c1cd4126173eb7fd1f886e1aeb8cdf6c2a4b6eef0ee06f3ca039633772"
+    },
+    {
+      "chemin": "Launcher/Catalog/DatedVehicle.h",
+      "sha256": "10f41fbf11b96b5b8b3b33f653a03165d3d34ac2898797334662f749eff8605b"
+    },
+    {
+      "chemin": "Launcher/Catalog/catalogue-dependencies.js",
+      "sha256": "0eab91ad67e4f4fdcf7e15b22ffd5e434c028f451a195ad6cffa0479d395dcbe"
+    },
+    {
+      "chemin": "Launcher/Catalog/catalogue.js",
+      "sha256": "b760e210839cd0e5a3da0b4ed389cd13fc432f5b660e0c3a70b23a9e64366734"
+    },
+    {
+      "chemin": "Launcher/Catalog/clips.js",
+      "sha256": "cbfe8323e5f90c5e3d3e5ecd437a38d69aba0782d704cb3edc9b185eaf82dec5"
+    },
+    {
+      "chemin": "Launcher/Catalog/export-glb.js",
+      "sha256": "2d915ebaf5533bbda468014f7c6af2c929da9e8f65918c539efe1d6db110715c"
+    },
+    {
+      "chemin": "Launcher/Catalog/glb.js",
+      "sha256": "fef38022d68d40f978819df503a9c179e51ec9066f2358bf95ae5e653109b453"
+    },
+    {
+      "chemin": "Launcher/Catalog/libraries.js",
+      "sha256": "baf8c6a2121a38805a90fa8b0be5513f01133fae090d9d747ea122b51c202ca3"
+    },
+    {
+      "chemin": "Launcher/Catalog/selection.js",
+      "sha256": "3fe3412c9487e56bdc4115d05d246283d980fd04be1a6bc8337c0d7bfce110dd"
+    },
+    {
+      "chemin": "Launcher/Catalog/travel.js",
+      "sha256": "34714593a3089f68df52adc18ace5c9cfedc6f7c70647d99fa92010b536d1212"
+    },
+    {
+      "chemin": "Launcher/Framework/Unreal/GrokKeys.h",
+      "sha256": "4846d83e2388ba1c4edcfb2c871aeb0a2b72f06cc8632a7e6926a672b45ac84a"
+    },
+    {
+      "chemin": "Launcher/Framework/Unreal/GrokPauseMenu.h",
+      "sha256": "1874ae055743bf307f8053b1b9719facfc655826df1cad9ca8d4782f7a826e35"
+    },
+    {
+      "chemin": "Launcher/Interface/WindowMenu.ps1",
+      "sha256": "4ea4f6e08ae0d1b69a537ec8f1c139c1239d62d2345a21124da3b07caa0ba4c5"
+    },
+    {
+      "chemin": "Launcher/Interface/apple-touch-icon.png",
+      "sha256": "93ace01e770a519080c07258157920be5311ea29f16f9515e872238e5456bfa2"
+    },
+    {
+      "chemin": "Launcher/Interface/craft-bundle.js",
+      "sha256": "b5c3c866ee1c6fd3b8c042b9e533c6fa7401bf7f52c6a460351476ae24129d11"
+    },
+    {
+      "chemin": "Launcher/Interface/craft-host.js",
+      "sha256": "ee710ba02684abe56bcf6f3d1521b44694ab7e95fddfe4f6a36f861f729d6072"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance-assets.js",
+      "sha256": "15a474ac3b3d47f40ac3417e2472f65fa1b73e519c60dcd9fc0927ee1e0f3412"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/artdirector.webp",
+      "sha256": "8727ded960848c5b4c6c6e7e3fb10dd99bbefca0962d3914a2dbabb43b81d601"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/crazythreads.webp",
+      "sha256": "5959364be8c273f600305bb191f92e163c2a74b56d58d0f29721425122b040b0"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/effects.webp",
+      "sha256": "83d37dd7aec43ba7751d2e92df6afae20e98b4dbc4ae0c3d1699833dc57cd408"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/fabrication.webp",
+      "sha256": "dd9a04891ca476ff456e0fb5f44e049786efafdc58efd33461ddef16222687e2"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/garage.webp",
+      "sha256": "d99c474c6ff0913cafc526bb07bd2450882eec705ef35959fa8e76f38104eaff"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/home.css",
+      "sha256": "d572a5c8f17c278b9bf56c6abfb44ecd502ab4af5fa60b8097d05b2753e40cf5"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/home.js",
+      "sha256": "ee7dd3cd8da96d28ff572ad8e580553bd853308d925b47ce440275e9fd90fc41"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/jukebox.webp",
+      "sha256": "3ede3851e0e058d5c0884e7e08e9e6db9cd333ee572f1d678e99522dc9e94d8d"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/leveldesign.webp",
+      "sha256": "b8dcba5d9f88ef7ac4a0e35295ac56a69be068510c8b2e695c6bca08dfeb4b53"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/logic.webp",
+      "sha256": "fc3154df5b6c1a69f6c90b73a96dab2a5b30eabf35d9166c0eddc27b139e971d"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/storyroom.webp",
+      "sha256": "d28c881c0c113b3c262767e12f548b2f15dd24bccf21846f735dcfba1b0dee57"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/tricatalogue.webp",
+      "sha256": "b5ab5c7929b19f8f3a0730ead1d6f2565d0722cf60d16eff33eb3e3e1c0fd96b"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/voiceforge.webp",
+      "sha256": "b4fad07bfe8805bddd04cc5cb571cf98f3d61a6e1b100c63390558a7479be58e"
+    },
+    {
+      "chemin": "Launcher/Interface/entrance/workshop.webp",
+      "sha256": "40087bd007bd923a593e0c58388278c69bf40b08f25f864244ae01a04f820c5c"
+    },
+    {
+      "chemin": "Launcher/Interface/experience.js",
+      "sha256": "4221b99a1f30dd5f16de7fe62403a81500618d42d9e22c838a154d54e0e71175"
+    },
+    {
+      "chemin": "Launcher/Interface/favicon.ico",
+      "sha256": "7f9723c981462ef293684dfece4030837d2d0910fcf6ab58f69e3b6a6bf630c1"
+    },
+    {
+      "chemin": "Launcher/Interface/icon-192.png",
+      "sha256": "d22c5f650f2aca56ac479c17d9fce409f979edaea510f02972c4de886def7669"
+    },
+    {
+      "chemin": "Launcher/Interface/icon-512.png",
+      "sha256": "d645fee4b61d5ba2465e0cc8fe0cea86e05e96ae52fe71ff2fc655721d38a69f"
+    },
+    {
+      "chemin": "Launcher/Interface/listening-room.js",
+      "sha256": "e6422f8b485347c60649c2f50aa16b13c76eb1d0c7a44912223f2886082b2155"
+    },
+    {
+      "chemin": "Launcher/Interface/listening.html",
+      "sha256": "e73faeacf6eaa36e73f9cb2e33a8cc2ff30599539b20c19d7436902803574814"
+    },
+    {
+      "chemin": "Launcher/Interface/listening.js",
+      "sha256": "7d8431dca47f44f8e164cffe1941b4351f306bdebd64f526c7377f740cc9106e"
+    },
+    {
+      "chemin": "Launcher/Interface/manifest.webmanifest",
+      "sha256": "bfd1a1d314ee00fba9394f594ad60fa1fb7f34636740b9d5fcc72a816402afab"
+    },
+    {
+      "chemin": "Launcher/Interface/mobile.js",
+      "sha256": "c075f6288334a0cdc38ed63f724a4cdd7f086420046b7a0031018515a125a8be"
+    },
+    {
+      "chemin": "Launcher/Interface/stage.mjs",
+      "sha256": "c0c9c55b871781c2bff8b8c24a29851c86ff57fceb0c28928a563dfb709f5a67"
+    },
+    {
+      "chemin": "Launcher/Interface/tool-dock.js",
+      "sha256": "ed8819b7832d024c23bd7255b7a5ed11aef3208fa14f399fa5f09f1f143a39a7"
+    },
+    {
+      "chemin": "Launcher/Interface/validation-barre.js",
+      "sha256": "997db51106405a2c2d87baf1270acc3192315d43f4954455cdd4646430f23cf5"
+    },
+    {
+      "chemin": "Launcher/Interface/workshop.css",
+      "sha256": "1988cbdded6d2dd70d9a0d38b8fd5eb6324da8fda301d552cc600b93efe04ad1"
+    },
+    {
+      "chemin": "Launcher/Interface/workshop.js",
+      "sha256": "cf278be836456ff1c8810ce28035e5a73078fe665a420fdedc7116312900ef10"
+    },
+    {
+      "chemin": "Launcher/Open.bat",
+      "sha256": "80de70dda54d1f65b304cc909c1e2ffee2dbc5ec6a40cad6f2dba2f5fcbb62a3"
+    },
+    {
+      "chemin": "Launcher/Portable/Craft/Bridge.cpp",
+      "sha256": "125ae92842433955a35ac87265c04a7dd1ab7f8843a56031fc2722e99cda8b62"
+    },
+    {
+      "chemin": "Launcher/Portable/Craft/Cases.cpp",
+      "sha256": "b9ea7d35ddd8f4e680f299e7bd16c7473ad0fbe486337a8f2ca7a698123a175b"
+    },
+    {
+      "chemin": "Launcher/Portable/Craft/Cases.cs",
+      "sha256": "3ccec262f2f585feaec6585dcc8503f8270c27576cd97cedc388016001a31f6a"
+    },
+    {
+      "chemin": "Launcher/Portable/Craft/Craft.cs",
+      "sha256": "dd972b9e86d17146147493cfd1f1a9d28bf441bc832307187c229c4e0ffbba60"
+    },
+    {
+      "chemin": "Launcher/Portable/Craft/Craft.h",
+      "sha256": "663802ed375aa0f2703092bcd6b36abd866c952fe64aefa89cf8593ec7527b41"
+    },
+    {
+      "chemin": "Launcher/Portable/Greenhouse/Bridge.cpp",
+      "sha256": "d662def1d72d573169a6754b9a3e03dce2963e857b89f30982ffe0117e114ce1"
+    },
+    {
+      "chemin": "Launcher/Portable/Greenhouse/Cases.cpp",
+      "sha256": "f7be4e73e9fa9d67e57ece20bb08adf12ed6fed81fdebdaf06e5f0b85d376e85"
+    },
+    {
+      "chemin": "Launcher/Portable/Greenhouse/Cases.cs",
+      "sha256": "a506f6d8f4ff7177368980d62430316ee62dd1cea8609815121d58f13e105bb0"
+    },
+    {
+      "chemin": "Launcher/Portable/Greenhouse/Greenhouse.cs",
+      "sha256": "18d51237d3e4c02b708f27eb5e708308a37589057764f69f479a4c3d26fd1eea"
+    },
+    {
+      "chemin": "Launcher/Portable/Greenhouse/Greenhouse.h",
+      "sha256": "ea680f58bd8fad3fa66b20ade8a76ac2faef4b914f326defab2378df4cc4e9d2"
+    },
+    {
+      "chemin": "Launcher/Portable/Injury/Bridge.cpp",
+      "sha256": "71e2fe6c17a4c63f27af5a935e85b479d8c1d9e99e42b8d12cbc3d5cedb350f0"
+    },
+    {
+      "chemin": "Launcher/Portable/Injury/Cases.cpp",
+      "sha256": "a038913ab7f53f0bdb012bb4547bd332eb03219822396c898bf6736c316ae203"
+    },
+    {
+      "chemin": "Launcher/Portable/Injury/Cases.cs",
+      "sha256": "c3e8fd3d2923d4edba78ad2511deb1d08434b6739c8aa164d5f898c9dfa3c3ca"
+    },
+    {
+      "chemin": "Launcher/Portable/Injury/Injury.cs",
+      "sha256": "e8c056b7eb9cc029ad2fe317c209f26187ea4cd06fad1a9b414a4f2c56eb0fba"
+    },
+    {
+      "chemin": "Launcher/Portable/Injury/Injury.h",
+      "sha256": "ea3f52a23e922be3ec0ba29288d49d2ca9fdc0e2823ec6f8286745494887023d"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/Filter.h",
+      "sha256": "061509c4257b9fa86485347019d36926ae1d9014fadfad1e06e7ecb886ac47e1"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/README.md",
+      "sha256": "d52e2e65798e50c24834972670b1366567b26574e2463bf109b938abd86c3247"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/build.js",
+      "sha256": "79091bad4f26af63092e0ad9a0b83e13cbb7a3440a9ea7f469f38c9ba6709587"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/filter.mjs",
+      "sha256": "23dc6ca420e2c168429fcddab32b30797a5068f82a3efcb5f599d35d8b6578bc"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/filter.wasm",
+      "sha256": "3c7398eadb6c887fcfae32216d6aa2a56e61a22efd19f11fe41eb93644937db6"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/verify.mjs",
+      "sha256": "165a95376decd7c08f22c7b8f852921e6e7fe26d6bb06d757052f9058ed4ad84"
+    },
+    {
+      "chemin": "Launcher/Portable/Motion/web.cpp",
+      "sha256": "25b06ee76c3b903fc0dd2a52f264adb0879e0082602a5b18e5edc33a354325ed"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/Bridge.cpp",
+      "sha256": "2ac2112f894aee478c6c007a2b6e346264bb5c0ae14221da840aa9c76763a9d1"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/Editors.py",
+      "sha256": "25ca3f9ac0b3cdabd8842ec6d7783630f0a2444ba2f1f5aca543375cb522f41d"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/Focus.cs",
+      "sha256": "50a39ab32fe5efaee07fe021d45681e78e476102ce4ec044275051fb6d59ca93"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/Interaction.cs",
+      "sha256": "4764f437849353e3ef222499cb79ce7f47b73fc0b7984e9b83c40928c419e53f"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/Interaction.h",
+      "sha256": "5daf9deb73b82186a26ca72806846899b19999c14cbc5aa942e4fffdae70bd47"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/UnrealFocus.h",
+      "sha256": "07f21e3708e8d0d6a8fa9eb8f0fb59d953e5ae694a267a6f803f2c80e4d61818"
+    },
+    {
+      "chemin": "Launcher/Portable/Objects/build.ps1",
+      "sha256": "054b81407ccbeb83099c45ccfd3edded7070ff3a257ea8c29e2a8c6b47c581a7"
+    },
+    {
+      "chemin": "Launcher/Portable/Quests/PortableQuests.cs",
+      "sha256": "1cfd649a22ea0eccd2ee9e349957e3dfdd03f371854d9ba91ca4bfb5a9556703"
+    },
+    {
+      "chemin": "Launcher/Portable/Quests/QuestRules.h",
+      "sha256": "bea6ca70a7e9d929649df21554a7a8a2ef44ae635774e32637c9348d78510070"
+    },
+    {
+      "chemin": "Launcher/Portable/Quests/README.md",
+      "sha256": "9cd13cbba7e751e600decec6b13474d1daa2717d210d1ed058541f03fde81665"
+    },
+    {
+      "chemin": "Launcher/Portable/Quests/quests.js",
+      "sha256": "b98a4242aee4f5e32e486c06e446b5e7addcb9e34331c9a9ca60d8d3b0a1cb25"
+    },
+    {
+      "chemin": "Launcher/Portable/README.md",
+      "sha256": "602569e3a9912d31a2d03e4004dc24bb826edaa3b21b0235a8bd0830115ee92a"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Bridge.cpp",
+      "sha256": "c9d0bac2e4c7c6c998ff8ee7b2d8324ac23252d17907b883a0055ed0521996f1"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Bridge.h",
+      "sha256": "310729e704bd1728cd63550e7eed792164d1eec301558c156bcade8a973f0538"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/GrokSocial.Build.cs",
+      "sha256": "167d553231de067ef47a7ca73a20cda38fdc0adb9208195c9dd438f67476591b"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/README.md",
+      "sha256": "26b78fcb5a09be358606eb41b0181457860eb34a439c70995022366ef1ddc505"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/CivilLife.h",
+      "sha256": "7bd03ef8761428a7ec15a32c587b397ca068cec09319c51c0c864165c95ef439"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/CounterRules.h",
+      "sha256": "15cb10b27e67715a4f2e6ad1ddd212456663bbbeea2da8a8e073c1113d266e1d"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/CrewTies.h",
+      "sha256": "d79efc20113ea59b002d2df25b1ee9e1dfe4585d6a0ff33da3d0893939742157"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Encounter.h",
+      "sha256": "92d80c80b0a5eff96be5bcb624fe809590e65233bf101123ab2b055fbfa9567b"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/HouseholdRules.h",
+      "sha256": "4a672d74dd139e0d6e5b9bf33cd2301d0c105d4bb6e5b21719767a7ad39f215b"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/LabourRules.h",
+      "sha256": "aafe95e886dac58d921b98d447eff5e18dd59156f3ceb77d10336762f5d95127"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Memory.h",
+      "sha256": "29994464d2eb70e6c06fcba3da4ceaa22b426b0152f1e516f6a31cfc3318d062"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Neighbours.h",
+      "sha256": "22574b2dcec0a3c710d1b3a525f8c5cc2d0f4830de2e1b5e1af3c03adaba53e0"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Pay.h",
+      "sha256": "d328cb33a065370be0e23a1383f3bb07cc7358a9a86abf516ac2909f711b2c9b"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Perception.h",
+      "sha256": "a0d2c0abb0e79127d0377f0565372a9e1d81d1d154ecd8a7ed94b6a317f634be"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/RuleFields.h",
+      "sha256": "08649a17826492b683f80bb15d760804b857bba6cda3dff0448b68c6750ca316"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Rules.h",
+      "sha256": "da9bd12d8126a3b8a8bb11f75c7e1c099e3c4b6e5226a10e9d05aa0121d518b5"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Simulation/Schedule.h",
+      "sha256": "f220fad84beb044fbcf6e11a986d683b8c1d995f2ab680f052a6ad6b76f879ec"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Social.cs",
+      "sha256": "8ff8ad17f35137aeb262f5fba84c4c9b01e8da3b41f4473882d115a46a9de7fa"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Story.cpp",
+      "sha256": "f6a2db88b959fff29ca8e618aaba171bc6994d8691409beb24ba71c98525fbcf"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Story.cs",
+      "sha256": "3747bf486f4ff0fddaab05f0251750d6394e6cd77cd8798598604a2c5afcf4c1"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Story.h",
+      "sha256": "08c30fdb9b5a3f0b2fd2a2fdd2f89679e7d160ac64e3d9e0178ee90cbff34f86"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Story.md",
+      "sha256": "820642f11f71df64779d814f59e6800509378bd59e646238d0124a31530c30db"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/StoryBridge.cpp",
+      "sha256": "3afd56674f3fe1eecd09e213fc03d4f1e96362ad41ff2ed6dd320c492fe71d23"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/Editors.py",
+      "sha256": "66a173c4587c7746e9ac70315d1dc7db4d18e293c2c9b66635e83bbd5c14c596"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/Native.cpp",
+      "sha256": "04e885f5eb627aa53a454b0a38b5d62284de1ac84f46ece07262fe18fb0172ce"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/Probe.c",
+      "sha256": "78eff8f1c051171983da464cce9ea32e1e2b0c17a0ad8753bd3e3e8fdc1fc1da"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/StoryClient.cpp",
+      "sha256": "427c7be125e68d219d2983067b6d6390907654ce0f9273b3841668d5e06e84f2"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/StoryClient.cs",
+      "sha256": "7c2f08255cca5276a2fe6388486673d38c17651f1b34c59e8dfb1877b2d274da"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/Tests/Unity.cs",
+      "sha256": "0201dc658a389093b950c8a44fa8762bca1d5d98fd2edf0bea40871d4819ddab"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/build-story.ps1",
+      "sha256": "9613d6c7425b972bd69827aa334a0ceaf8653a9b4a5104c802373106d7bf4c62"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/verify-story.ps1",
+      "sha256": "763149838fc073aaa7934cb2512e57c7555a90e3aaf6cb73528853e2146c501a"
+    },
+    {
+      "chemin": "Launcher/Portable/Social/verify.ps1",
+      "sha256": "99bcd95e5c7e98138a4b9749f745667e417b853fe1ee8b1e2f9f9e9031000c13"
+    },
+    {
+      "chemin": "Launcher/Portable/StationRemote.h",
+      "sha256": "2dd42603194bb88ea1ed75c60b3f52fe37157b50dbaf367c773110fef4e7f996"
+    },
+    {
+      "chemin": "Launcher/Portable/StationRemote.md",
+      "sha256": "a6674295144ab11e91bce8734e07ccc41516df9289f0968cabe08f9661ca28d7"
+    },
+    {
+      "chemin": "Launcher/Portable/android-check.py",
+      "sha256": "38a375c3c11ec1dbc37fee2b881dc3934d320631b5e92d1936192a7245659c2d"
+    },
+    {
+      "chemin": "Launcher/Portable/android-kit.ps1",
+      "sha256": "2dfcc3776645d334498307f5fb465d91cea22cd924c23e292bf5d462f15b9a9f"
+    },
+    {
+      "chemin": "Launcher/Portable/chaos.js",
+      "sha256": "d5dfa9ec0a99d0ae61040621b9ec5463767a1c5c51d26de2e1cfdc477cb35052"
+    },
+    {
+      "chemin": "Launcher/Portable/check-install.py",
+      "sha256": "d5688a7e1ae7119e4f7f006165b816445f5808dfbdd483110f2e7a15f91ea0d2"
+    },
+    {
+      "chemin": "Launcher/Portable/check-runtime.py",
+      "sha256": "963722d5c25cbca224a4d3ed6c49ae4f856642daf87f3fa1c71eb55e7397dc2c"
+    },
+    {
+      "chemin": "Launcher/Portable/check-unity-install.py",
+      "sha256": "54e238903f1bd3fcaff6a072d7202e480c669d4931b76dbda07c55caab0ede91"
+    },
+    {
+      "chemin": "Launcher/Portable/contact.js",
+      "sha256": "12473c5108036af84211b548cb561b000aa9d0dc481181269823f3588dd52def"
+    },
+    {
+      "chemin": "Launcher/Portable/destruction.schema.json",
+      "sha256": "74dcc3b25c208ff7bbaea13462f890484ff0b93d3efc56494f537403f8432df5"
+    },
+    {
+      "chemin": "Launcher/Portable/editor_checks.py",
+      "sha256": "debae0c04f437eb4395bf271eb1ada8ff2cae913035c3c36eb390150c4ee25c0"
+    },
+    {
+      "chemin": "Launcher/Portable/equipment.js",
+      "sha256": "0e063ed82c87aae132741ab2feb72f5bff06ffa5a9ad85232c8118d2b88154b9"
+    },
+    {
+      "chemin": "Launcher/Portable/handoff.py",
+      "sha256": "9cbc44487fcb4da69f6496fc3939c82c7d4a1d6f3ffdcfd47b91578bea9a6f0a"
+    },
+    {
+      "chemin": "Launcher/Portable/index.js",
+      "sha256": "7a83731a9d024a076104dcf7fc3b7238281ad67af1aefcc6cdb49b638a8e94cc"
+    },
+    {
+      "chemin": "Launcher/Portable/model.js",
+      "sha256": "9be8495ba0d1ab501ed45cc986e975f264697944a0c06e380392df40d9588b5c"
+    },
+    {
+      "chemin": "Launcher/Portable/test-social.cpp",
+      "sha256": "5c8e1c86002f2bc862adfd5bdf23c1023f996f747c218ef75ca6ef320f933299"
+    },
+    {
+      "chemin": "Launcher/Portable/test-social.cs",
+      "sha256": "d8c391efdb7798a74b0727999e3c12860cd3287028de1d36c587fe13d0d5ede4"
+    },
+    {
+      "chemin": "Launcher/Portable/test-social.ps1",
+      "sha256": "0ac4fad71c8725f5190ba592e9db7823425cacbc4528e52b2e1ba2380c288d22"
+    },
+    {
+      "chemin": "Launcher/Portable/verify.js",
+      "sha256": "66cbb9ad62490b8548bb29ac10b4b0a5eb2dcae8d008d1c997a9a411ffffcfd7"
+    },
+    {
+      "chemin": "Launcher/Projects/critic.js",
+      "sha256": "b4c0f5d57aca92f56aa93728fe5571b4977e52e3533ab84f493aa73b6de6f7d2"
+    },
+    {
+      "chemin": "Launcher/Projects/index.js",
+      "sha256": "4b370672489dbb222b29b879119f01ab2804067db43ba5a5ae583b43bbc5d77b"
+    },
+    {
+      "chemin": "Launcher/Projects/vision.js",
+      "sha256": "c926c5e66f76631120644d075ca08d1352c397dcc1f1d030a3f3136fa35d02ed"
+    },
+    {
+      "chemin": "Launcher/Providers/fournisseurs.js",
+      "sha256": "a42adda5dd031855a06f59c44e66f1b12659e35aed75fd5780d2bb55c25cf660"
+    },
+    {
+      "chemin": "Launcher/Recipes/index.js",
+      "sha256": "5372eb42040b49059a3912de8877e82a1f7454817e984553eb94f9a4e3014396"
+    },
+    {
+      "chemin": "Launcher/Registry/desks.js",
+      "sha256": "80bc58cdfb37f12a807ea094577fa7ea65809deeeeec59f9a64a2d19af937bdb"
+    },
+    {
+      "chemin": "Launcher/Registry/modules.js",
+      "sha256": "8612b5a3f7cac4e898a9496e22b1cbc81c7f0559b544d0267d460843dee4fd48"
+    },
+    {
+      "chemin": "Launcher/Resources/ressources.js",
+      "sha256": "87b022c0aa58cb8c3bdbb650c202d4fc9129a83be553582d5db9059351a1d803"
+    },
+    {
+      "chemin": "Launcher/Runtime/.gitignore",
+      "sha256": "a67f37cca35c40cea131ea03becffc3cf903be92f4de54bf00d60bb0ae32e102"
+    },
+    {
+      "chemin": "Launcher/Runtime/gpu-review.js",
+      "sha256": "7cf415a71aefadb46462529c25994faa0fabd17680485b87a76d393cf7cd6a6b"
+    },
+    {
+      "chemin": "Launcher/Runtime/noyau.js",
+      "sha256": "514cf6db22b931583ab364b4f4a07cf54e0accc346fe509696116c0aefb01b31"
+    },
+    {
+      "chemin": "Launcher/Runtime/prepare.js",
+      "sha256": "e53852af77d702b39c1c7c4fc2f3c030be70f5de0b2dbfd3ea622042146c48fe"
+    },
+    {
+      "chemin": "Launcher/Runtime/python.js",
+      "sha256": "063eaf64aee18d121d5d51401a7ca393175fcac7b7472bb7b89c690eae716ef8"
+    },
+    {
+      "chemin": "Launcher/Storage/chemins.js",
+      "sha256": "6dd85cec8d0b7269f97ac4c5c11c6212bb4ec9592e4c553fdbeb222ff74608ec"
+    },
+    {
+      "chemin": "Launcher/Storage/studio.js",
+      "sha256": "ce028eef7ef0306d587f9d7bf9d76581a138fb161abb40ab9848d135af05cc73"
+    },
+    {
+      "chemin": "Launcher/Storage/studio_emplacement.py",
+      "sha256": "7560506d2ae3b2b0a23d78ff99602a490f6e226999f543414c9ea87d6bc56073"
+    },
+    {
+      "chemin": "Launcher/Storage/studio_temp.py",
+      "sha256": "3bf36e8a0c25649ed36954ec7866f0b21d27ce0af95c2475b45ebfe0ba657be0"
+    },
+    {
+      "chemin": "Launcher/Storage/temp.js",
+      "sha256": "92e4f062c673fc78b758068e4f631cf02449cc4967c37541925ab5f8de7497b8"
+    },
+    {
+      "chemin": "Launcher/Storage/worktree.js",
+      "sha256": "9c42fd5135b01760bb78ef1279a4d7f018ea0eab1fc1420232d48c58d55771aa"
+    },
+    {
+      "chemin": "Launcher/Survival/example.js",
+      "sha256": "b72c4d2745be1bc12895c74603eba0842c11bf325951949a81dd62f19d1b3790"
+    },
+    {
+      "chemin": "Launcher/Survival/index.js",
+      "sha256": "52e9d654e28795c5756c710e2081a0a0b3bba703d543e45d2b151a882d161b6a"
+    },
+    {
+      "chemin": "Launcher/Survival/mcp.js",
+      "sha256": "9ccf2fea7d5a018d9ee1b15ce2b1750a5646136a7ab6951c326ef9b735b56d01"
+    },
+    {
+      "chemin": "Launcher/Tools/Unreal-Rebuild.ps1",
+      "sha256": "2a99af11287892d59f1201047320ad38f0b0c5d5803c2fb1f66d5686f7a8a140"
+    },
+    {
+      "chemin": "Launcher/Tools/apartment-draft.js",
+      "sha256": "e3eed6ebc9df18a181c3f3e617bf2feac2acef43e1ac091a3a639e64baa8a927"
+    },
+    {
+      "chemin": "Launcher/Tools/index.js",
+      "sha256": "9388178f2c919cf732b7a32c7d26d57c3bc09ae4259b425d0e9b97c55e1d0012"
+    },
+    {
+      "chemin": "Launcher/Tools/operations.js",
+      "sha256": "c4cdd34703294b27f88798e18d859ac78b2fe4dcb03a8ccdc30a6b4425b910f9"
+    },
+    {
+      "chemin": "Launcher/Tools/portrait-draft.js",
+      "sha256": "331f51e462ad9fc1e9317c15573caaf7a110607bf5830b08df8457b66d95f2b3"
+    },
+    {
+      "chemin": "Launcher/Tools/projects.js",
+      "sha256": "5fe8ec5524404043827dca02626df9a9e9e222391d953ec42819f3bbf3e2b82b"
+    },
+    {
+      "chemin": "Launcher/Window.ps1",
+      "sha256": "389f4f43362cc0d2d7850fde740c84bc77af14d4b1be87a041b5b2f436fbbcde"
+    },
+    {
+      "chemin": "Launcher/capabilities.js",
+      "sha256": "c40c75b9031f0a2e68924f1adbce63d07de4eeccd6a69b43c6bd2bae7d662eff"
+    },
+    {
+      "chemin": "Launcher/channels.js",
+      "sha256": "be5a2346343e75f7e77c8cc9b02c4d183cba50b5e85b0cce6b7ced15171315b5"
+    },
+    {
+      "chemin": "Launcher/channels.json",
+      "sha256": "e89d05dd36ca9a339611bcd5d70603bf5f32904ab59c1564bebeaa58886155d8"
+    },
+    {
+      "chemin": "Launcher/home-network.js",
+      "sha256": "385382cd77ca4e4164e6185c9d73a4ed5c9a3e62d3d1e739c84a19d63a72082b"
+    },
+    {
+      "chemin": "Launcher/index.html",
+      "sha256": "00579011816eedc1538f8e3e5678ddf8a18e25c8277c65f0f93588a286d91b85"
+    },
+    {
+      "chemin": "Launcher/index.js",
+      "sha256": "0a66ed87ac49e25b347b5acb2fe09370f10ad8f6a9cc66c8a0f483d0b4623dc6"
+    },
+    {
+      "chemin": "Launcher/instances.js",
+      "sha256": "24e774d23a0fad978ee55973cb1c99633771b2b680c6fc166984a553b5991f8d"
+    },
+    {
+      "chemin": "Launcher/inventory.js",
+      "sha256": "a47ce8f43847f60982379fd484b1a458a47fd66ed42c93237996425d4f6fd5d9"
+    },
+    {
+      "chemin": "Launcher/keyboard.js",
+      "sha256": "c4b226c05c77e444f36912d85b28699b01d134a21059edbd1d02717478f6d570"
+    },
+    {
+      "chemin": "Launcher/kits.js",
+      "sha256": "cbff4b1e32565cc9268d2c61b51544a5322c309f871588d9912229d657b5cf82"
+    },
+    {
+      "chemin": "Launcher/langue-app.js",
+      "sha256": "337aa673443a7e3f5614ba8f71cf695336d6289dbae6d27730985142826d715d"
+    },
+    {
+      "chemin": "Launcher/langue-ui.js",
+      "sha256": "2be018bc2d79060c133fd71e1a4b7bcc7eef90d0875e1b7429a0f81d398599f2"
+    },
+    {
+      "chemin": "Launcher/layout.js",
+      "sha256": "c2377e73038375c8fded1205480905d52e21cc7b7589c49e289010cce2f449e8"
+    },
+    {
+      "chemin": "Launcher/motion.js",
+      "sha256": "b6835565ca1eaac1253d18868c3f24d8d527c0e8dca2ffe3eb0f1020f6c2db9e"
+    },
+    {
+      "chemin": "Launcher/product.js",
+      "sha256": "7de4bbbfd5782491a89294e650cb6470651f7fd370b81546172ae9f370378905"
+    },
+    {
+      "chemin": "Launcher/server.js",
+      "sha256": "57683cc63bc458bc4533ebc4dd7a00a0f02bf88ca93ba21e3ed43eca3c7bdf18"
+    },
+    {
+      "chemin": "Launcher/studio-ui.js",
+      "sha256": "418c2f3e204f5b11d0afeae12666bd37bc967390d13fd42c84bd5d534282f1d1"
+    },
+    {
+      "chemin": "Launcher/studios.css",
+      "sha256": "c7d993a69d342f5bf682a24fdaa6971adff70a15d3b5536ebe00b245e2c2d929"
+    },
+    {
+      "chemin": "Launcher/studios.js",
+      "sha256": "583a071eaa57d07fafc802173a326c353db9153eeaf4dbe8c2726dce6cd4e562"
+    },
+    {
+      "chemin": "Launcher/ui.css",
+      "sha256": "2e5b64ab051f73ba96e92757c46eae992743a92c1081de15c6c6a1d7ec06c6c7"
+    },
+    {
+      "chemin": "Launcher/ui.js",
+      "sha256": "67c84469008e4db39566effebe45cac290bf63a1473917a0f1a9258bc3a49e77"
+    },
+    {
+      "chemin": "Launcher/updater.js",
+      "sha256": "7d38d903abb86267e355947376834983d642e4caa18dad298c3b0a955982cf89"
+    },
+    {
+      "chemin": "Launcher/user-settings.js",
+      "sha256": "450964769a99acfb2cc51af5934266b61007408d79e3c26ab204430fcfe277a9"
+    },
+    {
+      "chemin": "Launcher/vendor/qrcode-generator/LICENSE",
+      "sha256": "3a850fa5f08101db6f40676c2786e10bd2cd5fff7b12ffdf1e0c434d4e49d90c"
+    },
+    {
+      "chemin": "Launcher/vendor/qrcode-generator/qrcode.js",
+      "sha256": "79ec86f82856005b1c887905cfccfcfbec3821ca61c7fd5a952faa5f778f791c"
+    },
+    {
+      "chemin": "Launcher/workshop-proxy.js",
+      "sha256": "a6e1de35dc511fb1bc6ad31094993c2835898e279f7abb8852d0eb4de9430609"
+    },
+    {
+      "chemin": "NOTICES.md",
+      "sha256": "e63216a814b349e525f85dd59a0d00c4a4458410e84625137dcb0ac6d148318e"
+    },
+    {
+      "chemin": "README.md",
+      "sha256": "1c0c30cc5f9913212e7180776b03268eb6f7598425cce290cf6ebc748a19a035"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/LISEZMOI.md",
+      "sha256": "50e841722c7819f6063786fcccda388336fe3c21eb8c5004fc4cf4fbe6707f33"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/RELEVE.md",
+      "sha256": "f3fd19db2b5fe2f9faf3bad39663defb5e4959263dba8eac590f39fabe4ebda8"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/bench-delivery.js",
+      "sha256": "0e3f51dacdc772d4be92bf9179bf149b226bfb81d253635ec8b97df5ab7948f5"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/bench-genie.js",
+      "sha256": "86267254ffbbe3993e8d9b21eb6bda0e5d3ca56ec3e289e7fbe5dc0d7824c464"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/bench-writers.js",
+      "sha256": "b909ca3b663a1ccf413f86671bc189759e6317d391641240d4354fd8b24a5b9e"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/bot.js",
+      "sha256": "2815b6a7c5ef194fccd181fad199076808d0ae5b3151bf8a3901abcf946d849c"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/calibrer-genie.js",
+      "sha256": "6fa431f66fa1ec88361c2f49383afa0ce5ac9ab3fbc8db9f1ec486fe30e2f2df"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/capacites-appel.js",
+      "sha256": "49be582bdb071b71adac6641f8422d16e9b874a700f4e2ee1e17e405e697898c"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/capacity.js",
+      "sha256": "09bac3eda6accbb4082c4d943a9f66c8614037f32df1d2883255215640b07da5"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/catalogue-dependencies.js",
+      "sha256": "cf899b60ca2953722606e057d7e5d662a20e1c7fa1409d2a2accb4d6dc16efdb"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/catalogue.js",
+      "sha256": "22be8c1b8fceb2083b4559a359df4c3174c1669e34108ef9d4d5013ac1653a3a"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/charge-essai.js",
+      "sha256": "a0cc578ee3b686c7df571103739dec927831e3404dbccfca21a70b18db9f729f"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/chemins.js",
+      "sha256": "93c7b1cbb47a10130cedc02f7505228050301d1f3d8a0f64f35ffe4ed9a64fc0"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/classeur.js",
+      "sha256": "917c8d230176bc414a545af6a1ca4b5452126168984ab7e1430e7c91a2d12844"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/cle-wishlist.js",
+      "sha256": "a158bd2974cc4d9b87601ff50bf1eb33d7dc86a7fc8ad32f816f578bd51b31c6"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/clips.js",
+      "sha256": "150c48317117cf11e15192b4c209bf40f432b2c5e5c560cc9280b8293869a909"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/composition.js",
+      "sha256": "5eea0e47ef398f2183e039028b2acfe05dbbfe079749858772492e5111dd6d10"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/corps-json.js",
+      "sha256": "eca7ba1a381392b45be2f7e408653807b5c326393ec0fb874c711c65e1cec46a"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/entree_catalogue.py",
+      "sha256": "f807f26075f4c69dfa5b2877a6c1563d176bd51ebc5d7362db5d8eec1cd74bd3"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/etats.js",
+      "sha256": "37b87e268b8653238e45178e77c26c69e4bda3c4d26214594da89f8928f7d6e0"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/execution-cli.js",
+      "sha256": "dbe554f9303c0caa4f7dfcdca14334a2a579a51e8fbd848ab1e066ec7991012c"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/execution-fonction.js",
+      "sha256": "2990b954c83e15f1d33b70928b20d44555ee8ee10bf7528661d0bfb3a0af6ee1"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/finitions-blender.py",
+      "sha256": "b972909fff298272069bae6df87ead86b1781a35dc8d66cb09dcccec1a53e833"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/finitions.js",
+      "sha256": "0034cb3f8dfed85762a611c249e0ff2f257f51ce52e07a158f90a86bb9f50e8f"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/floor.js",
+      "sha256": "fec0c789f30a8772b334841ac8e1483bce08f425edd1fca2c305593a8c86ef51"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/fonction-brouillon.js",
+      "sha256": "9153a9d6da04b0afecd4389b43349a3d9572ac71d37d5d513c9b3be08ba12611"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/fournisseurs.js",
+      "sha256": "26bf6ceb173d564151e767bafde8704c10f61f690b22b64fdcf5eca0d8ee1afe"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/genie.js",
+      "sha256": "a204c642f923a87ffdc99a9247a7a0f21298355e39c81a937e580bece2e89281"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/inscrire-ouvrier.ps1",
+      "sha256": "08eeeda667cb6039b8412d891f64c0b140c449d0aac1f8d68de4e254ad946eec"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/installation.js",
+      "sha256": "3b52c0c7b69ff3a2b0291b191a53cee7f7335efffa7dddee6cde2a4f94be714e"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/instructions-agents.js",
+      "sha256": "729ddf7151b1d4bdccaddbcab02cd158d90799b7538b20a58de618af5a87ee62"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/lancer-grok.ps1",
+      "sha256": "7edc22474020c9d0c81d22a85e3ad91d63c382c96a987f328e9c5f6c29b108bd"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/lancer-tests.js",
+      "sha256": "534591bccd7dfe0fe6937b0058009b1c7133cc5acc60a39972d30a1266f6e242"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/langue/en.json",
+      "sha256": "34d4602c5478e28dccd5d1e4419659abaa85071f7c3fb41b6657f6dd17db8b13"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/langue/fr.json",
+      "sha256": "7cc05e3a1b0280ace9729bc426a2c98bff3f8cc0264b29e7ece7df5c8cb4e2be"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/langue/langue.js",
+      "sha256": "8dff661b0b8f75046bd0f36fc519096185e85497dd48466f77cc4c7b2c2ca82b"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/langue/serveur.js",
+      "sha256": "29dc1fa9fa93b2bd06322c8f3042fcad54c80f8beda3e5411e1217648e4d8a7a"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/liste.js",
+      "sha256": "bdb81c5bc0d3c286d179a156bae63d7606cf6121f4ce2d3a22639429bd8891df"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/materiel.py",
+      "sha256": "18a70693d393c3528ba350664e00d3d1132d58ce505df771d04c37995879eb3e"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/nom-jeu.js",
+      "sha256": "bf109e6690fd7f2815155181985115b7b8cd7169a75278fcf1648fa964f028e1"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/noyau.js",
+      "sha256": "b690a334fedfa74acf341523044955c9ad0009694d80fe35976aa06dedf38614"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/objets.js",
+      "sha256": "b5878a6fc9d3e110a835ff41c33c89c521bb9b30305d768b2636cfd73d6d3388"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/personnages.js",
+      "sha256": "9445586db886331e3c1250ddb65ab3af1b7108a8d7c5898bae93e4d7bd9cf393"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/preuve-catalogue.js",
+      "sha256": "34d8f360bf82fe8eb1d3abd38011f487e9fd3a2e9f6c4eff1a230d9f28a512d5"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/projets-essai.json",
+      "sha256": "d1196f33e5b65fd4d5d5d2d1a5a38ecd00417aface2f7b55db132ffaf96761fb"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/projets.js",
+      "sha256": "c0a187c726c35cd251c3102af2deebb70bc04ed4ad10a52d68a9583cde04592c"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/recettes.js",
+      "sha256": "7ffca09777af6f97b5b88bb2949fff12fca72b04b01f60b6839ef2be636edc3d"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/recovery.js",
+      "sha256": "96e0bc1e1e9d6fcde8eb138e7dad64e8ba71f66493eaa21be991b29956f5f1c1"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/responsabilites.js",
+      "sha256": "91d761b04effe7aab3e06d51f8dab98c26cbbed8a28fa36f0894d33fb8727c21"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/ressources.js",
+      "sha256": "5e0a3dccfb48ae09fe9d6312178774f254a81d4e06e2abb93fc1a661a80233a9"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/retrospective.js",
+      "sha256": "24fe69870ca94a3e36529457f55114c54d909f7bdd77b103a4a25f9f86d54a59"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/sauvegarde.js",
+      "sha256": "2c736b849b1dcb0195f17ed48fd59631821fa0b0f61e2e10a579598ffeccffbd"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/statut-bots.js",
+      "sha256": "31702df316b5c96b2ae14630a41323eef91718158e7f7d5f110b6e588cf63b66"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/taches.js",
+      "sha256": "3db67e84a53af631f560a7109804cd5e3fbdb99d6e69818c873cb9d3ff3ec1db"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/temp-studio-redir.js",
+      "sha256": "d10d78182b8f8eff1c52822f4387f7728367a65d8bac2a681f5a6d6149399a6d"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/test_entree_catalogue.py",
+      "sha256": "dd812fbbcb2b958388e77dd13ecebcd820aea05aa207d6caaaf1f061e9b170ce"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/test_materiel.py",
+      "sha256": "0a145026348e0453a34ee4c0a3e125a76e890a837dd7905d53dba3bb93108ae0"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/validation.js",
+      "sha256": "9ab6191cd73ced54f508317cf4cb9615404af5bfa746dffd81d38dd07c96d0ed"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/verif-commit.js",
+      "sha256": "0f9e53efbf8382d45ce0fdf9b9f4231d68569baa3d3b666b6c3c58bbd5a644c3"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/verif-gardes.js",
+      "sha256": "9f4285db597cf3bfb94ace301599de8c9e29624d355a278e83a457b95eb36973"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/verif-licences.js",
+      "sha256": "ce8404b9a8b610797addb4c455a28e89e640c3da9803a9b0a8086e3635690678"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/verif-public.js",
+      "sha256": "4e13217bba0a0b3f9fa72695c9639fabe9badf98ea377f1520fc7cf31ed285b8"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/verif-renvois.js",
+      "sha256": "eb4f43c62e6b160735047713682e3f2de515fcd29b3a2ba6c06ea7562a9bf52a"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/version.js",
+      "sha256": "6cfefd33c947c2b43be2ff026b4edbe4e86affe646a8a46491e845335a4b5558"
+    },
+    {
+      "chemin": "Tools/Workshop/Core/wishlist-md.js",
+      "sha256": "0dc291046cef4792db4c394d80a84a3513c321f6e08ce6e702fcf608bcdbc8ec"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/NOTICES.md",
+      "sha256": "e63216a814b349e525f85dd59a0d00c4a4458410e84625137dcb0ac6d148318e"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/README.md",
+      "sha256": "1c0c30cc5f9913212e7180776b03268eb6f7598425cce290cf6ebc748a19a035"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/Workshop.ps1",
+      "sha256": "1126ff7cace2922b5b950b6c159d5d07195269ccb7b2ff357dbf8bf42e0ed885"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/demarrer.cjs",
+      "sha256": "452047dc086267b7d5914d1219b40a8c66d34efd269c4df7e381c5b864404d32"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/paquet.yml",
+      "sha256": "c18c56afd752e6287d4a78dd2eb1b2d6ab91356c0ee31c583845fd58c5b95271"
+    },
+    {
+      "chemin": "Tools/Workshop/Distribution/verifier.cjs",
+      "sha256": "81ebf5a459b9476dbb92261368cb50fd1090f63281586de90ce4c1c85d57cfc4"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/.gitignore",
+      "sha256": "74a4cc4e97fa8a954507745d8940852ff16594675a59b6179acdb0150b8e5b0d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/Lancer.bat",
+      "sha256": "3cb1736d39acd60af4659eef87981ac637ea5b5194d043f32279fb94f0424f14"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/Ouvrir-Workshop.ps1",
+      "sha256": "f78bab8f80f3c245ff55c767cbaea2b01b04349f1c7965631903558df3d55615"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/acces-atelier.js",
+      "sha256": "be8dcb45c38c2d739fddb8136e979744dc956547d235932371dd6c8810c69a77"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/accueil.css",
+      "sha256": "f1b45bfa83e16de3a492eecd95d5197cc936bf9a51d53a15b6db435f088f7770"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/accueil.js",
+      "sha256": "807cc872e8db81550e4d2bc515fefbad034df36add0526e7f6114325f28792ca"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/apple-touch-icon.png",
+      "sha256": "a9df42dba0565f672fa54c1ac80acba21b2a4d558ab3b1a842aa0edfcfd92e86"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/musique_cafeteria_late.mp3",
+      "sha256": "78d342d13f19f6bdcf70192eac5887c8be272a984ff2cd9810097d27cbc02663"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/musique_calm.mp3",
+      "sha256": "8aa25b5c7fbf918bf3a6ef395a346ef65fa1fa6609b1b79811f677465cc6fada"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/musique_chill_synth.mp3",
+      "sha256": "d1629f89e7f14b4f22092c3bff46c52e59b03176992f5c3e33b25251de52578e"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/musique_dust_in_the_coffee.mp3",
+      "sha256": "39bf0a335d5434f07902e3d0a8261af3d4a0bb79b09555d7409d99b5ebb964f1"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/musique_slow_orbit.mp3",
+      "sha256": "9e8bfaf0ce7b421b6c29da5e1594e10fcce5546e52585ee1d231a1e57a572c60"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-01.webp",
+      "sha256": "d8d1f9e1613eb381a9f10fe0bc09a7e448ddd18b1e2beb3b02b9b721c274cf59"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-01_corps.webp",
+      "sha256": "1f50512a8f185f1e8489882e7183316b10b98ea670283f33a4ae855dfac21f1c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-01_dort.webp",
+      "sha256": "3b67021d7d9ae926cbf20fdf06052af213004aed00444466d1cf5486a4a971c3"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-01_ombre.webp",
+      "sha256": "74691b1d51c8641521a3c3a239a3a306527d7f216086a72495421e76c54bdddc"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-01_tete.webp",
+      "sha256": "9928bbdd9c06d4bf3f7126684d31995c1cff2870b9266c73c2d22b6b4e070d67"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-02.webp",
+      "sha256": "596ce214fd0a4acec2cc0e344129c3fe5084f4f544a0c68331d851c03c884e30"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-02_corps.webp",
+      "sha256": "735159d72007fd566645c6cf80b8db2191b4be1ed456e4ba475a12127e33442f"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-02_dort.webp",
+      "sha256": "2f9dc0ad7f0e7258ce3c8a4a9f2f53b9deb81ff5acac4557f84eca943bc3dc56"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-02_ombre.webp",
+      "sha256": "2cb5a1f2de041fb30e9c6dd2d63f58b06f5bb4a8449838786d3eb321a6f3735c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-02_tete.webp",
+      "sha256": "5e36a74210d5dc7ad3a1d50b3c6027e6c49493580e79cfea1925dbab911a3cb1"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-03.webp",
+      "sha256": "28edadd0249f8f6354daa0e96d8159017ccf40b31414707911925b0edc4eb280"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-03_corps.webp",
+      "sha256": "7f3c2e9bef5df12849b929dc818ea8475bbff64da99a20fa0cd5f4a5a23ea6b0"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-03_dort.webp",
+      "sha256": "421baddef6c17c20d7d8dd5cbcb42d988466d34a2eae12ccad771b2ca0b053f3"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-03_ombre.webp",
+      "sha256": "edbf2e314c3635f7586fdc280454c9232355941d4de4faea5c2c641d5d7388cc"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-03_tete.webp",
+      "sha256": "9ce367f1ecd86a5fd36566ddb1292f53c670b7ea5753c0da81b4f22bbfc103db"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-04.webp",
+      "sha256": "5de76cef52386f734da6de044754c5aaf5504b193af66629ed527fa9fff21a5e"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-04_corps.webp",
+      "sha256": "a1da82f18aecdb31839fce82ab155c18cebf5e3c764c430495889cca694ad387"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-04_dort.webp",
+      "sha256": "266a577602c94cdbd64bbd251c41543b991f37fc5afd32a6b44a8d6ea8fba9df"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-04_ombre.webp",
+      "sha256": "388738d087f8ed725c6ee30b1b0ba440ee24e5ebde899e289bba4fbf1b009d43"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-04_tete.webp",
+      "sha256": "a7447e6c3ecd5666edb1668cdc5071ea9337bf49b1409010316f22451c2d842d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-05.webp",
+      "sha256": "244ed19b0fb3379f3b5e741cceb8eafa0a8f6ceaed454863fb53d169e27c56c4"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-05_corps.webp",
+      "sha256": "35788f792387d5ac25ee879643b3a6266ca571a258a2a8d0dda77a7a565b0640"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-05_dort.webp",
+      "sha256": "df06b4c27f99c47c722345f2ede132419313a6f8c9252993b172faad75cc3129"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-05_ombre.webp",
+      "sha256": "237ee8060135d98ab121743e0eda6e32f2888eddbebabc741141b4fdee4e5211"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-05_tete.webp",
+      "sha256": "43835de4c2e674fc99109af2b44e16503c5ec61b18adcb7513ed8386314ad025"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-06.webp",
+      "sha256": "4efaa923915a16ca1ad8f28ccccbc723c8af469056cbe71f80c34bef563ff43a"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-06_corps.webp",
+      "sha256": "101f99049f54105ca5064791a44ff7b4f574c041d9d39ceee8eb3d71b79d242b"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-06_dort.webp",
+      "sha256": "913c10917f9de5d36a6913252112a203f4983952aee68663d4b6b092324b426f"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-06_ombre.webp",
+      "sha256": "29edb5e09919c65d68d1801fd6d79fd6d6c79311a589a38b73980e4432aa54fc"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-06_tete.webp",
+      "sha256": "a94c2b415063404cbad89dd7bb6eaa2e1a2890dc109687c27655998dd143d8bd"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-07.webp",
+      "sha256": "fcff650aff40f486cb78b4ab335b14798ae23b1a5ed29b3e21e8016d0f4ae3a7"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-07_corps.webp",
+      "sha256": "3a14ec2051bcb6306c6692fb5255663334358e98b10e380feb80bdf68c809dc6"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-07_dort.webp",
+      "sha256": "e7037522d742ab9c2e660fcaeceb538d2a2a8ecd12ccf161dbc3aa94fa15b54a"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-07_ombre.webp",
+      "sha256": "b26c4198c6d31db91019aa6d2adc26a80a818e732e19b58d5a02a5a1e6724c8c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-07_tete.webp",
+      "sha256": "03782bd6e30201b2438303388d5135b3d11b77f5e35107003231569ebecc94ba"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-08.webp",
+      "sha256": "c80bdfc22a12d02b324f01e7fe5c2b77e2a1f5dbd17dc819e53317d290b89244"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-08_corps.webp",
+      "sha256": "ee9cc6c7ee36bea616a3a0688b79a53e85ccda9cf4c3c9e430b59a10764d0acb"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-08_dort.webp",
+      "sha256": "4c86f26d53d6ec97b92198e29834d99888b5c60ecb96f3c55d50200a06c8e37b"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-08_ombre.webp",
+      "sha256": "897f2d4161ae37adfb06604202c82992d1b602101a722c9bec04d78e4af46e0d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-08_tete.webp",
+      "sha256": "26e3077530b7efd6517546ae1fdf336c22aef0c97222274743785aa157eac54c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-09.webp",
+      "sha256": "96188da13b6723a378ba714dd5f8e7b34d380a87b49e7d56ad3ae355609c35fd"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-09_corps.webp",
+      "sha256": "153516b8659ff7d1101e9bf3599dd3d21d283a9d9d512aba058d9c6ea71ebd73"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-09_dort.webp",
+      "sha256": "962bafc33fc6669273e520ede5dbad3233f385829d87464e5db627886083ea4a"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-09_ombre.webp",
+      "sha256": "a584214b2445b3f16dd152c76adfff3a860d21b4a27a151d456905406111d353"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-09_tete.webp",
+      "sha256": "2c078eabe86e704b6229f7df1c10d50a4ec0eca25070c2888c20b9528f4aba5a"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-10.webp",
+      "sha256": "7f5053f5eaaaa6994dae3edfd5b8fddba16cf5a49c4ff95ddcb44abc61058ac4"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-10_corps.webp",
+      "sha256": "0892b187aa093491d25a31c268d77385ba8b90e1fafe6f818c509c6684000607"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-10_dort.webp",
+      "sha256": "87007d6b3ce47265896518929e9618c66d2ae5a4bffeb1be2ac2d95b36ef28d2"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-10_ombre.webp",
+      "sha256": "f9b066277c8577cfd8d0de6bfe2568e73a593b714edec8e153dcce1241a5b353"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-10_tete.webp",
+      "sha256": "a443f94c62edaf3bb9e1aae72984b0cb9b94a899a4727230bf17505c450bfac7"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-11.webp",
+      "sha256": "c452f6edce67813922b704585e96a9999bffcdf419fd8e56825faeb5b4aff1ff"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-11_corps.webp",
+      "sha256": "ee9534f9dcba40ae0f6aa917d0bb6b72e8c9f33d0c7d611ea01f1daaf62780c0"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-11_dort.webp",
+      "sha256": "608baa1a426999ef20b3f700b56df44663ee401c74fd2ed9916cfaecc0c52921"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-11_ombre.webp",
+      "sha256": "d4110033dec47dcbdd7975c9615d2d76e06d55176acfb584f4e6e60b81e3bd43"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-11_tete.webp",
+      "sha256": "248ca6994ded1ec11625fcf78eec06b575d288992ea8a89a9b5984cccf5b75e4"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-12.webp",
+      "sha256": "66aa7de549be6ddb8c34abea9244430e3c8e034b00e95fc9c28eba4b972f619c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-12_corps.webp",
+      "sha256": "62fec08e5c6d3fc531f0fcde1ecc892e361eb0da087800f26109c985ea2dd87c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-12_dort.webp",
+      "sha256": "624b28afec61fd33cb4192599e930e738dc582c1d1c035d4de051f34184a12e3"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-12_ombre.webp",
+      "sha256": "977f93291a658b6cc83d63591921c1ab47b8ce0354fc47127c30f51f73c4a544"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_bot-12_tete.webp",
+      "sha256": "bfa6bb203abbc0beb535a26f5326341e17bc0abc2057469e4cec50e3b0af9be5"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_classeur.webp",
+      "sha256": "f978a1fbb38d08356a67c021f431d961f7a7a6994adfe34f880f8205b5773ed2"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_classeur_ombre.webp",
+      "sha256": "ca56fd5fdd4f7d6b5ecea44b851ad5201ee43f8fb9f4c7ace56b1a6cf70431ca"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_fond.webp",
+      "sha256": "95ab1b5c21714d23cfda6ba387e213ffc2f1585b76722b155a8ea6a0cd099b68"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_rythme.webp",
+      "sha256": "1b98f152af3eb1ec62e62f340926d38466352ae02df7b8b16fea36e1078e954c"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/scene_rythme_ombre.webp",
+      "sha256": "d65ddabbb1efda6a86e7fa344b39985c3623dcc2712d6a5ed186920ea8c55db6"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/assets/veille.mp4",
+      "sha256": "92301d29120385ca81b2f0c664c6c5db24f8239c13b1ad8b1c08c021e1884bb8"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/bureau.js",
+      "sha256": "588d92a64161ee3980561f7ba95b10baee4288fa7867b649b135f1dad83433ae"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/clic-fenetre.js",
+      "sha256": "a7e78e5e23386fb07fe3a467dac8dedd493f494ace3fa1d0c53ddb16d351ca85"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/deploiement.js",
+      "sha256": "80a25c829687ab82dbbaffc006a4d1c5b3950ee3731f0ba3f50c58b6fc646bfd"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/erreurs.js",
+      "sha256": "ee27ce264c8c3bbdb19888bc56ead074b7595bbb7f9d4071249297ce4337837d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/essai-retour-t873.js",
+      "sha256": "d3543398e3f4576be0efd5da19a41416fab15aaf9fdf53146b65cf22b0ced21b"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/garde-accueil.ps1",
+      "sha256": "8123f669447845d7135cb81437d3ef04b2efe68611cf94434994a0360392219b"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/garde-accueil.vbs",
+      "sha256": "fb39ee2d00b42dd7a70e33fbadf100903dc1fa210b36dbab2f347e7ffbf09e14"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/icon-192.png",
+      "sha256": "f6dc82e23d62a0a8302d60895dc300b35e3bf8eeb6addd927f74baeec667aec8"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/icon-512.png",
+      "sha256": "b1b299f2c9dc7e5963a7ce78d63540fb176bb8790c677064500417fb6df8590e"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/index.html",
+      "sha256": "e668646920c0e3e28192e137fd8ddca3630f4ac9b0d8c9432c9d90632bfdc7da"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/installer-garde.ps1",
+      "sha256": "0aaa4ad3f504f67854b40e585e85156123237d91dce9b7d3a2537536a0004c3e"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/lanceur-releve.js",
+      "sha256": "8536c6739be4b045505abff529df043ad4b77911dcf796ef53dbd754e2b8b77d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/manifest.webmanifest",
+      "sha256": "bba1d872342041ca0aefe03ecbeb76a194033f724d41dedb7ff23213955e6fd9"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/mise-a-jour-directe.js",
+      "sha256": "fbfd6c11549dc9af0261d1a736f5c9170a75ace1f73921bdd58aab6b21404cbc"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/musique.js",
+      "sha256": "93fcf5b35a50d9edefe7e7dbbfb493a08157633418c551523214b3b585321d08"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/noms-bots.js",
+      "sha256": "28b9fad3755eee7062592b5a739046b95d2a3c01259fcb732fce26dbd6347636"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/observateur.js",
+      "sha256": "69115eef665d7f5acc0d36690b068b3e7fdbf98272ee6ccde9a29e53467eda78"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/outil-a-jour.js",
+      "sha256": "29512566a50bdfc9be8039cf9b962599de79726eee254041fb4a0ee22e131e01"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/postes-fichier.js",
+      "sha256": "078ce7f6b0dbe30890289688187902a42f19ab82179ca1d0f01dc8e57fc560da"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/postes.js",
+      "sha256": "038ac9f0b970583ae6f305c063cf4fce30d26bbaef6e6cf1aa57f5a25a9b85f4"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/preuve-t874.js",
+      "sha256": "38076775070230a3b0bf2e699013504f000df444c6fe7d7439446ea4240c9cb0"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/questions-observateur.js",
+      "sha256": "58032e7e6a9621873f7b55e2de18d56559c52ac45194eedcd5df33b1c0a4663d"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/releve.js",
+      "sha256": "1414e3e98eea4337a41dfd86420ed0037a310582e9bc369381b07ef0c447d7e1"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/scene.js",
+      "sha256": "1311046cf800a0f41e6ff5d5487330f63626a199b42d88b51bb854e64ffa992b"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/serveur.js",
+      "sha256": "4020e01a2ff7f697d0035b312b265ac6094986bc4b72e99a46464b76409d8cfd"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/sources-review.js",
+      "sha256": "47ddd16797321a1887173ceddffcc473d056aa2eb0e4aed4954be2a9891959c6"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/temoin-cli.js",
+      "sha256": "618a59bdb8b745f47ff39b5e9f80c8e773a71ba532375b894e642b04bcf6b9c1"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/tools.js",
+      "sha256": "34ccdd4e44290af560e47c53d34bd64d71b6b635118876f09b41c509afad775e"
+    },
+    {
+      "chemin": "Tools/Workshop/Interface/workshop.ico",
+      "sha256": "b8e007b094978e17e01f8cf4eaf250da7f6be4b5605783e8ee431db8d807953d"
+    },
+    {
+      "chemin": "Tools/Workshop/LICENSE",
+      "sha256": "50d0556065be63cefb6e49fd413703ba1a845b1062ea0db1851af41c4f54e8db"
+    },
+    {
+      "chemin": "Tools/Workshop/README.md",
+      "sha256": "a882b6f24a0d50f9852022df03b6067c7045f38c72e0264c721b630641677ae3"
+    },
+    {
+      "chemin": "Tools/Workshop/RECIPE.md",
+      "sha256": "d84d8d5abd2b01c9336a3764d2ecc2d35bcb9eeb56ad8a91583565fbfd406ad8"
+    },
+    {
+      "chemin": "Tools/Workshop/Review/README.md",
+      "sha256": "5bd674f78629fcde76707c2eb8908e15741b99367e8e708364c895238c85ac8e"
+    },
+    {
+      "chemin": "Tools/Workshop/Review/index.html",
+      "sha256": "bbdba7fbd39d2dfa5cb56e35fa4bfc01e6e8c23e25316ae509190239a7703cc2"
+    },
+    {
+      "chemin": "Tools/Workshop/Review/review.js",
+      "sha256": "bb4b7e23cb6586624f70cfd0d994205f7494f457b3140441f31d691212f95896"
+    },
+    {
+      "chemin": "Tools/Workshop/Review/schema.js",
+      "sha256": "80c94f8ac2a4090597f188480f6c7aed8d2c9f1012fedfac54bca804b8860a99"
+    },
+    {
+      "chemin": "Tools/Workshop/Review/validate.js",
+      "sha256": "42aa3ad1ad36d771f3b908733be2aabb2df357eed3d1c7670a80dacb367dfd6b"
+    },
+    {
+      "chemin": "Tools/Workshop/edition-publique.json",
+      "sha256": "cde8a2a6cdb88c4105477cac86a1b180d3a41142fe30fa08befde57c488acb07"
+    },
+    {
+      "chemin": "Workshop.ps1",
+      "sha256": "1126ff7cace2922b5b950b6c159d5d07195269ccb7b2ff357dbf8bf42e0ed885"
+    },
+    {
+      "chemin": "demarrer.cjs",
+      "sha256": "452047dc086267b7d5914d1219b40a8c66d34efd269c4df7e381c5b864404d32"
+    },
+    {
+      "chemin": "verifier.cjs",
+      "sha256": "81ebf5a459b9476dbb92261368cb50fd1090f63281586de90ce4c1c85d57cfc4"
+    }
+  ]
+}
